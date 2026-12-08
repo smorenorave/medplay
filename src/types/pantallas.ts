@@ -22,6 +22,6 @@ fecha_compra: string;
 fecha_vencimiento: string;
 meses_pagados: number | null;
 total_pagado: string;
-estado: string;
+
 comentario: string;
 };

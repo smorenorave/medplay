@@ -18,7 +18,7 @@ async function handle(request: Request, remove: boolean) {
   if (!parsed.success) return NextResponse.json({ error: "Registro o destino inválido." }, { status: 400 });
   try {
     const result = await recordDeletion(prisma, parsed.data.target, adminId, remove ? decision.parse("decision" in parsed.data ? parsed.data.decision : undefined) : undefined);
-    return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ ...result, ...(remove ? { deletedRecords: [parsed.data.target] } : {}) }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof PantallaDeletionError) return NextResponse.json({ error: error.message }, { status: error.status });
     const failure = expiredDeletionFailure(error);

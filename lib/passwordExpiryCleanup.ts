@@ -1,4 +1,6 @@
 import type { Prisma, PrismaClient } from "../src/generated/prisma";
+import { todayYMDBogota } from "./bogotaDate";
+import { expiryQueryWhere } from "./expiredAccountSafety";
 
 // Kept as a compatibility name for the existing edit handlers. No deletion occurs.
 export type ExpiryRemoval = { revision: string; correos: string[]; managed: number };
@@ -28,10 +30,15 @@ export async function passwordExpiryTransaction<T>(db: PrismaClient, target: Tar
       const completeIds = await tx.$queryRaw<{ id: bigint }[]>`SELECT id FROM cuentascompletas WHERE LOWER(TRIM(correo)) = ${correo} AND plataforma_id = ${platform} FOR UPDATE`;
       const screenIds = await tx.$queryRaw<{ id: number; cuenta_id: number }[]>`SELECT p.id, p.cuenta_id FROM pantallas p INNER JOIN cuentascompartidas c ON c.id = p.cuenta_id WHERE LOWER(TRIM(c.correo)) = ${correo} AND c.plataforma_id = ${platform} FOR UPDATE`;
       const passwordManagedAt = new Date();
+      const expiredWhere = expiryQueryWhere(todayYMDBogota(passwordManagedAt));
       await tx.cuentascompartidas.updateMany({ where: { id: { in: [...new Set(screenIds.map(r => r.cuenta_id))] } }, data: { contrasena: after.password } });
-      const completas = await tx.cuentascompletas.updateMany({ where: { id: { in: completeIds.map(r => r.id) } }, data: { passwordManagedAt, contrasena: after.password } });
-      const pantallas = await tx.pantallas.updateMany({ where: { id: { in: screenIds.map(r => r.id) } }, data: { passwordManagedAt } });
-      deletion = { revision: "0", correos: [], managed: completas.count + pantallas.count };
+      await tx.cuentascompletas.updateMany({ where: { id: { in: completeIds.map(r => r.id) } }, data: { contrasena: after.password } });
+      // Credentials belong to the account; the pending-deletion marker belongs
+      // only to the assignment explicitly edited. Preserve earlier selections.
+      const selected = target.tipo === "completa"
+        ? await tx.cuentascompletas.updateMany({ where: { id: { in: [BigInt(target.id)] }, ...expiredWhere }, data: { passwordManagedAt } })
+        : await tx.pantallas.updateMany({ where: { id: { in: [Number(target.id)] }, ...expiredWhere }, data: { passwordManagedAt } });
+      deletion = { revision: "0", correos: [], managed: selected.count };
     }
     // Every committed edit (including a renewal/date-only change) must be seen
     // by the revision polling used by other sessions, in this same transaction.

@@ -21,6 +21,15 @@ const findMany = async args => {
 global.prisma = { pantallas: { findMany }, cuentascompletas: { findMany } };
 const routes = { pantallas: require('../src/app/api/pantallas/route.ts'), cuentascompletas: require('../src/app/api/cuentascompletas/route.ts') };
 
+test('complete account IDs and cursors preserve unsigned bigint precision', async () => {
+  data = [{ id: 9007199254740993n }, { id: 9007199254740992n }]; calls = [];
+  const json = await (await routes.cuentascompletas.GET(new Request('http://local/api/cuentascompletas?limit=1'))).json();
+  assert.equal(json.items[0].id, '9007199254740993');
+  assert.equal(json.nextCursor, '9007199254740993');
+  await routes.cuentascompletas.GET(new Request('http://local/api/cuentascompletas?limit=1&cursor=9007199254740993'));
+  assert.equal(calls.at(-1).cursor.id, 9007199254740993n);
+});
+
 test('page limits preserve defaults, clamp bounds and accept only integral take values', () => {
   for (const raw of [null, '', ' ', 'NaN', 'Infinity']) assert.equal(pageLimit(raw,300),300);
   for (const [raw, expected] of [['0',1],['-2',1],['2.9',2],['99999',5000],['100',100]]) assert.equal(pageLimit(raw,300),expected);
@@ -44,7 +53,7 @@ for (const [name, route] of Object.entries(routes)) {
         const json = await response.json();
         seen.push(...json.items.map(row => row.id)); cursor = json.nextCursor;
       } while(cursor);
-      assert.deepEqual(seen,data.map(row => row.id));
+      assert.deepEqual(seen.map(String),data.map(row => String(row.id)));
       assert.equal(calls.length,Math.max(1,Math.ceil(size/3)));
     }
   });
@@ -53,10 +62,25 @@ for (const [name, route] of Object.entries(routes)) {
     await route.GET(new Request(`http://local/api/${name}?plataforma_id=2&q=test&vencidas=1&hoy=2026-10-09&manana=2026-10-10`));
     assert.equal(calls[0].take, name === 'pantallas' ? 301 : 201);
     assert.equal(calls[0].where.OR.length > 0,true);
-    assert.equal(calls[0].where.fecha_vencimiento.lte.toISOString(),'2026-10-10T00:00:00.000Z');
+    assert.equal(calls[0].where.fecha_vencimiento.lte.toISOString(),require('../lib/bogotaDate.ts').todayYMDBogota()+'T00:00:00.000Z');
     assert.equal(name === 'pantallas' ? calls[0].where.cuentascompartidas.plataforma_id : calls[0].where.plataforma_id,2);
   });
 }
+for (const [name, route] of Object.entries(routes)) {
+  test(`${name}: expiry query uses server calendar, explicit tomorrow opt-in without status exclusions`, async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-11-11T02:30:00Z') });
+    data = []; calls = [];
+    for (const [suffix, day] of [['', '10'], ['&incluir_manana=1', '11']]) {
+      const response = await route.GET(new Request(`http://local/api/${name}?vencidas=1&hoy=2000-01-01&manana=2000-01-02${suffix}`));
+      assert.equal(response.status, 200);
+      const where = calls.at(-1).where;
+      assert.equal(where.fecha_vencimiento.lte.toISOString(), `2026-11-${day}T00:00:00.000Z`);
+      assert.equal(where.AND, undefined);
+      assert.equal(where.estado, undefined, 'stale ACTIVA never restricts expiry query');
+    }
+  });
+}
+
 test('100 writes bound concurrency, retain order and continue after synchronous and async failures', async () => {
   let active=0, peak=0;
   const result = await settleWithConcurrency(Array.from({length:100},(_,i) => i), (item,index) => {

@@ -51,10 +51,11 @@ export default function RecordDeletionDialog({ items, onClose, onDeleted, assign
         } catch (reason) { outcome.failed.push(`${item.label || item.id}: ${(reason as Error).message}`); }
       }
       setResult(outcome);
+      let refreshed = true;
       if (outcome.deleted) {
-        try { await onDeleted(); } catch { setError("La eliminación terminó, pero debes refrescar el listado."); }
+        try { await onDeleted(); } catch { refreshed = false; setError("El registro se eliminó. La actualización del listado está pendiente y se reintentará automáticamente."); }
       }
-      if (items.length === 1 && !outcome.failed.length) onClose();
+      if (items.length === 1 && !outcome.failed.length && refreshed) onClose();
     } finally { running.current = false; setBusy(false); }
   };
   if (typeof document === "undefined") return null;

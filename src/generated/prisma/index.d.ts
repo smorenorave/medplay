@@ -88,6 +88,26 @@ export type adminPasswordResetToken = $Result.DefaultSelection<Prisma.$adminPass
  * 
  */
 export type adminSecurityEvent = $Result.DefaultSelection<Prisma.$adminSecurityEventPayload>
+/**
+ * Model financialCoverage
+ * 
+ */
+export type financialCoverage = $Result.DefaultSelection<Prisma.$financialCoveragePayload>
+/**
+ * Model financialSale
+ * 
+ */
+export type financialSale = $Result.DefaultSelection<Prisma.$financialSalePayload>
+/**
+ * Model monthlyCloseLog
+ * 
+ */
+export type monthlyCloseLog = $Result.DefaultSelection<Prisma.$monthlyCloseLogPayload>
+/**
+ * Model monthlySnapshotRevision
+ * 
+ */
+export type monthlySnapshotRevision = $Result.DefaultSelection<Prisma.$monthlySnapshotRevisionPayload>
 
 /**
  * Enums
@@ -374,6 +394,46 @@ export class PrismaClient<
     * ```
     */
   get adminSecurityEvent(): Prisma.adminSecurityEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.financialCoverage`: Exposes CRUD operations for the **financialCoverage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FinancialCoverages
+    * const financialCoverages = await prisma.financialCoverage.findMany()
+    * ```
+    */
+  get financialCoverage(): Prisma.financialCoverageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.financialSale`: Exposes CRUD operations for the **financialSale** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FinancialSales
+    * const financialSales = await prisma.financialSale.findMany()
+    * ```
+    */
+  get financialSale(): Prisma.financialSaleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.monthlyCloseLog`: Exposes CRUD operations for the **monthlyCloseLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MonthlyCloseLogs
+    * const monthlyCloseLogs = await prisma.monthlyCloseLog.findMany()
+    * ```
+    */
+  get monthlyCloseLog(): Prisma.monthlyCloseLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.monthlySnapshotRevision`: Exposes CRUD operations for the **monthlySnapshotRevision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MonthlySnapshotRevisions
+    * const monthlySnapshotRevisions = await prisma.monthlySnapshotRevision.findMany()
+    * ```
+    */
+  get monthlySnapshotRevision(): Prisma.monthlySnapshotRevisionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -829,7 +889,11 @@ export namespace Prisma {
     accountDataRevision: 'accountDataRevision',
     deletedAccountHistory: 'deletedAccountHistory',
     adminPasswordResetToken: 'adminPasswordResetToken',
-    adminSecurityEvent: 'adminSecurityEvent'
+    adminSecurityEvent: 'adminSecurityEvent',
+    financialCoverage: 'financialCoverage',
+    financialSale: 'financialSale',
+    monthlyCloseLog: 'monthlyCloseLog',
+    monthlySnapshotRevision: 'monthlySnapshotRevision'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -848,7 +912,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "cuentascompartidas" | "cuentascompletas" | "pantallas" | "plataformas" | "usuarios" | "wa_notificaciones" | "wa_logs" | "inventario" | "metricasmensuales" | "admin" | "emailDeletionAudit" | "accountDataRevision" | "deletedAccountHistory" | "adminPasswordResetToken" | "adminSecurityEvent"
+      modelProps: "cuentascompartidas" | "cuentascompletas" | "pantallas" | "plataformas" | "usuarios" | "wa_notificaciones" | "wa_logs" | "inventario" | "metricasmensuales" | "admin" | "emailDeletionAudit" | "accountDataRevision" | "deletedAccountHistory" | "adminPasswordResetToken" | "adminSecurityEvent" | "financialCoverage" | "financialSale" | "monthlyCloseLog" | "monthlySnapshotRevision"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1842,6 +1906,270 @@ export namespace Prisma {
           }
         }
       }
+      financialCoverage: {
+        payload: Prisma.$financialCoveragePayload<ExtArgs>
+        fields: Prisma.financialCoverageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.financialCoverageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.financialCoverageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          findFirst: {
+            args: Prisma.financialCoverageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.financialCoverageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          findMany: {
+            args: Prisma.financialCoverageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>[]
+          }
+          create: {
+            args: Prisma.financialCoverageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          createMany: {
+            args: Prisma.financialCoverageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.financialCoverageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          update: {
+            args: Prisma.financialCoverageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          deleteMany: {
+            args: Prisma.financialCoverageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.financialCoverageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.financialCoverageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialCoveragePayload>
+          }
+          aggregate: {
+            args: Prisma.FinancialCoverageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFinancialCoverage>
+          }
+          groupBy: {
+            args: Prisma.financialCoverageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FinancialCoverageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.financialCoverageCountArgs<ExtArgs>
+            result: $Utils.Optional<FinancialCoverageCountAggregateOutputType> | number
+          }
+        }
+      }
+      financialSale: {
+        payload: Prisma.$financialSalePayload<ExtArgs>
+        fields: Prisma.financialSaleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.financialSaleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.financialSaleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          findFirst: {
+            args: Prisma.financialSaleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.financialSaleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          findMany: {
+            args: Prisma.financialSaleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>[]
+          }
+          create: {
+            args: Prisma.financialSaleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          createMany: {
+            args: Prisma.financialSaleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.financialSaleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          update: {
+            args: Prisma.financialSaleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          deleteMany: {
+            args: Prisma.financialSaleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.financialSaleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.financialSaleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$financialSalePayload>
+          }
+          aggregate: {
+            args: Prisma.FinancialSaleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFinancialSale>
+          }
+          groupBy: {
+            args: Prisma.financialSaleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FinancialSaleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.financialSaleCountArgs<ExtArgs>
+            result: $Utils.Optional<FinancialSaleCountAggregateOutputType> | number
+          }
+        }
+      }
+      monthlyCloseLog: {
+        payload: Prisma.$monthlyCloseLogPayload<ExtArgs>
+        fields: Prisma.monthlyCloseLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.monthlyCloseLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.monthlyCloseLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          findFirst: {
+            args: Prisma.monthlyCloseLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.monthlyCloseLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          findMany: {
+            args: Prisma.monthlyCloseLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>[]
+          }
+          create: {
+            args: Prisma.monthlyCloseLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          createMany: {
+            args: Prisma.monthlyCloseLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.monthlyCloseLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          update: {
+            args: Prisma.monthlyCloseLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.monthlyCloseLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.monthlyCloseLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.monthlyCloseLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlyCloseLogPayload>
+          }
+          aggregate: {
+            args: Prisma.MonthlyCloseLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMonthlyCloseLog>
+          }
+          groupBy: {
+            args: Prisma.monthlyCloseLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MonthlyCloseLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.monthlyCloseLogCountArgs<ExtArgs>
+            result: $Utils.Optional<MonthlyCloseLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      monthlySnapshotRevision: {
+        payload: Prisma.$monthlySnapshotRevisionPayload<ExtArgs>
+        fields: Prisma.monthlySnapshotRevisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.monthlySnapshotRevisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.monthlySnapshotRevisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          findFirst: {
+            args: Prisma.monthlySnapshotRevisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.monthlySnapshotRevisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          findMany: {
+            args: Prisma.monthlySnapshotRevisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>[]
+          }
+          create: {
+            args: Prisma.monthlySnapshotRevisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          createMany: {
+            args: Prisma.monthlySnapshotRevisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.monthlySnapshotRevisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          update: {
+            args: Prisma.monthlySnapshotRevisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.monthlySnapshotRevisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.monthlySnapshotRevisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.monthlySnapshotRevisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$monthlySnapshotRevisionPayload>
+          }
+          aggregate: {
+            args: Prisma.MonthlySnapshotRevisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMonthlySnapshotRevision>
+          }
+          groupBy: {
+            args: Prisma.monthlySnapshotRevisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MonthlySnapshotRevisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.monthlySnapshotRevisionCountArgs<ExtArgs>
+            result: $Utils.Optional<MonthlySnapshotRevisionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1953,6 +2281,10 @@ export namespace Prisma {
     deletedAccountHistory?: deletedAccountHistoryOmit
     adminPasswordResetToken?: adminPasswordResetTokenOmit
     adminSecurityEvent?: adminSecurityEventOmit
+    financialCoverage?: financialCoverageOmit
+    financialSale?: financialSaleOmit
+    monthlyCloseLog?: monthlyCloseLogOmit
+    monthlySnapshotRevision?: monthlySnapshotRevisionOmit
   }
 
   /* Types for Logging */
@@ -3277,7 +3609,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | null
     meses_pagados: number | null
     total_pagado_completa: Decimal | null
-    estado: string | null
     comentario: string | null
     updatedAt: Date | null
     contrasena: string | null
@@ -3296,7 +3627,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | null
     meses_pagados: number | null
     total_pagado_completa: Decimal | null
-    estado: string | null
     comentario: string | null
     updatedAt: Date | null
     contrasena: string | null
@@ -3315,7 +3645,6 @@ export namespace Prisma {
     fecha_vencimiento: number
     meses_pagados: number
     total_pagado_completa: number
-    estado: number
     comentario: number
     updatedAt: number
     contrasena: number
@@ -3354,7 +3683,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado_completa?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     contrasena?: true
@@ -3373,7 +3701,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado_completa?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     contrasena?: true
@@ -3392,7 +3719,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado_completa?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     contrasena?: true
@@ -3498,7 +3824,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | null
     meses_pagados: number | null
     total_pagado_completa: Decimal | null
-    estado: string | null
     comentario: string | null
     updatedAt: Date
     contrasena: string
@@ -3536,7 +3861,6 @@ export namespace Prisma {
     fecha_vencimiento?: boolean
     meses_pagados?: boolean
     total_pagado_completa?: boolean
-    estado?: boolean
     comentario?: boolean
     updatedAt?: boolean
     contrasena?: boolean
@@ -3559,7 +3883,6 @@ export namespace Prisma {
     fecha_vencimiento?: boolean
     meses_pagados?: boolean
     total_pagado_completa?: boolean
-    estado?: boolean
     comentario?: boolean
     updatedAt?: boolean
     contrasena?: boolean
@@ -3568,7 +3891,7 @@ export namespace Prisma {
     total_pagado_proveedor_completa?: boolean
   }
 
-  export type cuentascompletasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"passwordManagedAt" | "id" | "contacto" | "plataforma_id" | "proveedor" | "fecha_compra" | "fecha_vencimiento" | "meses_pagados" | "total_pagado_completa" | "estado" | "comentario" | "updatedAt" | "contrasena" | "correo" | "total_ganado" | "total_pagado_proveedor_completa", ExtArgs["result"]["cuentascompletas"]>
+  export type cuentascompletasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"passwordManagedAt" | "id" | "contacto" | "plataforma_id" | "proveedor" | "fecha_compra" | "fecha_vencimiento" | "meses_pagados" | "total_pagado_completa" | "comentario" | "updatedAt" | "contrasena" | "correo" | "total_ganado" | "total_pagado_proveedor_completa", ExtArgs["result"]["cuentascompletas"]>
   export type cuentascompletasInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     plataformas?: boolean | plataformasDefaultArgs<ExtArgs>
     usuarios?: boolean | usuariosDefaultArgs<ExtArgs>
@@ -3590,7 +3913,6 @@ export namespace Prisma {
       fecha_vencimiento: Date | null
       meses_pagados: number | null
       total_pagado_completa: Prisma.Decimal | null
-      estado: string | null
       comentario: string | null
       updatedAt: Date
       contrasena: string
@@ -3977,7 +4299,6 @@ export namespace Prisma {
     readonly fecha_vencimiento: FieldRef<"cuentascompletas", 'DateTime'>
     readonly meses_pagados: FieldRef<"cuentascompletas", 'Int'>
     readonly total_pagado_completa: FieldRef<"cuentascompletas", 'Decimal'>
-    readonly estado: FieldRef<"cuentascompletas", 'String'>
     readonly comentario: FieldRef<"cuentascompletas", 'String'>
     readonly updatedAt: FieldRef<"cuentascompletas", 'DateTime'>
     readonly contrasena: FieldRef<"cuentascompletas", 'String'>
@@ -4386,7 +4707,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | null
     meses_pagados: number | null
     total_pagado: Decimal | null
-    estado: string | null
     comentario: string | null
     updatedAt: Date | null
     total_ganado: Decimal | null
@@ -4404,7 +4724,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | null
     meses_pagados: number | null
     total_pagado: Decimal | null
-    estado: string | null
     comentario: string | null
     updatedAt: Date | null
     total_ganado: Decimal | null
@@ -4422,7 +4741,6 @@ export namespace Prisma {
     fecha_vencimiento: number
     meses_pagados: number
     total_pagado: number
-    estado: number
     comentario: number
     updatedAt: number
     total_ganado: number
@@ -4460,7 +4778,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     total_ganado?: true
@@ -4478,7 +4795,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     total_ganado?: true
@@ -4496,7 +4812,6 @@ export namespace Prisma {
     fecha_vencimiento?: true
     meses_pagados?: true
     total_pagado?: true
-    estado?: true
     comentario?: true
     updatedAt?: true
     total_ganado?: true
@@ -4601,7 +4916,6 @@ export namespace Prisma {
     fecha_vencimiento: Date
     meses_pagados: number | null
     total_pagado: Decimal | null
-    estado: string
     comentario: string | null
     updatedAt: Date
     total_ganado: Decimal | null
@@ -4638,7 +4952,6 @@ export namespace Prisma {
     fecha_vencimiento?: boolean
     meses_pagados?: boolean
     total_pagado?: boolean
-    estado?: boolean
     comentario?: boolean
     updatedAt?: boolean
     total_ganado?: boolean
@@ -4660,14 +4973,13 @@ export namespace Prisma {
     fecha_vencimiento?: boolean
     meses_pagados?: boolean
     total_pagado?: boolean
-    estado?: boolean
     comentario?: boolean
     updatedAt?: boolean
     total_ganado?: boolean
     total_pagado_proveedor?: boolean
   }
 
-  export type pantallasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"passwordManagedAt" | "id" | "cuenta_id" | "contacto" | "nro_pantalla" | "pin" | "fecha_compra" | "fecha_vencimiento" | "meses_pagados" | "total_pagado" | "estado" | "comentario" | "updatedAt" | "total_ganado" | "total_pagado_proveedor", ExtArgs["result"]["pantallas"]>
+  export type pantallasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"passwordManagedAt" | "id" | "cuenta_id" | "contacto" | "nro_pantalla" | "pin" | "fecha_compra" | "fecha_vencimiento" | "meses_pagados" | "total_pagado" | "comentario" | "updatedAt" | "total_ganado" | "total_pagado_proveedor", ExtArgs["result"]["pantallas"]>
   export type pantallasInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuarios?: boolean | usuariosDefaultArgs<ExtArgs>
     cuentascompartidas?: boolean | cuentascompartidasDefaultArgs<ExtArgs>
@@ -4690,7 +5002,6 @@ export namespace Prisma {
       fecha_vencimiento: Date
       meses_pagados: number | null
       total_pagado: Prisma.Decimal | null
-      estado: string
       comentario: string | null
       updatedAt: Date
       total_ganado: Prisma.Decimal | null
@@ -5076,7 +5387,6 @@ export namespace Prisma {
     readonly fecha_vencimiento: FieldRef<"pantallas", 'DateTime'>
     readonly meses_pagados: FieldRef<"pantallas", 'Int'>
     readonly total_pagado: FieldRef<"pantallas", 'Decimal'>
-    readonly estado: FieldRef<"pantallas", 'String'>
     readonly comentario: FieldRef<"pantallas", 'String'>
     readonly updatedAt: FieldRef<"pantallas", 'DateTime'>
     readonly total_ganado: FieldRef<"pantallas", 'Decimal'>
@@ -17481,6 +17791,3781 @@ export namespace Prisma {
 
 
   /**
+   * Model financialCoverage
+   */
+
+  export type AggregateFinancialCoverage = {
+    _count: FinancialCoverageCountAggregateOutputType | null
+    _avg: FinancialCoverageAvgAggregateOutputType | null
+    _sum: FinancialCoverageSumAggregateOutputType | null
+    _min: FinancialCoverageMinAggregateOutputType | null
+    _max: FinancialCoverageMaxAggregateOutputType | null
+  }
+
+  export type FinancialCoverageAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type FinancialCoverageSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type FinancialCoverageMinAggregateOutputType = {
+    id: number | null
+    startedAt: Date | null
+    firstCompleteMonth: string | null
+  }
+
+  export type FinancialCoverageMaxAggregateOutputType = {
+    id: number | null
+    startedAt: Date | null
+    firstCompleteMonth: string | null
+  }
+
+  export type FinancialCoverageCountAggregateOutputType = {
+    id: number
+    startedAt: number
+    firstCompleteMonth: number
+    _all: number
+  }
+
+
+  export type FinancialCoverageAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type FinancialCoverageSumAggregateInputType = {
+    id?: true
+  }
+
+  export type FinancialCoverageMinAggregateInputType = {
+    id?: true
+    startedAt?: true
+    firstCompleteMonth?: true
+  }
+
+  export type FinancialCoverageMaxAggregateInputType = {
+    id?: true
+    startedAt?: true
+    firstCompleteMonth?: true
+  }
+
+  export type FinancialCoverageCountAggregateInputType = {
+    id?: true
+    startedAt?: true
+    firstCompleteMonth?: true
+    _all?: true
+  }
+
+  export type FinancialCoverageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which financialCoverage to aggregate.
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialCoverages to fetch.
+     */
+    orderBy?: financialCoverageOrderByWithRelationInput | financialCoverageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: financialCoverageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialCoverages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialCoverages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned financialCoverages
+    **/
+    _count?: true | FinancialCoverageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FinancialCoverageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FinancialCoverageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FinancialCoverageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FinancialCoverageMaxAggregateInputType
+  }
+
+  export type GetFinancialCoverageAggregateType<T extends FinancialCoverageAggregateArgs> = {
+        [P in keyof T & keyof AggregateFinancialCoverage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFinancialCoverage[P]>
+      : GetScalarType<T[P], AggregateFinancialCoverage[P]>
+  }
+
+
+
+
+  export type financialCoverageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: financialCoverageWhereInput
+    orderBy?: financialCoverageOrderByWithAggregationInput | financialCoverageOrderByWithAggregationInput[]
+    by: FinancialCoverageScalarFieldEnum[] | FinancialCoverageScalarFieldEnum
+    having?: financialCoverageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FinancialCoverageCountAggregateInputType | true
+    _avg?: FinancialCoverageAvgAggregateInputType
+    _sum?: FinancialCoverageSumAggregateInputType
+    _min?: FinancialCoverageMinAggregateInputType
+    _max?: FinancialCoverageMaxAggregateInputType
+  }
+
+  export type FinancialCoverageGroupByOutputType = {
+    id: number
+    startedAt: Date
+    firstCompleteMonth: string
+    _count: FinancialCoverageCountAggregateOutputType | null
+    _avg: FinancialCoverageAvgAggregateOutputType | null
+    _sum: FinancialCoverageSumAggregateOutputType | null
+    _min: FinancialCoverageMinAggregateOutputType | null
+    _max: FinancialCoverageMaxAggregateOutputType | null
+  }
+
+  type GetFinancialCoverageGroupByPayload<T extends financialCoverageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FinancialCoverageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FinancialCoverageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FinancialCoverageGroupByOutputType[P]>
+            : GetScalarType<T[P], FinancialCoverageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type financialCoverageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    startedAt?: boolean
+    firstCompleteMonth?: boolean
+  }, ExtArgs["result"]["financialCoverage"]>
+
+
+
+  export type financialCoverageSelectScalar = {
+    id?: boolean
+    startedAt?: boolean
+    firstCompleteMonth?: boolean
+  }
+
+  export type financialCoverageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "startedAt" | "firstCompleteMonth", ExtArgs["result"]["financialCoverage"]>
+
+  export type $financialCoveragePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "financialCoverage"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      startedAt: Date
+      firstCompleteMonth: string
+    }, ExtArgs["result"]["financialCoverage"]>
+    composites: {}
+  }
+
+  type financialCoverageGetPayload<S extends boolean | null | undefined | financialCoverageDefaultArgs> = $Result.GetResult<Prisma.$financialCoveragePayload, S>
+
+  type financialCoverageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<financialCoverageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FinancialCoverageCountAggregateInputType | true
+    }
+
+  export interface financialCoverageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['financialCoverage'], meta: { name: 'financialCoverage' } }
+    /**
+     * Find zero or one FinancialCoverage that matches the filter.
+     * @param {financialCoverageFindUniqueArgs} args - Arguments to find a FinancialCoverage
+     * @example
+     * // Get one FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends financialCoverageFindUniqueArgs>(args: SelectSubset<T, financialCoverageFindUniqueArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FinancialCoverage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {financialCoverageFindUniqueOrThrowArgs} args - Arguments to find a FinancialCoverage
+     * @example
+     * // Get one FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends financialCoverageFindUniqueOrThrowArgs>(args: SelectSubset<T, financialCoverageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinancialCoverage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageFindFirstArgs} args - Arguments to find a FinancialCoverage
+     * @example
+     * // Get one FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends financialCoverageFindFirstArgs>(args?: SelectSubset<T, financialCoverageFindFirstArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinancialCoverage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageFindFirstOrThrowArgs} args - Arguments to find a FinancialCoverage
+     * @example
+     * // Get one FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends financialCoverageFindFirstOrThrowArgs>(args?: SelectSubset<T, financialCoverageFindFirstOrThrowArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FinancialCoverages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FinancialCoverages
+     * const financialCoverages = await prisma.financialCoverage.findMany()
+     * 
+     * // Get first 10 FinancialCoverages
+     * const financialCoverages = await prisma.financialCoverage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const financialCoverageWithIdOnly = await prisma.financialCoverage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends financialCoverageFindManyArgs>(args?: SelectSubset<T, financialCoverageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FinancialCoverage.
+     * @param {financialCoverageCreateArgs} args - Arguments to create a FinancialCoverage.
+     * @example
+     * // Create one FinancialCoverage
+     * const FinancialCoverage = await prisma.financialCoverage.create({
+     *   data: {
+     *     // ... data to create a FinancialCoverage
+     *   }
+     * })
+     * 
+     */
+    create<T extends financialCoverageCreateArgs>(args: SelectSubset<T, financialCoverageCreateArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FinancialCoverages.
+     * @param {financialCoverageCreateManyArgs} args - Arguments to create many FinancialCoverages.
+     * @example
+     * // Create many FinancialCoverages
+     * const financialCoverage = await prisma.financialCoverage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends financialCoverageCreateManyArgs>(args?: SelectSubset<T, financialCoverageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a FinancialCoverage.
+     * @param {financialCoverageDeleteArgs} args - Arguments to delete one FinancialCoverage.
+     * @example
+     * // Delete one FinancialCoverage
+     * const FinancialCoverage = await prisma.financialCoverage.delete({
+     *   where: {
+     *     // ... filter to delete one FinancialCoverage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends financialCoverageDeleteArgs>(args: SelectSubset<T, financialCoverageDeleteArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FinancialCoverage.
+     * @param {financialCoverageUpdateArgs} args - Arguments to update one FinancialCoverage.
+     * @example
+     * // Update one FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends financialCoverageUpdateArgs>(args: SelectSubset<T, financialCoverageUpdateArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FinancialCoverages.
+     * @param {financialCoverageDeleteManyArgs} args - Arguments to filter FinancialCoverages to delete.
+     * @example
+     * // Delete a few FinancialCoverages
+     * const { count } = await prisma.financialCoverage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends financialCoverageDeleteManyArgs>(args?: SelectSubset<T, financialCoverageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FinancialCoverages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FinancialCoverages
+     * const financialCoverage = await prisma.financialCoverage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends financialCoverageUpdateManyArgs>(args: SelectSubset<T, financialCoverageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one FinancialCoverage.
+     * @param {financialCoverageUpsertArgs} args - Arguments to update or create a FinancialCoverage.
+     * @example
+     * // Update or create a FinancialCoverage
+     * const financialCoverage = await prisma.financialCoverage.upsert({
+     *   create: {
+     *     // ... data to create a FinancialCoverage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FinancialCoverage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends financialCoverageUpsertArgs>(args: SelectSubset<T, financialCoverageUpsertArgs<ExtArgs>>): Prisma__financialCoverageClient<$Result.GetResult<Prisma.$financialCoveragePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FinancialCoverages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageCountArgs} args - Arguments to filter FinancialCoverages to count.
+     * @example
+     * // Count the number of FinancialCoverages
+     * const count = await prisma.financialCoverage.count({
+     *   where: {
+     *     // ... the filter for the FinancialCoverages we want to count
+     *   }
+     * })
+    **/
+    count<T extends financialCoverageCountArgs>(
+      args?: Subset<T, financialCoverageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FinancialCoverageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FinancialCoverage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinancialCoverageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FinancialCoverageAggregateArgs>(args: Subset<T, FinancialCoverageAggregateArgs>): Prisma.PrismaPromise<GetFinancialCoverageAggregateType<T>>
+
+    /**
+     * Group by FinancialCoverage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialCoverageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends financialCoverageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: financialCoverageGroupByArgs['orderBy'] }
+        : { orderBy?: financialCoverageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, financialCoverageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFinancialCoverageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the financialCoverage model
+   */
+  readonly fields: financialCoverageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for financialCoverage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__financialCoverageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the financialCoverage model
+   */
+  interface financialCoverageFieldRefs {
+    readonly id: FieldRef<"financialCoverage", 'Int'>
+    readonly startedAt: FieldRef<"financialCoverage", 'DateTime'>
+    readonly firstCompleteMonth: FieldRef<"financialCoverage", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * financialCoverage findUnique
+   */
+  export type financialCoverageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter, which financialCoverage to fetch.
+     */
+    where: financialCoverageWhereUniqueInput
+  }
+
+  /**
+   * financialCoverage findUniqueOrThrow
+   */
+  export type financialCoverageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter, which financialCoverage to fetch.
+     */
+    where: financialCoverageWhereUniqueInput
+  }
+
+  /**
+   * financialCoverage findFirst
+   */
+  export type financialCoverageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter, which financialCoverage to fetch.
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialCoverages to fetch.
+     */
+    orderBy?: financialCoverageOrderByWithRelationInput | financialCoverageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for financialCoverages.
+     */
+    cursor?: financialCoverageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialCoverages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialCoverages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of financialCoverages.
+     */
+    distinct?: FinancialCoverageScalarFieldEnum | FinancialCoverageScalarFieldEnum[]
+  }
+
+  /**
+   * financialCoverage findFirstOrThrow
+   */
+  export type financialCoverageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter, which financialCoverage to fetch.
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialCoverages to fetch.
+     */
+    orderBy?: financialCoverageOrderByWithRelationInput | financialCoverageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for financialCoverages.
+     */
+    cursor?: financialCoverageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialCoverages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialCoverages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of financialCoverages.
+     */
+    distinct?: FinancialCoverageScalarFieldEnum | FinancialCoverageScalarFieldEnum[]
+  }
+
+  /**
+   * financialCoverage findMany
+   */
+  export type financialCoverageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter, which financialCoverages to fetch.
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialCoverages to fetch.
+     */
+    orderBy?: financialCoverageOrderByWithRelationInput | financialCoverageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing financialCoverages.
+     */
+    cursor?: financialCoverageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialCoverages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialCoverages.
+     */
+    skip?: number
+    distinct?: FinancialCoverageScalarFieldEnum | FinancialCoverageScalarFieldEnum[]
+  }
+
+  /**
+   * financialCoverage create
+   */
+  export type financialCoverageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * The data needed to create a financialCoverage.
+     */
+    data: XOR<financialCoverageCreateInput, financialCoverageUncheckedCreateInput>
+  }
+
+  /**
+   * financialCoverage createMany
+   */
+  export type financialCoverageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many financialCoverages.
+     */
+    data: financialCoverageCreateManyInput | financialCoverageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * financialCoverage update
+   */
+  export type financialCoverageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * The data needed to update a financialCoverage.
+     */
+    data: XOR<financialCoverageUpdateInput, financialCoverageUncheckedUpdateInput>
+    /**
+     * Choose, which financialCoverage to update.
+     */
+    where: financialCoverageWhereUniqueInput
+  }
+
+  /**
+   * financialCoverage updateMany
+   */
+  export type financialCoverageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update financialCoverages.
+     */
+    data: XOR<financialCoverageUpdateManyMutationInput, financialCoverageUncheckedUpdateManyInput>
+    /**
+     * Filter which financialCoverages to update
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * Limit how many financialCoverages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * financialCoverage upsert
+   */
+  export type financialCoverageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * The filter to search for the financialCoverage to update in case it exists.
+     */
+    where: financialCoverageWhereUniqueInput
+    /**
+     * In case the financialCoverage found by the `where` argument doesn't exist, create a new financialCoverage with this data.
+     */
+    create: XOR<financialCoverageCreateInput, financialCoverageUncheckedCreateInput>
+    /**
+     * In case the financialCoverage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<financialCoverageUpdateInput, financialCoverageUncheckedUpdateInput>
+  }
+
+  /**
+   * financialCoverage delete
+   */
+  export type financialCoverageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+    /**
+     * Filter which financialCoverage to delete.
+     */
+    where: financialCoverageWhereUniqueInput
+  }
+
+  /**
+   * financialCoverage deleteMany
+   */
+  export type financialCoverageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which financialCoverages to delete
+     */
+    where?: financialCoverageWhereInput
+    /**
+     * Limit how many financialCoverages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * financialCoverage without action
+   */
+  export type financialCoverageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialCoverage
+     */
+    select?: financialCoverageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialCoverage
+     */
+    omit?: financialCoverageOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model financialSale
+   */
+
+  export type AggregateFinancialSale = {
+    _count: FinancialSaleCountAggregateOutputType | null
+    _avg: FinancialSaleAvgAggregateOutputType | null
+    _sum: FinancialSaleSumAggregateOutputType | null
+    _min: FinancialSaleMinAggregateOutputType | null
+    _max: FinancialSaleMaxAggregateOutputType | null
+  }
+
+  export type FinancialSaleAvgAggregateOutputType = {
+    id: number | null
+    plataformaId: number | null
+    ingreso: Decimal | null
+    costo: Decimal | null
+    unidades: number | null
+  }
+
+  export type FinancialSaleSumAggregateOutputType = {
+    id: bigint | null
+    plataformaId: number | null
+    ingreso: Decimal | null
+    costo: Decimal | null
+    unidades: number | null
+  }
+
+  export type FinancialSaleMinAggregateOutputType = {
+    id: bigint | null
+    tipo: string | null
+    sourceId: string | null
+    fecha: Date | null
+    vence: Date | null
+    contacto: string | null
+    plataformaId: number | null
+    plataforma: string | null
+    ingreso: Decimal | null
+    costo: Decimal | null
+    unidades: number | null
+    provenance: string | null
+    saleKey: string | null
+    createdAt: Date | null
+  }
+
+  export type FinancialSaleMaxAggregateOutputType = {
+    id: bigint | null
+    tipo: string | null
+    sourceId: string | null
+    fecha: Date | null
+    vence: Date | null
+    contacto: string | null
+    plataformaId: number | null
+    plataforma: string | null
+    ingreso: Decimal | null
+    costo: Decimal | null
+    unidades: number | null
+    provenance: string | null
+    saleKey: string | null
+    createdAt: Date | null
+  }
+
+  export type FinancialSaleCountAggregateOutputType = {
+    id: number
+    tipo: number
+    sourceId: number
+    fecha: number
+    vence: number
+    contacto: number
+    plataformaId: number
+    plataforma: number
+    ingreso: number
+    costo: number
+    unidades: number
+    provenance: number
+    saleKey: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FinancialSaleAvgAggregateInputType = {
+    id?: true
+    plataformaId?: true
+    ingreso?: true
+    costo?: true
+    unidades?: true
+  }
+
+  export type FinancialSaleSumAggregateInputType = {
+    id?: true
+    plataformaId?: true
+    ingreso?: true
+    costo?: true
+    unidades?: true
+  }
+
+  export type FinancialSaleMinAggregateInputType = {
+    id?: true
+    tipo?: true
+    sourceId?: true
+    fecha?: true
+    vence?: true
+    contacto?: true
+    plataformaId?: true
+    plataforma?: true
+    ingreso?: true
+    costo?: true
+    unidades?: true
+    provenance?: true
+    saleKey?: true
+    createdAt?: true
+  }
+
+  export type FinancialSaleMaxAggregateInputType = {
+    id?: true
+    tipo?: true
+    sourceId?: true
+    fecha?: true
+    vence?: true
+    contacto?: true
+    plataformaId?: true
+    plataforma?: true
+    ingreso?: true
+    costo?: true
+    unidades?: true
+    provenance?: true
+    saleKey?: true
+    createdAt?: true
+  }
+
+  export type FinancialSaleCountAggregateInputType = {
+    id?: true
+    tipo?: true
+    sourceId?: true
+    fecha?: true
+    vence?: true
+    contacto?: true
+    plataformaId?: true
+    plataforma?: true
+    ingreso?: true
+    costo?: true
+    unidades?: true
+    provenance?: true
+    saleKey?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FinancialSaleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which financialSale to aggregate.
+     */
+    where?: financialSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialSales to fetch.
+     */
+    orderBy?: financialSaleOrderByWithRelationInput | financialSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: financialSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned financialSales
+    **/
+    _count?: true | FinancialSaleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FinancialSaleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FinancialSaleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FinancialSaleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FinancialSaleMaxAggregateInputType
+  }
+
+  export type GetFinancialSaleAggregateType<T extends FinancialSaleAggregateArgs> = {
+        [P in keyof T & keyof AggregateFinancialSale]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFinancialSale[P]>
+      : GetScalarType<T[P], AggregateFinancialSale[P]>
+  }
+
+
+
+
+  export type financialSaleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: financialSaleWhereInput
+    orderBy?: financialSaleOrderByWithAggregationInput | financialSaleOrderByWithAggregationInput[]
+    by: FinancialSaleScalarFieldEnum[] | FinancialSaleScalarFieldEnum
+    having?: financialSaleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FinancialSaleCountAggregateInputType | true
+    _avg?: FinancialSaleAvgAggregateInputType
+    _sum?: FinancialSaleSumAggregateInputType
+    _min?: FinancialSaleMinAggregateInputType
+    _max?: FinancialSaleMaxAggregateInputType
+  }
+
+  export type FinancialSaleGroupByOutputType = {
+    id: bigint
+    tipo: string
+    sourceId: string
+    fecha: Date
+    vence: Date | null
+    contacto: string
+    plataformaId: number | null
+    plataforma: string
+    ingreso: Decimal
+    costo: Decimal
+    unidades: number
+    provenance: string
+    saleKey: string | null
+    createdAt: Date
+    _count: FinancialSaleCountAggregateOutputType | null
+    _avg: FinancialSaleAvgAggregateOutputType | null
+    _sum: FinancialSaleSumAggregateOutputType | null
+    _min: FinancialSaleMinAggregateOutputType | null
+    _max: FinancialSaleMaxAggregateOutputType | null
+  }
+
+  type GetFinancialSaleGroupByPayload<T extends financialSaleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FinancialSaleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FinancialSaleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FinancialSaleGroupByOutputType[P]>
+            : GetScalarType<T[P], FinancialSaleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type financialSaleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tipo?: boolean
+    sourceId?: boolean
+    fecha?: boolean
+    vence?: boolean
+    contacto?: boolean
+    plataformaId?: boolean
+    plataforma?: boolean
+    ingreso?: boolean
+    costo?: boolean
+    unidades?: boolean
+    provenance?: boolean
+    saleKey?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["financialSale"]>
+
+
+
+  export type financialSaleSelectScalar = {
+    id?: boolean
+    tipo?: boolean
+    sourceId?: boolean
+    fecha?: boolean
+    vence?: boolean
+    contacto?: boolean
+    plataformaId?: boolean
+    plataforma?: boolean
+    ingreso?: boolean
+    costo?: boolean
+    unidades?: boolean
+    provenance?: boolean
+    saleKey?: boolean
+    createdAt?: boolean
+  }
+
+  export type financialSaleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tipo" | "sourceId" | "fecha" | "vence" | "contacto" | "plataformaId" | "plataforma" | "ingreso" | "costo" | "unidades" | "provenance" | "saleKey" | "createdAt", ExtArgs["result"]["financialSale"]>
+
+  export type $financialSalePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "financialSale"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      tipo: string
+      sourceId: string
+      fecha: Date
+      vence: Date | null
+      contacto: string
+      plataformaId: number | null
+      plataforma: string
+      ingreso: Prisma.Decimal
+      costo: Prisma.Decimal
+      unidades: number
+      provenance: string
+      saleKey: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["financialSale"]>
+    composites: {}
+  }
+
+  type financialSaleGetPayload<S extends boolean | null | undefined | financialSaleDefaultArgs> = $Result.GetResult<Prisma.$financialSalePayload, S>
+
+  type financialSaleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<financialSaleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FinancialSaleCountAggregateInputType | true
+    }
+
+  export interface financialSaleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['financialSale'], meta: { name: 'financialSale' } }
+    /**
+     * Find zero or one FinancialSale that matches the filter.
+     * @param {financialSaleFindUniqueArgs} args - Arguments to find a FinancialSale
+     * @example
+     * // Get one FinancialSale
+     * const financialSale = await prisma.financialSale.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends financialSaleFindUniqueArgs>(args: SelectSubset<T, financialSaleFindUniqueArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one FinancialSale that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {financialSaleFindUniqueOrThrowArgs} args - Arguments to find a FinancialSale
+     * @example
+     * // Get one FinancialSale
+     * const financialSale = await prisma.financialSale.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends financialSaleFindUniqueOrThrowArgs>(args: SelectSubset<T, financialSaleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinancialSale that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleFindFirstArgs} args - Arguments to find a FinancialSale
+     * @example
+     * // Get one FinancialSale
+     * const financialSale = await prisma.financialSale.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends financialSaleFindFirstArgs>(args?: SelectSubset<T, financialSaleFindFirstArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first FinancialSale that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleFindFirstOrThrowArgs} args - Arguments to find a FinancialSale
+     * @example
+     * // Get one FinancialSale
+     * const financialSale = await prisma.financialSale.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends financialSaleFindFirstOrThrowArgs>(args?: SelectSubset<T, financialSaleFindFirstOrThrowArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more FinancialSales that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FinancialSales
+     * const financialSales = await prisma.financialSale.findMany()
+     * 
+     * // Get first 10 FinancialSales
+     * const financialSales = await prisma.financialSale.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const financialSaleWithIdOnly = await prisma.financialSale.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends financialSaleFindManyArgs>(args?: SelectSubset<T, financialSaleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a FinancialSale.
+     * @param {financialSaleCreateArgs} args - Arguments to create a FinancialSale.
+     * @example
+     * // Create one FinancialSale
+     * const FinancialSale = await prisma.financialSale.create({
+     *   data: {
+     *     // ... data to create a FinancialSale
+     *   }
+     * })
+     * 
+     */
+    create<T extends financialSaleCreateArgs>(args: SelectSubset<T, financialSaleCreateArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many FinancialSales.
+     * @param {financialSaleCreateManyArgs} args - Arguments to create many FinancialSales.
+     * @example
+     * // Create many FinancialSales
+     * const financialSale = await prisma.financialSale.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends financialSaleCreateManyArgs>(args?: SelectSubset<T, financialSaleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a FinancialSale.
+     * @param {financialSaleDeleteArgs} args - Arguments to delete one FinancialSale.
+     * @example
+     * // Delete one FinancialSale
+     * const FinancialSale = await prisma.financialSale.delete({
+     *   where: {
+     *     // ... filter to delete one FinancialSale
+     *   }
+     * })
+     * 
+     */
+    delete<T extends financialSaleDeleteArgs>(args: SelectSubset<T, financialSaleDeleteArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one FinancialSale.
+     * @param {financialSaleUpdateArgs} args - Arguments to update one FinancialSale.
+     * @example
+     * // Update one FinancialSale
+     * const financialSale = await prisma.financialSale.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends financialSaleUpdateArgs>(args: SelectSubset<T, financialSaleUpdateArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more FinancialSales.
+     * @param {financialSaleDeleteManyArgs} args - Arguments to filter FinancialSales to delete.
+     * @example
+     * // Delete a few FinancialSales
+     * const { count } = await prisma.financialSale.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends financialSaleDeleteManyArgs>(args?: SelectSubset<T, financialSaleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FinancialSales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FinancialSales
+     * const financialSale = await prisma.financialSale.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends financialSaleUpdateManyArgs>(args: SelectSubset<T, financialSaleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one FinancialSale.
+     * @param {financialSaleUpsertArgs} args - Arguments to update or create a FinancialSale.
+     * @example
+     * // Update or create a FinancialSale
+     * const financialSale = await prisma.financialSale.upsert({
+     *   create: {
+     *     // ... data to create a FinancialSale
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FinancialSale we want to update
+     *   }
+     * })
+     */
+    upsert<T extends financialSaleUpsertArgs>(args: SelectSubset<T, financialSaleUpsertArgs<ExtArgs>>): Prisma__financialSaleClient<$Result.GetResult<Prisma.$financialSalePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of FinancialSales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleCountArgs} args - Arguments to filter FinancialSales to count.
+     * @example
+     * // Count the number of FinancialSales
+     * const count = await prisma.financialSale.count({
+     *   where: {
+     *     // ... the filter for the FinancialSales we want to count
+     *   }
+     * })
+    **/
+    count<T extends financialSaleCountArgs>(
+      args?: Subset<T, financialSaleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FinancialSaleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FinancialSale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FinancialSaleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FinancialSaleAggregateArgs>(args: Subset<T, FinancialSaleAggregateArgs>): Prisma.PrismaPromise<GetFinancialSaleAggregateType<T>>
+
+    /**
+     * Group by FinancialSale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {financialSaleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends financialSaleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: financialSaleGroupByArgs['orderBy'] }
+        : { orderBy?: financialSaleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, financialSaleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFinancialSaleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the financialSale model
+   */
+  readonly fields: financialSaleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for financialSale.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__financialSaleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the financialSale model
+   */
+  interface financialSaleFieldRefs {
+    readonly id: FieldRef<"financialSale", 'BigInt'>
+    readonly tipo: FieldRef<"financialSale", 'String'>
+    readonly sourceId: FieldRef<"financialSale", 'String'>
+    readonly fecha: FieldRef<"financialSale", 'DateTime'>
+    readonly vence: FieldRef<"financialSale", 'DateTime'>
+    readonly contacto: FieldRef<"financialSale", 'String'>
+    readonly plataformaId: FieldRef<"financialSale", 'Int'>
+    readonly plataforma: FieldRef<"financialSale", 'String'>
+    readonly ingreso: FieldRef<"financialSale", 'Decimal'>
+    readonly costo: FieldRef<"financialSale", 'Decimal'>
+    readonly unidades: FieldRef<"financialSale", 'Int'>
+    readonly provenance: FieldRef<"financialSale", 'String'>
+    readonly saleKey: FieldRef<"financialSale", 'String'>
+    readonly createdAt: FieldRef<"financialSale", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * financialSale findUnique
+   */
+  export type financialSaleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter, which financialSale to fetch.
+     */
+    where: financialSaleWhereUniqueInput
+  }
+
+  /**
+   * financialSale findUniqueOrThrow
+   */
+  export type financialSaleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter, which financialSale to fetch.
+     */
+    where: financialSaleWhereUniqueInput
+  }
+
+  /**
+   * financialSale findFirst
+   */
+  export type financialSaleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter, which financialSale to fetch.
+     */
+    where?: financialSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialSales to fetch.
+     */
+    orderBy?: financialSaleOrderByWithRelationInput | financialSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for financialSales.
+     */
+    cursor?: financialSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of financialSales.
+     */
+    distinct?: FinancialSaleScalarFieldEnum | FinancialSaleScalarFieldEnum[]
+  }
+
+  /**
+   * financialSale findFirstOrThrow
+   */
+  export type financialSaleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter, which financialSale to fetch.
+     */
+    where?: financialSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialSales to fetch.
+     */
+    orderBy?: financialSaleOrderByWithRelationInput | financialSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for financialSales.
+     */
+    cursor?: financialSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of financialSales.
+     */
+    distinct?: FinancialSaleScalarFieldEnum | FinancialSaleScalarFieldEnum[]
+  }
+
+  /**
+   * financialSale findMany
+   */
+  export type financialSaleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter, which financialSales to fetch.
+     */
+    where?: financialSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of financialSales to fetch.
+     */
+    orderBy?: financialSaleOrderByWithRelationInput | financialSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing financialSales.
+     */
+    cursor?: financialSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` financialSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` financialSales.
+     */
+    skip?: number
+    distinct?: FinancialSaleScalarFieldEnum | FinancialSaleScalarFieldEnum[]
+  }
+
+  /**
+   * financialSale create
+   */
+  export type financialSaleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * The data needed to create a financialSale.
+     */
+    data: XOR<financialSaleCreateInput, financialSaleUncheckedCreateInput>
+  }
+
+  /**
+   * financialSale createMany
+   */
+  export type financialSaleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many financialSales.
+     */
+    data: financialSaleCreateManyInput | financialSaleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * financialSale update
+   */
+  export type financialSaleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * The data needed to update a financialSale.
+     */
+    data: XOR<financialSaleUpdateInput, financialSaleUncheckedUpdateInput>
+    /**
+     * Choose, which financialSale to update.
+     */
+    where: financialSaleWhereUniqueInput
+  }
+
+  /**
+   * financialSale updateMany
+   */
+  export type financialSaleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update financialSales.
+     */
+    data: XOR<financialSaleUpdateManyMutationInput, financialSaleUncheckedUpdateManyInput>
+    /**
+     * Filter which financialSales to update
+     */
+    where?: financialSaleWhereInput
+    /**
+     * Limit how many financialSales to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * financialSale upsert
+   */
+  export type financialSaleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * The filter to search for the financialSale to update in case it exists.
+     */
+    where: financialSaleWhereUniqueInput
+    /**
+     * In case the financialSale found by the `where` argument doesn't exist, create a new financialSale with this data.
+     */
+    create: XOR<financialSaleCreateInput, financialSaleUncheckedCreateInput>
+    /**
+     * In case the financialSale was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<financialSaleUpdateInput, financialSaleUncheckedUpdateInput>
+  }
+
+  /**
+   * financialSale delete
+   */
+  export type financialSaleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+    /**
+     * Filter which financialSale to delete.
+     */
+    where: financialSaleWhereUniqueInput
+  }
+
+  /**
+   * financialSale deleteMany
+   */
+  export type financialSaleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which financialSales to delete
+     */
+    where?: financialSaleWhereInput
+    /**
+     * Limit how many financialSales to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * financialSale without action
+   */
+  export type financialSaleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the financialSale
+     */
+    select?: financialSaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the financialSale
+     */
+    omit?: financialSaleOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model monthlyCloseLog
+   */
+
+  export type AggregateMonthlyCloseLog = {
+    _count: MonthlyCloseLogCountAggregateOutputType | null
+    _avg: MonthlyCloseLogAvgAggregateOutputType | null
+    _sum: MonthlyCloseLogSumAggregateOutputType | null
+    _min: MonthlyCloseLogMinAggregateOutputType | null
+    _max: MonthlyCloseLogMaxAggregateOutputType | null
+  }
+
+  export type MonthlyCloseLogAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MonthlyCloseLogSumAggregateOutputType = {
+    id: bigint | null
+  }
+
+  export type MonthlyCloseLogMinAggregateOutputType = {
+    id: bigint | null
+    periodLabel: string | null
+    status: string | null
+    result: string | null
+    createdAt: Date | null
+  }
+
+  export type MonthlyCloseLogMaxAggregateOutputType = {
+    id: bigint | null
+    periodLabel: string | null
+    status: string | null
+    result: string | null
+    createdAt: Date | null
+  }
+
+  export type MonthlyCloseLogCountAggregateOutputType = {
+    id: number
+    periodLabel: number
+    status: number
+    result: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MonthlyCloseLogAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type MonthlyCloseLogSumAggregateInputType = {
+    id?: true
+  }
+
+  export type MonthlyCloseLogMinAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    status?: true
+    result?: true
+    createdAt?: true
+  }
+
+  export type MonthlyCloseLogMaxAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    status?: true
+    result?: true
+    createdAt?: true
+  }
+
+  export type MonthlyCloseLogCountAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    status?: true
+    result?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MonthlyCloseLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which monthlyCloseLog to aggregate.
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlyCloseLogs to fetch.
+     */
+    orderBy?: monthlyCloseLogOrderByWithRelationInput | monthlyCloseLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: monthlyCloseLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlyCloseLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlyCloseLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned monthlyCloseLogs
+    **/
+    _count?: true | MonthlyCloseLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MonthlyCloseLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MonthlyCloseLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MonthlyCloseLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MonthlyCloseLogMaxAggregateInputType
+  }
+
+  export type GetMonthlyCloseLogAggregateType<T extends MonthlyCloseLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateMonthlyCloseLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMonthlyCloseLog[P]>
+      : GetScalarType<T[P], AggregateMonthlyCloseLog[P]>
+  }
+
+
+
+
+  export type monthlyCloseLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: monthlyCloseLogWhereInput
+    orderBy?: monthlyCloseLogOrderByWithAggregationInput | monthlyCloseLogOrderByWithAggregationInput[]
+    by: MonthlyCloseLogScalarFieldEnum[] | MonthlyCloseLogScalarFieldEnum
+    having?: monthlyCloseLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MonthlyCloseLogCountAggregateInputType | true
+    _avg?: MonthlyCloseLogAvgAggregateInputType
+    _sum?: MonthlyCloseLogSumAggregateInputType
+    _min?: MonthlyCloseLogMinAggregateInputType
+    _max?: MonthlyCloseLogMaxAggregateInputType
+  }
+
+  export type MonthlyCloseLogGroupByOutputType = {
+    id: bigint
+    periodLabel: string
+    status: string
+    result: string
+    createdAt: Date
+    _count: MonthlyCloseLogCountAggregateOutputType | null
+    _avg: MonthlyCloseLogAvgAggregateOutputType | null
+    _sum: MonthlyCloseLogSumAggregateOutputType | null
+    _min: MonthlyCloseLogMinAggregateOutputType | null
+    _max: MonthlyCloseLogMaxAggregateOutputType | null
+  }
+
+  type GetMonthlyCloseLogGroupByPayload<T extends monthlyCloseLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MonthlyCloseLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MonthlyCloseLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MonthlyCloseLogGroupByOutputType[P]>
+            : GetScalarType<T[P], MonthlyCloseLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type monthlyCloseLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    periodLabel?: boolean
+    status?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["monthlyCloseLog"]>
+
+
+
+  export type monthlyCloseLogSelectScalar = {
+    id?: boolean
+    periodLabel?: boolean
+    status?: boolean
+    result?: boolean
+    createdAt?: boolean
+  }
+
+  export type monthlyCloseLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "periodLabel" | "status" | "result" | "createdAt", ExtArgs["result"]["monthlyCloseLog"]>
+
+  export type $monthlyCloseLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "monthlyCloseLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      periodLabel: string
+      status: string
+      result: string
+      createdAt: Date
+    }, ExtArgs["result"]["monthlyCloseLog"]>
+    composites: {}
+  }
+
+  type monthlyCloseLogGetPayload<S extends boolean | null | undefined | monthlyCloseLogDefaultArgs> = $Result.GetResult<Prisma.$monthlyCloseLogPayload, S>
+
+  type monthlyCloseLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<monthlyCloseLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MonthlyCloseLogCountAggregateInputType | true
+    }
+
+  export interface monthlyCloseLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['monthlyCloseLog'], meta: { name: 'monthlyCloseLog' } }
+    /**
+     * Find zero or one MonthlyCloseLog that matches the filter.
+     * @param {monthlyCloseLogFindUniqueArgs} args - Arguments to find a MonthlyCloseLog
+     * @example
+     * // Get one MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends monthlyCloseLogFindUniqueArgs>(args: SelectSubset<T, monthlyCloseLogFindUniqueArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MonthlyCloseLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {monthlyCloseLogFindUniqueOrThrowArgs} args - Arguments to find a MonthlyCloseLog
+     * @example
+     * // Get one MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends monthlyCloseLogFindUniqueOrThrowArgs>(args: SelectSubset<T, monthlyCloseLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MonthlyCloseLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogFindFirstArgs} args - Arguments to find a MonthlyCloseLog
+     * @example
+     * // Get one MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends monthlyCloseLogFindFirstArgs>(args?: SelectSubset<T, monthlyCloseLogFindFirstArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MonthlyCloseLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogFindFirstOrThrowArgs} args - Arguments to find a MonthlyCloseLog
+     * @example
+     * // Get one MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends monthlyCloseLogFindFirstOrThrowArgs>(args?: SelectSubset<T, monthlyCloseLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MonthlyCloseLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MonthlyCloseLogs
+     * const monthlyCloseLogs = await prisma.monthlyCloseLog.findMany()
+     * 
+     * // Get first 10 MonthlyCloseLogs
+     * const monthlyCloseLogs = await prisma.monthlyCloseLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const monthlyCloseLogWithIdOnly = await prisma.monthlyCloseLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends monthlyCloseLogFindManyArgs>(args?: SelectSubset<T, monthlyCloseLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MonthlyCloseLog.
+     * @param {monthlyCloseLogCreateArgs} args - Arguments to create a MonthlyCloseLog.
+     * @example
+     * // Create one MonthlyCloseLog
+     * const MonthlyCloseLog = await prisma.monthlyCloseLog.create({
+     *   data: {
+     *     // ... data to create a MonthlyCloseLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends monthlyCloseLogCreateArgs>(args: SelectSubset<T, monthlyCloseLogCreateArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MonthlyCloseLogs.
+     * @param {monthlyCloseLogCreateManyArgs} args - Arguments to create many MonthlyCloseLogs.
+     * @example
+     * // Create many MonthlyCloseLogs
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends monthlyCloseLogCreateManyArgs>(args?: SelectSubset<T, monthlyCloseLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a MonthlyCloseLog.
+     * @param {monthlyCloseLogDeleteArgs} args - Arguments to delete one MonthlyCloseLog.
+     * @example
+     * // Delete one MonthlyCloseLog
+     * const MonthlyCloseLog = await prisma.monthlyCloseLog.delete({
+     *   where: {
+     *     // ... filter to delete one MonthlyCloseLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends monthlyCloseLogDeleteArgs>(args: SelectSubset<T, monthlyCloseLogDeleteArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MonthlyCloseLog.
+     * @param {monthlyCloseLogUpdateArgs} args - Arguments to update one MonthlyCloseLog.
+     * @example
+     * // Update one MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends monthlyCloseLogUpdateArgs>(args: SelectSubset<T, monthlyCloseLogUpdateArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MonthlyCloseLogs.
+     * @param {monthlyCloseLogDeleteManyArgs} args - Arguments to filter MonthlyCloseLogs to delete.
+     * @example
+     * // Delete a few MonthlyCloseLogs
+     * const { count } = await prisma.monthlyCloseLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends monthlyCloseLogDeleteManyArgs>(args?: SelectSubset<T, monthlyCloseLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MonthlyCloseLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MonthlyCloseLogs
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends monthlyCloseLogUpdateManyArgs>(args: SelectSubset<T, monthlyCloseLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MonthlyCloseLog.
+     * @param {monthlyCloseLogUpsertArgs} args - Arguments to update or create a MonthlyCloseLog.
+     * @example
+     * // Update or create a MonthlyCloseLog
+     * const monthlyCloseLog = await prisma.monthlyCloseLog.upsert({
+     *   create: {
+     *     // ... data to create a MonthlyCloseLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MonthlyCloseLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends monthlyCloseLogUpsertArgs>(args: SelectSubset<T, monthlyCloseLogUpsertArgs<ExtArgs>>): Prisma__monthlyCloseLogClient<$Result.GetResult<Prisma.$monthlyCloseLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MonthlyCloseLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogCountArgs} args - Arguments to filter MonthlyCloseLogs to count.
+     * @example
+     * // Count the number of MonthlyCloseLogs
+     * const count = await prisma.monthlyCloseLog.count({
+     *   where: {
+     *     // ... the filter for the MonthlyCloseLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends monthlyCloseLogCountArgs>(
+      args?: Subset<T, monthlyCloseLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MonthlyCloseLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MonthlyCloseLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MonthlyCloseLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MonthlyCloseLogAggregateArgs>(args: Subset<T, MonthlyCloseLogAggregateArgs>): Prisma.PrismaPromise<GetMonthlyCloseLogAggregateType<T>>
+
+    /**
+     * Group by MonthlyCloseLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlyCloseLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends monthlyCloseLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: monthlyCloseLogGroupByArgs['orderBy'] }
+        : { orderBy?: monthlyCloseLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, monthlyCloseLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMonthlyCloseLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the monthlyCloseLog model
+   */
+  readonly fields: monthlyCloseLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for monthlyCloseLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__monthlyCloseLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the monthlyCloseLog model
+   */
+  interface monthlyCloseLogFieldRefs {
+    readonly id: FieldRef<"monthlyCloseLog", 'BigInt'>
+    readonly periodLabel: FieldRef<"monthlyCloseLog", 'String'>
+    readonly status: FieldRef<"monthlyCloseLog", 'String'>
+    readonly result: FieldRef<"monthlyCloseLog", 'String'>
+    readonly createdAt: FieldRef<"monthlyCloseLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * monthlyCloseLog findUnique
+   */
+  export type monthlyCloseLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlyCloseLog to fetch.
+     */
+    where: monthlyCloseLogWhereUniqueInput
+  }
+
+  /**
+   * monthlyCloseLog findUniqueOrThrow
+   */
+  export type monthlyCloseLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlyCloseLog to fetch.
+     */
+    where: monthlyCloseLogWhereUniqueInput
+  }
+
+  /**
+   * monthlyCloseLog findFirst
+   */
+  export type monthlyCloseLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlyCloseLog to fetch.
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlyCloseLogs to fetch.
+     */
+    orderBy?: monthlyCloseLogOrderByWithRelationInput | monthlyCloseLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for monthlyCloseLogs.
+     */
+    cursor?: monthlyCloseLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlyCloseLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlyCloseLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of monthlyCloseLogs.
+     */
+    distinct?: MonthlyCloseLogScalarFieldEnum | MonthlyCloseLogScalarFieldEnum[]
+  }
+
+  /**
+   * monthlyCloseLog findFirstOrThrow
+   */
+  export type monthlyCloseLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlyCloseLog to fetch.
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlyCloseLogs to fetch.
+     */
+    orderBy?: monthlyCloseLogOrderByWithRelationInput | monthlyCloseLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for monthlyCloseLogs.
+     */
+    cursor?: monthlyCloseLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlyCloseLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlyCloseLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of monthlyCloseLogs.
+     */
+    distinct?: MonthlyCloseLogScalarFieldEnum | MonthlyCloseLogScalarFieldEnum[]
+  }
+
+  /**
+   * monthlyCloseLog findMany
+   */
+  export type monthlyCloseLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlyCloseLogs to fetch.
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlyCloseLogs to fetch.
+     */
+    orderBy?: monthlyCloseLogOrderByWithRelationInput | monthlyCloseLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing monthlyCloseLogs.
+     */
+    cursor?: monthlyCloseLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlyCloseLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlyCloseLogs.
+     */
+    skip?: number
+    distinct?: MonthlyCloseLogScalarFieldEnum | MonthlyCloseLogScalarFieldEnum[]
+  }
+
+  /**
+   * monthlyCloseLog create
+   */
+  export type monthlyCloseLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a monthlyCloseLog.
+     */
+    data: XOR<monthlyCloseLogCreateInput, monthlyCloseLogUncheckedCreateInput>
+  }
+
+  /**
+   * monthlyCloseLog createMany
+   */
+  export type monthlyCloseLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many monthlyCloseLogs.
+     */
+    data: monthlyCloseLogCreateManyInput | monthlyCloseLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * monthlyCloseLog update
+   */
+  export type monthlyCloseLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a monthlyCloseLog.
+     */
+    data: XOR<monthlyCloseLogUpdateInput, monthlyCloseLogUncheckedUpdateInput>
+    /**
+     * Choose, which monthlyCloseLog to update.
+     */
+    where: monthlyCloseLogWhereUniqueInput
+  }
+
+  /**
+   * monthlyCloseLog updateMany
+   */
+  export type monthlyCloseLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update monthlyCloseLogs.
+     */
+    data: XOR<monthlyCloseLogUpdateManyMutationInput, monthlyCloseLogUncheckedUpdateManyInput>
+    /**
+     * Filter which monthlyCloseLogs to update
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * Limit how many monthlyCloseLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * monthlyCloseLog upsert
+   */
+  export type monthlyCloseLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the monthlyCloseLog to update in case it exists.
+     */
+    where: monthlyCloseLogWhereUniqueInput
+    /**
+     * In case the monthlyCloseLog found by the `where` argument doesn't exist, create a new monthlyCloseLog with this data.
+     */
+    create: XOR<monthlyCloseLogCreateInput, monthlyCloseLogUncheckedCreateInput>
+    /**
+     * In case the monthlyCloseLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<monthlyCloseLogUpdateInput, monthlyCloseLogUncheckedUpdateInput>
+  }
+
+  /**
+   * monthlyCloseLog delete
+   */
+  export type monthlyCloseLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+    /**
+     * Filter which monthlyCloseLog to delete.
+     */
+    where: monthlyCloseLogWhereUniqueInput
+  }
+
+  /**
+   * monthlyCloseLog deleteMany
+   */
+  export type monthlyCloseLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which monthlyCloseLogs to delete
+     */
+    where?: monthlyCloseLogWhereInput
+    /**
+     * Limit how many monthlyCloseLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * monthlyCloseLog without action
+   */
+  export type monthlyCloseLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlyCloseLog
+     */
+    select?: monthlyCloseLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlyCloseLog
+     */
+    omit?: monthlyCloseLogOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model monthlySnapshotRevision
+   */
+
+  export type AggregateMonthlySnapshotRevision = {
+    _count: MonthlySnapshotRevisionCountAggregateOutputType | null
+    _avg: MonthlySnapshotRevisionAvgAggregateOutputType | null
+    _sum: MonthlySnapshotRevisionSumAggregateOutputType | null
+    _min: MonthlySnapshotRevisionMinAggregateOutputType | null
+    _max: MonthlySnapshotRevisionMaxAggregateOutputType | null
+  }
+
+  export type MonthlySnapshotRevisionAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type MonthlySnapshotRevisionSumAggregateOutputType = {
+    id: bigint | null
+  }
+
+  export type MonthlySnapshotRevisionMinAggregateOutputType = {
+    id: bigint | null
+    periodLabel: string | null
+    actor: string | null
+    reason: string | null
+    evidence: string | null
+    createdAt: Date | null
+  }
+
+  export type MonthlySnapshotRevisionMaxAggregateOutputType = {
+    id: bigint | null
+    periodLabel: string | null
+    actor: string | null
+    reason: string | null
+    evidence: string | null
+    createdAt: Date | null
+  }
+
+  export type MonthlySnapshotRevisionCountAggregateOutputType = {
+    id: number
+    periodLabel: number
+    actor: number
+    reason: number
+    evidence: number
+    replacement: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MonthlySnapshotRevisionAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type MonthlySnapshotRevisionSumAggregateInputType = {
+    id?: true
+  }
+
+  export type MonthlySnapshotRevisionMinAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    actor?: true
+    reason?: true
+    evidence?: true
+    createdAt?: true
+  }
+
+  export type MonthlySnapshotRevisionMaxAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    actor?: true
+    reason?: true
+    evidence?: true
+    createdAt?: true
+  }
+
+  export type MonthlySnapshotRevisionCountAggregateInputType = {
+    id?: true
+    periodLabel?: true
+    actor?: true
+    reason?: true
+    evidence?: true
+    replacement?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MonthlySnapshotRevisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which monthlySnapshotRevision to aggregate.
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlySnapshotRevisions to fetch.
+     */
+    orderBy?: monthlySnapshotRevisionOrderByWithRelationInput | monthlySnapshotRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: monthlySnapshotRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlySnapshotRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlySnapshotRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned monthlySnapshotRevisions
+    **/
+    _count?: true | MonthlySnapshotRevisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MonthlySnapshotRevisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MonthlySnapshotRevisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MonthlySnapshotRevisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MonthlySnapshotRevisionMaxAggregateInputType
+  }
+
+  export type GetMonthlySnapshotRevisionAggregateType<T extends MonthlySnapshotRevisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMonthlySnapshotRevision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMonthlySnapshotRevision[P]>
+      : GetScalarType<T[P], AggregateMonthlySnapshotRevision[P]>
+  }
+
+
+
+
+  export type monthlySnapshotRevisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: monthlySnapshotRevisionWhereInput
+    orderBy?: monthlySnapshotRevisionOrderByWithAggregationInput | monthlySnapshotRevisionOrderByWithAggregationInput[]
+    by: MonthlySnapshotRevisionScalarFieldEnum[] | MonthlySnapshotRevisionScalarFieldEnum
+    having?: monthlySnapshotRevisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MonthlySnapshotRevisionCountAggregateInputType | true
+    _avg?: MonthlySnapshotRevisionAvgAggregateInputType
+    _sum?: MonthlySnapshotRevisionSumAggregateInputType
+    _min?: MonthlySnapshotRevisionMinAggregateInputType
+    _max?: MonthlySnapshotRevisionMaxAggregateInputType
+  }
+
+  export type MonthlySnapshotRevisionGroupByOutputType = {
+    id: bigint
+    periodLabel: string
+    actor: string
+    reason: string
+    evidence: string
+    replacement: JsonValue
+    createdAt: Date
+    _count: MonthlySnapshotRevisionCountAggregateOutputType | null
+    _avg: MonthlySnapshotRevisionAvgAggregateOutputType | null
+    _sum: MonthlySnapshotRevisionSumAggregateOutputType | null
+    _min: MonthlySnapshotRevisionMinAggregateOutputType | null
+    _max: MonthlySnapshotRevisionMaxAggregateOutputType | null
+  }
+
+  type GetMonthlySnapshotRevisionGroupByPayload<T extends monthlySnapshotRevisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MonthlySnapshotRevisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MonthlySnapshotRevisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MonthlySnapshotRevisionGroupByOutputType[P]>
+            : GetScalarType<T[P], MonthlySnapshotRevisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type monthlySnapshotRevisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    periodLabel?: boolean
+    actor?: boolean
+    reason?: boolean
+    evidence?: boolean
+    replacement?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["monthlySnapshotRevision"]>
+
+
+
+  export type monthlySnapshotRevisionSelectScalar = {
+    id?: boolean
+    periodLabel?: boolean
+    actor?: boolean
+    reason?: boolean
+    evidence?: boolean
+    replacement?: boolean
+    createdAt?: boolean
+  }
+
+  export type monthlySnapshotRevisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "periodLabel" | "actor" | "reason" | "evidence" | "replacement" | "createdAt", ExtArgs["result"]["monthlySnapshotRevision"]>
+
+  export type $monthlySnapshotRevisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "monthlySnapshotRevision"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      periodLabel: string
+      actor: string
+      reason: string
+      evidence: string
+      replacement: Prisma.JsonValue
+      createdAt: Date
+    }, ExtArgs["result"]["monthlySnapshotRevision"]>
+    composites: {}
+  }
+
+  type monthlySnapshotRevisionGetPayload<S extends boolean | null | undefined | monthlySnapshotRevisionDefaultArgs> = $Result.GetResult<Prisma.$monthlySnapshotRevisionPayload, S>
+
+  type monthlySnapshotRevisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<monthlySnapshotRevisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MonthlySnapshotRevisionCountAggregateInputType | true
+    }
+
+  export interface monthlySnapshotRevisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['monthlySnapshotRevision'], meta: { name: 'monthlySnapshotRevision' } }
+    /**
+     * Find zero or one MonthlySnapshotRevision that matches the filter.
+     * @param {monthlySnapshotRevisionFindUniqueArgs} args - Arguments to find a MonthlySnapshotRevision
+     * @example
+     * // Get one MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends monthlySnapshotRevisionFindUniqueArgs>(args: SelectSubset<T, monthlySnapshotRevisionFindUniqueArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MonthlySnapshotRevision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {monthlySnapshotRevisionFindUniqueOrThrowArgs} args - Arguments to find a MonthlySnapshotRevision
+     * @example
+     * // Get one MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends monthlySnapshotRevisionFindUniqueOrThrowArgs>(args: SelectSubset<T, monthlySnapshotRevisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MonthlySnapshotRevision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionFindFirstArgs} args - Arguments to find a MonthlySnapshotRevision
+     * @example
+     * // Get one MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends monthlySnapshotRevisionFindFirstArgs>(args?: SelectSubset<T, monthlySnapshotRevisionFindFirstArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MonthlySnapshotRevision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionFindFirstOrThrowArgs} args - Arguments to find a MonthlySnapshotRevision
+     * @example
+     * // Get one MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends monthlySnapshotRevisionFindFirstOrThrowArgs>(args?: SelectSubset<T, monthlySnapshotRevisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MonthlySnapshotRevisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MonthlySnapshotRevisions
+     * const monthlySnapshotRevisions = await prisma.monthlySnapshotRevision.findMany()
+     * 
+     * // Get first 10 MonthlySnapshotRevisions
+     * const monthlySnapshotRevisions = await prisma.monthlySnapshotRevision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const monthlySnapshotRevisionWithIdOnly = await prisma.monthlySnapshotRevision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends monthlySnapshotRevisionFindManyArgs>(args?: SelectSubset<T, monthlySnapshotRevisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MonthlySnapshotRevision.
+     * @param {monthlySnapshotRevisionCreateArgs} args - Arguments to create a MonthlySnapshotRevision.
+     * @example
+     * // Create one MonthlySnapshotRevision
+     * const MonthlySnapshotRevision = await prisma.monthlySnapshotRevision.create({
+     *   data: {
+     *     // ... data to create a MonthlySnapshotRevision
+     *   }
+     * })
+     * 
+     */
+    create<T extends monthlySnapshotRevisionCreateArgs>(args: SelectSubset<T, monthlySnapshotRevisionCreateArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MonthlySnapshotRevisions.
+     * @param {monthlySnapshotRevisionCreateManyArgs} args - Arguments to create many MonthlySnapshotRevisions.
+     * @example
+     * // Create many MonthlySnapshotRevisions
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends monthlySnapshotRevisionCreateManyArgs>(args?: SelectSubset<T, monthlySnapshotRevisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a MonthlySnapshotRevision.
+     * @param {monthlySnapshotRevisionDeleteArgs} args - Arguments to delete one MonthlySnapshotRevision.
+     * @example
+     * // Delete one MonthlySnapshotRevision
+     * const MonthlySnapshotRevision = await prisma.monthlySnapshotRevision.delete({
+     *   where: {
+     *     // ... filter to delete one MonthlySnapshotRevision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends monthlySnapshotRevisionDeleteArgs>(args: SelectSubset<T, monthlySnapshotRevisionDeleteArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MonthlySnapshotRevision.
+     * @param {monthlySnapshotRevisionUpdateArgs} args - Arguments to update one MonthlySnapshotRevision.
+     * @example
+     * // Update one MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends monthlySnapshotRevisionUpdateArgs>(args: SelectSubset<T, monthlySnapshotRevisionUpdateArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MonthlySnapshotRevisions.
+     * @param {monthlySnapshotRevisionDeleteManyArgs} args - Arguments to filter MonthlySnapshotRevisions to delete.
+     * @example
+     * // Delete a few MonthlySnapshotRevisions
+     * const { count } = await prisma.monthlySnapshotRevision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends monthlySnapshotRevisionDeleteManyArgs>(args?: SelectSubset<T, monthlySnapshotRevisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MonthlySnapshotRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MonthlySnapshotRevisions
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends monthlySnapshotRevisionUpdateManyArgs>(args: SelectSubset<T, monthlySnapshotRevisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MonthlySnapshotRevision.
+     * @param {monthlySnapshotRevisionUpsertArgs} args - Arguments to update or create a MonthlySnapshotRevision.
+     * @example
+     * // Update or create a MonthlySnapshotRevision
+     * const monthlySnapshotRevision = await prisma.monthlySnapshotRevision.upsert({
+     *   create: {
+     *     // ... data to create a MonthlySnapshotRevision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MonthlySnapshotRevision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends monthlySnapshotRevisionUpsertArgs>(args: SelectSubset<T, monthlySnapshotRevisionUpsertArgs<ExtArgs>>): Prisma__monthlySnapshotRevisionClient<$Result.GetResult<Prisma.$monthlySnapshotRevisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MonthlySnapshotRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionCountArgs} args - Arguments to filter MonthlySnapshotRevisions to count.
+     * @example
+     * // Count the number of MonthlySnapshotRevisions
+     * const count = await prisma.monthlySnapshotRevision.count({
+     *   where: {
+     *     // ... the filter for the MonthlySnapshotRevisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends monthlySnapshotRevisionCountArgs>(
+      args?: Subset<T, monthlySnapshotRevisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MonthlySnapshotRevisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MonthlySnapshotRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MonthlySnapshotRevisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MonthlySnapshotRevisionAggregateArgs>(args: Subset<T, MonthlySnapshotRevisionAggregateArgs>): Prisma.PrismaPromise<GetMonthlySnapshotRevisionAggregateType<T>>
+
+    /**
+     * Group by MonthlySnapshotRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {monthlySnapshotRevisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends monthlySnapshotRevisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: monthlySnapshotRevisionGroupByArgs['orderBy'] }
+        : { orderBy?: monthlySnapshotRevisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, monthlySnapshotRevisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMonthlySnapshotRevisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the monthlySnapshotRevision model
+   */
+  readonly fields: monthlySnapshotRevisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for monthlySnapshotRevision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__monthlySnapshotRevisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the monthlySnapshotRevision model
+   */
+  interface monthlySnapshotRevisionFieldRefs {
+    readonly id: FieldRef<"monthlySnapshotRevision", 'BigInt'>
+    readonly periodLabel: FieldRef<"monthlySnapshotRevision", 'String'>
+    readonly actor: FieldRef<"monthlySnapshotRevision", 'String'>
+    readonly reason: FieldRef<"monthlySnapshotRevision", 'String'>
+    readonly evidence: FieldRef<"monthlySnapshotRevision", 'String'>
+    readonly replacement: FieldRef<"monthlySnapshotRevision", 'Json'>
+    readonly createdAt: FieldRef<"monthlySnapshotRevision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * monthlySnapshotRevision findUnique
+   */
+  export type monthlySnapshotRevisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlySnapshotRevision to fetch.
+     */
+    where: monthlySnapshotRevisionWhereUniqueInput
+  }
+
+  /**
+   * monthlySnapshotRevision findUniqueOrThrow
+   */
+  export type monthlySnapshotRevisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlySnapshotRevision to fetch.
+     */
+    where: monthlySnapshotRevisionWhereUniqueInput
+  }
+
+  /**
+   * monthlySnapshotRevision findFirst
+   */
+  export type monthlySnapshotRevisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlySnapshotRevision to fetch.
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlySnapshotRevisions to fetch.
+     */
+    orderBy?: monthlySnapshotRevisionOrderByWithRelationInput | monthlySnapshotRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for monthlySnapshotRevisions.
+     */
+    cursor?: monthlySnapshotRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlySnapshotRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlySnapshotRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of monthlySnapshotRevisions.
+     */
+    distinct?: MonthlySnapshotRevisionScalarFieldEnum | MonthlySnapshotRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * monthlySnapshotRevision findFirstOrThrow
+   */
+  export type monthlySnapshotRevisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlySnapshotRevision to fetch.
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlySnapshotRevisions to fetch.
+     */
+    orderBy?: monthlySnapshotRevisionOrderByWithRelationInput | monthlySnapshotRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for monthlySnapshotRevisions.
+     */
+    cursor?: monthlySnapshotRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlySnapshotRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlySnapshotRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of monthlySnapshotRevisions.
+     */
+    distinct?: MonthlySnapshotRevisionScalarFieldEnum | MonthlySnapshotRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * monthlySnapshotRevision findMany
+   */
+  export type monthlySnapshotRevisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter, which monthlySnapshotRevisions to fetch.
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of monthlySnapshotRevisions to fetch.
+     */
+    orderBy?: monthlySnapshotRevisionOrderByWithRelationInput | monthlySnapshotRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing monthlySnapshotRevisions.
+     */
+    cursor?: monthlySnapshotRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` monthlySnapshotRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` monthlySnapshotRevisions.
+     */
+    skip?: number
+    distinct?: MonthlySnapshotRevisionScalarFieldEnum | MonthlySnapshotRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * monthlySnapshotRevision create
+   */
+  export type monthlySnapshotRevisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * The data needed to create a monthlySnapshotRevision.
+     */
+    data: XOR<monthlySnapshotRevisionCreateInput, monthlySnapshotRevisionUncheckedCreateInput>
+  }
+
+  /**
+   * monthlySnapshotRevision createMany
+   */
+  export type monthlySnapshotRevisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many monthlySnapshotRevisions.
+     */
+    data: monthlySnapshotRevisionCreateManyInput | monthlySnapshotRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * monthlySnapshotRevision update
+   */
+  export type monthlySnapshotRevisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * The data needed to update a monthlySnapshotRevision.
+     */
+    data: XOR<monthlySnapshotRevisionUpdateInput, monthlySnapshotRevisionUncheckedUpdateInput>
+    /**
+     * Choose, which monthlySnapshotRevision to update.
+     */
+    where: monthlySnapshotRevisionWhereUniqueInput
+  }
+
+  /**
+   * monthlySnapshotRevision updateMany
+   */
+  export type monthlySnapshotRevisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update monthlySnapshotRevisions.
+     */
+    data: XOR<monthlySnapshotRevisionUpdateManyMutationInput, monthlySnapshotRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which monthlySnapshotRevisions to update
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * Limit how many monthlySnapshotRevisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * monthlySnapshotRevision upsert
+   */
+  export type monthlySnapshotRevisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * The filter to search for the monthlySnapshotRevision to update in case it exists.
+     */
+    where: monthlySnapshotRevisionWhereUniqueInput
+    /**
+     * In case the monthlySnapshotRevision found by the `where` argument doesn't exist, create a new monthlySnapshotRevision with this data.
+     */
+    create: XOR<monthlySnapshotRevisionCreateInput, monthlySnapshotRevisionUncheckedCreateInput>
+    /**
+     * In case the monthlySnapshotRevision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<monthlySnapshotRevisionUpdateInput, monthlySnapshotRevisionUncheckedUpdateInput>
+  }
+
+  /**
+   * monthlySnapshotRevision delete
+   */
+  export type monthlySnapshotRevisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+    /**
+     * Filter which monthlySnapshotRevision to delete.
+     */
+    where: monthlySnapshotRevisionWhereUniqueInput
+  }
+
+  /**
+   * monthlySnapshotRevision deleteMany
+   */
+  export type monthlySnapshotRevisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which monthlySnapshotRevisions to delete
+     */
+    where?: monthlySnapshotRevisionWhereInput
+    /**
+     * Limit how many monthlySnapshotRevisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * monthlySnapshotRevision without action
+   */
+  export type monthlySnapshotRevisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the monthlySnapshotRevision
+     */
+    select?: monthlySnapshotRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the monthlySnapshotRevision
+     */
+    omit?: monthlySnapshotRevisionOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -17516,7 +21601,6 @@ export namespace Prisma {
     fecha_vencimiento: 'fecha_vencimiento',
     meses_pagados: 'meses_pagados',
     total_pagado_completa: 'total_pagado_completa',
-    estado: 'estado',
     comentario: 'comentario',
     updatedAt: 'updatedAt',
     contrasena: 'contrasena',
@@ -17539,7 +21623,6 @@ export namespace Prisma {
     fecha_vencimiento: 'fecha_vencimiento',
     meses_pagados: 'meses_pagados',
     total_pagado: 'total_pagado',
-    estado: 'estado',
     comentario: 'comentario',
     updatedAt: 'updatedAt',
     total_ganado: 'total_ganado',
@@ -17712,6 +21795,59 @@ export namespace Prisma {
   export type AdminSecurityEventScalarFieldEnum = (typeof AdminSecurityEventScalarFieldEnum)[keyof typeof AdminSecurityEventScalarFieldEnum]
 
 
+  export const FinancialCoverageScalarFieldEnum: {
+    id: 'id',
+    startedAt: 'startedAt',
+    firstCompleteMonth: 'firstCompleteMonth'
+  };
+
+  export type FinancialCoverageScalarFieldEnum = (typeof FinancialCoverageScalarFieldEnum)[keyof typeof FinancialCoverageScalarFieldEnum]
+
+
+  export const FinancialSaleScalarFieldEnum: {
+    id: 'id',
+    tipo: 'tipo',
+    sourceId: 'sourceId',
+    fecha: 'fecha',
+    vence: 'vence',
+    contacto: 'contacto',
+    plataformaId: 'plataformaId',
+    plataforma: 'plataforma',
+    ingreso: 'ingreso',
+    costo: 'costo',
+    unidades: 'unidades',
+    provenance: 'provenance',
+    saleKey: 'saleKey',
+    createdAt: 'createdAt'
+  };
+
+  export type FinancialSaleScalarFieldEnum = (typeof FinancialSaleScalarFieldEnum)[keyof typeof FinancialSaleScalarFieldEnum]
+
+
+  export const MonthlyCloseLogScalarFieldEnum: {
+    id: 'id',
+    periodLabel: 'periodLabel',
+    status: 'status',
+    result: 'result',
+    createdAt: 'createdAt'
+  };
+
+  export type MonthlyCloseLogScalarFieldEnum = (typeof MonthlyCloseLogScalarFieldEnum)[keyof typeof MonthlyCloseLogScalarFieldEnum]
+
+
+  export const MonthlySnapshotRevisionScalarFieldEnum: {
+    id: 'id',
+    periodLabel: 'periodLabel',
+    actor: 'actor',
+    reason: 'reason',
+    evidence: 'evidence',
+    replacement: 'replacement',
+    createdAt: 'createdAt'
+  };
+
+  export type MonthlySnapshotRevisionScalarFieldEnum = (typeof MonthlySnapshotRevisionScalarFieldEnum)[keyof typeof MonthlySnapshotRevisionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -17755,7 +21891,6 @@ export namespace Prisma {
   export const cuentascompletasOrderByRelevanceFieldEnum: {
     contacto: 'contacto',
     proveedor: 'proveedor',
-    estado: 'estado',
     comentario: 'comentario',
     contrasena: 'contrasena',
     correo: 'correo'
@@ -17768,7 +21903,6 @@ export namespace Prisma {
     contacto: 'contacto',
     nro_pantalla: 'nro_pantalla',
     pin: 'pin',
-    estado: 'estado',
     comentario: 'comentario'
   };
 
@@ -17887,6 +22021,44 @@ export namespace Prisma {
   };
 
   export type adminSecurityEventOrderByRelevanceFieldEnum = (typeof adminSecurityEventOrderByRelevanceFieldEnum)[keyof typeof adminSecurityEventOrderByRelevanceFieldEnum]
+
+
+  export const financialCoverageOrderByRelevanceFieldEnum: {
+    firstCompleteMonth: 'firstCompleteMonth'
+  };
+
+  export type financialCoverageOrderByRelevanceFieldEnum = (typeof financialCoverageOrderByRelevanceFieldEnum)[keyof typeof financialCoverageOrderByRelevanceFieldEnum]
+
+
+  export const financialSaleOrderByRelevanceFieldEnum: {
+    tipo: 'tipo',
+    sourceId: 'sourceId',
+    contacto: 'contacto',
+    plataforma: 'plataforma',
+    provenance: 'provenance',
+    saleKey: 'saleKey'
+  };
+
+  export type financialSaleOrderByRelevanceFieldEnum = (typeof financialSaleOrderByRelevanceFieldEnum)[keyof typeof financialSaleOrderByRelevanceFieldEnum]
+
+
+  export const monthlyCloseLogOrderByRelevanceFieldEnum: {
+    periodLabel: 'periodLabel',
+    status: 'status',
+    result: 'result'
+  };
+
+  export type monthlyCloseLogOrderByRelevanceFieldEnum = (typeof monthlyCloseLogOrderByRelevanceFieldEnum)[keyof typeof monthlyCloseLogOrderByRelevanceFieldEnum]
+
+
+  export const monthlySnapshotRevisionOrderByRelevanceFieldEnum: {
+    periodLabel: 'periodLabel',
+    actor: 'actor',
+    reason: 'reason',
+    evidence: 'evidence'
+  };
+
+  export type monthlySnapshotRevisionOrderByRelevanceFieldEnum = (typeof monthlySnapshotRevisionOrderByRelevanceFieldEnum)[keyof typeof monthlySnapshotRevisionOrderByRelevanceFieldEnum]
 
 
   /**
@@ -18046,7 +22218,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeNullableFilter<"cuentascompletas"> | Date | string | null
     meses_pagados?: IntNullableFilter<"cuentascompletas"> | number | null
     total_pagado_completa?: DecimalNullableFilter<"cuentascompletas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringNullableFilter<"cuentascompletas"> | string | null
     comentario?: StringNullableFilter<"cuentascompletas"> | string | null
     updatedAt?: DateTimeFilter<"cuentascompletas"> | Date | string
     contrasena?: StringFilter<"cuentascompletas"> | string
@@ -18067,7 +22238,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrderInput | SortOrder
     meses_pagados?: SortOrderInput | SortOrder
     total_pagado_completa?: SortOrderInput | SortOrder
-    estado?: SortOrderInput | SortOrder
     comentario?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     contrasena?: SortOrder
@@ -18092,7 +22262,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeNullableFilter<"cuentascompletas"> | Date | string | null
     meses_pagados?: IntNullableFilter<"cuentascompletas"> | number | null
     total_pagado_completa?: DecimalNullableFilter<"cuentascompletas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringNullableFilter<"cuentascompletas"> | string | null
     comentario?: StringNullableFilter<"cuentascompletas"> | string | null
     updatedAt?: DateTimeFilter<"cuentascompletas"> | Date | string
     contrasena?: StringFilter<"cuentascompletas"> | string
@@ -18113,7 +22282,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrderInput | SortOrder
     meses_pagados?: SortOrderInput | SortOrder
     total_pagado_completa?: SortOrderInput | SortOrder
-    estado?: SortOrderInput | SortOrder
     comentario?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     contrasena?: SortOrder
@@ -18140,7 +22308,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeNullableWithAggregatesFilter<"cuentascompletas"> | Date | string | null
     meses_pagados?: IntNullableWithAggregatesFilter<"cuentascompletas"> | number | null
     total_pagado_completa?: DecimalNullableWithAggregatesFilter<"cuentascompletas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringNullableWithAggregatesFilter<"cuentascompletas"> | string | null
     comentario?: StringNullableWithAggregatesFilter<"cuentascompletas"> | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"cuentascompletas"> | Date | string
     contrasena?: StringWithAggregatesFilter<"cuentascompletas"> | string
@@ -18163,7 +22330,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFilter<"pantallas"> | Date | string
     meses_pagados?: IntNullableFilter<"pantallas"> | number | null
     total_pagado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFilter<"pantallas"> | string
     comentario?: StringNullableFilter<"pantallas"> | string | null
     updatedAt?: DateTimeFilter<"pantallas"> | Date | string
     total_ganado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
@@ -18183,7 +22349,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrderInput | SortOrder
     total_pagado?: SortOrderInput | SortOrder
-    estado?: SortOrder
     comentario?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     total_ganado?: SortOrderInput | SortOrder
@@ -18207,7 +22372,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFilter<"pantallas"> | Date | string
     meses_pagados?: IntNullableFilter<"pantallas"> | number | null
     total_pagado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFilter<"pantallas"> | string
     comentario?: StringNullableFilter<"pantallas"> | string | null
     updatedAt?: DateTimeFilter<"pantallas"> | Date | string
     total_ganado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
@@ -18227,7 +22391,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrderInput | SortOrder
     total_pagado?: SortOrderInput | SortOrder
-    estado?: SortOrder
     comentario?: SortOrderInput | SortOrder
     updatedAt?: SortOrder
     total_ganado?: SortOrderInput | SortOrder
@@ -18253,7 +22416,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeWithAggregatesFilter<"pantallas"> | Date | string
     meses_pagados?: IntNullableWithAggregatesFilter<"pantallas"> | number | null
     total_pagado?: DecimalNullableWithAggregatesFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringWithAggregatesFilter<"pantallas"> | string
     comentario?: StringNullableWithAggregatesFilter<"pantallas"> | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"pantallas"> | Date | string
     total_ganado?: DecimalNullableWithAggregatesFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
@@ -19117,6 +23279,271 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"adminSecurityEvent"> | Date | string
   }
 
+  export type financialCoverageWhereInput = {
+    AND?: financialCoverageWhereInput | financialCoverageWhereInput[]
+    OR?: financialCoverageWhereInput[]
+    NOT?: financialCoverageWhereInput | financialCoverageWhereInput[]
+    id?: IntFilter<"financialCoverage"> | number
+    startedAt?: DateTimeFilter<"financialCoverage"> | Date | string
+    firstCompleteMonth?: StringFilter<"financialCoverage"> | string
+  }
+
+  export type financialCoverageOrderByWithRelationInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    firstCompleteMonth?: SortOrder
+    _relevance?: financialCoverageOrderByRelevanceInput
+  }
+
+  export type financialCoverageWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: financialCoverageWhereInput | financialCoverageWhereInput[]
+    OR?: financialCoverageWhereInput[]
+    NOT?: financialCoverageWhereInput | financialCoverageWhereInput[]
+    startedAt?: DateTimeFilter<"financialCoverage"> | Date | string
+    firstCompleteMonth?: StringFilter<"financialCoverage"> | string
+  }, "id">
+
+  export type financialCoverageOrderByWithAggregationInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    firstCompleteMonth?: SortOrder
+    _count?: financialCoverageCountOrderByAggregateInput
+    _avg?: financialCoverageAvgOrderByAggregateInput
+    _max?: financialCoverageMaxOrderByAggregateInput
+    _min?: financialCoverageMinOrderByAggregateInput
+    _sum?: financialCoverageSumOrderByAggregateInput
+  }
+
+  export type financialCoverageScalarWhereWithAggregatesInput = {
+    AND?: financialCoverageScalarWhereWithAggregatesInput | financialCoverageScalarWhereWithAggregatesInput[]
+    OR?: financialCoverageScalarWhereWithAggregatesInput[]
+    NOT?: financialCoverageScalarWhereWithAggregatesInput | financialCoverageScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"financialCoverage"> | number
+    startedAt?: DateTimeWithAggregatesFilter<"financialCoverage"> | Date | string
+    firstCompleteMonth?: StringWithAggregatesFilter<"financialCoverage"> | string
+  }
+
+  export type financialSaleWhereInput = {
+    AND?: financialSaleWhereInput | financialSaleWhereInput[]
+    OR?: financialSaleWhereInput[]
+    NOT?: financialSaleWhereInput | financialSaleWhereInput[]
+    id?: BigIntFilter<"financialSale"> | bigint | number
+    tipo?: StringFilter<"financialSale"> | string
+    sourceId?: StringFilter<"financialSale"> | string
+    fecha?: DateTimeFilter<"financialSale"> | Date | string
+    vence?: DateTimeNullableFilter<"financialSale"> | Date | string | null
+    contacto?: StringFilter<"financialSale"> | string
+    plataformaId?: IntNullableFilter<"financialSale"> | number | null
+    plataforma?: StringFilter<"financialSale"> | string
+    ingreso?: DecimalFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    unidades?: IntFilter<"financialSale"> | number
+    provenance?: StringFilter<"financialSale"> | string
+    saleKey?: StringNullableFilter<"financialSale"> | string | null
+    createdAt?: DateTimeFilter<"financialSale"> | Date | string
+  }
+
+  export type financialSaleOrderByWithRelationInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    sourceId?: SortOrder
+    fecha?: SortOrder
+    vence?: SortOrderInput | SortOrder
+    contacto?: SortOrder
+    plataformaId?: SortOrderInput | SortOrder
+    plataforma?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+    provenance?: SortOrder
+    saleKey?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: financialSaleOrderByRelevanceInput
+  }
+
+  export type financialSaleWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    saleKey?: string
+    AND?: financialSaleWhereInput | financialSaleWhereInput[]
+    OR?: financialSaleWhereInput[]
+    NOT?: financialSaleWhereInput | financialSaleWhereInput[]
+    tipo?: StringFilter<"financialSale"> | string
+    sourceId?: StringFilter<"financialSale"> | string
+    fecha?: DateTimeFilter<"financialSale"> | Date | string
+    vence?: DateTimeNullableFilter<"financialSale"> | Date | string | null
+    contacto?: StringFilter<"financialSale"> | string
+    plataformaId?: IntNullableFilter<"financialSale"> | number | null
+    plataforma?: StringFilter<"financialSale"> | string
+    ingreso?: DecimalFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    unidades?: IntFilter<"financialSale"> | number
+    provenance?: StringFilter<"financialSale"> | string
+    createdAt?: DateTimeFilter<"financialSale"> | Date | string
+  }, "id" | "saleKey">
+
+  export type financialSaleOrderByWithAggregationInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    sourceId?: SortOrder
+    fecha?: SortOrder
+    vence?: SortOrderInput | SortOrder
+    contacto?: SortOrder
+    plataformaId?: SortOrderInput | SortOrder
+    plataforma?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+    provenance?: SortOrder
+    saleKey?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: financialSaleCountOrderByAggregateInput
+    _avg?: financialSaleAvgOrderByAggregateInput
+    _max?: financialSaleMaxOrderByAggregateInput
+    _min?: financialSaleMinOrderByAggregateInput
+    _sum?: financialSaleSumOrderByAggregateInput
+  }
+
+  export type financialSaleScalarWhereWithAggregatesInput = {
+    AND?: financialSaleScalarWhereWithAggregatesInput | financialSaleScalarWhereWithAggregatesInput[]
+    OR?: financialSaleScalarWhereWithAggregatesInput[]
+    NOT?: financialSaleScalarWhereWithAggregatesInput | financialSaleScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"financialSale"> | bigint | number
+    tipo?: StringWithAggregatesFilter<"financialSale"> | string
+    sourceId?: StringWithAggregatesFilter<"financialSale"> | string
+    fecha?: DateTimeWithAggregatesFilter<"financialSale"> | Date | string
+    vence?: DateTimeNullableWithAggregatesFilter<"financialSale"> | Date | string | null
+    contacto?: StringWithAggregatesFilter<"financialSale"> | string
+    plataformaId?: IntNullableWithAggregatesFilter<"financialSale"> | number | null
+    plataforma?: StringWithAggregatesFilter<"financialSale"> | string
+    ingreso?: DecimalWithAggregatesFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    costo?: DecimalWithAggregatesFilter<"financialSale"> | Decimal | DecimalJsLike | number | string
+    unidades?: IntWithAggregatesFilter<"financialSale"> | number
+    provenance?: StringWithAggregatesFilter<"financialSale"> | string
+    saleKey?: StringNullableWithAggregatesFilter<"financialSale"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"financialSale"> | Date | string
+  }
+
+  export type monthlyCloseLogWhereInput = {
+    AND?: monthlyCloseLogWhereInput | monthlyCloseLogWhereInput[]
+    OR?: monthlyCloseLogWhereInput[]
+    NOT?: monthlyCloseLogWhereInput | monthlyCloseLogWhereInput[]
+    id?: BigIntFilter<"monthlyCloseLog"> | bigint | number
+    periodLabel?: StringFilter<"monthlyCloseLog"> | string
+    status?: StringFilter<"monthlyCloseLog"> | string
+    result?: StringFilter<"monthlyCloseLog"> | string
+    createdAt?: DateTimeFilter<"monthlyCloseLog"> | Date | string
+  }
+
+  export type monthlyCloseLogOrderByWithRelationInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    _relevance?: monthlyCloseLogOrderByRelevanceInput
+  }
+
+  export type monthlyCloseLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    AND?: monthlyCloseLogWhereInput | monthlyCloseLogWhereInput[]
+    OR?: monthlyCloseLogWhereInput[]
+    NOT?: monthlyCloseLogWhereInput | monthlyCloseLogWhereInput[]
+    periodLabel?: StringFilter<"monthlyCloseLog"> | string
+    status?: StringFilter<"monthlyCloseLog"> | string
+    result?: StringFilter<"monthlyCloseLog"> | string
+    createdAt?: DateTimeFilter<"monthlyCloseLog"> | Date | string
+  }, "id">
+
+  export type monthlyCloseLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+    _count?: monthlyCloseLogCountOrderByAggregateInput
+    _avg?: monthlyCloseLogAvgOrderByAggregateInput
+    _max?: monthlyCloseLogMaxOrderByAggregateInput
+    _min?: monthlyCloseLogMinOrderByAggregateInput
+    _sum?: monthlyCloseLogSumOrderByAggregateInput
+  }
+
+  export type monthlyCloseLogScalarWhereWithAggregatesInput = {
+    AND?: monthlyCloseLogScalarWhereWithAggregatesInput | monthlyCloseLogScalarWhereWithAggregatesInput[]
+    OR?: monthlyCloseLogScalarWhereWithAggregatesInput[]
+    NOT?: monthlyCloseLogScalarWhereWithAggregatesInput | monthlyCloseLogScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"monthlyCloseLog"> | bigint | number
+    periodLabel?: StringWithAggregatesFilter<"monthlyCloseLog"> | string
+    status?: StringWithAggregatesFilter<"monthlyCloseLog"> | string
+    result?: StringWithAggregatesFilter<"monthlyCloseLog"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"monthlyCloseLog"> | Date | string
+  }
+
+  export type monthlySnapshotRevisionWhereInput = {
+    AND?: monthlySnapshotRevisionWhereInput | monthlySnapshotRevisionWhereInput[]
+    OR?: monthlySnapshotRevisionWhereInput[]
+    NOT?: monthlySnapshotRevisionWhereInput | monthlySnapshotRevisionWhereInput[]
+    id?: BigIntFilter<"monthlySnapshotRevision"> | bigint | number
+    periodLabel?: StringFilter<"monthlySnapshotRevision"> | string
+    actor?: StringFilter<"monthlySnapshotRevision"> | string
+    reason?: StringFilter<"monthlySnapshotRevision"> | string
+    evidence?: StringFilter<"monthlySnapshotRevision"> | string
+    replacement?: JsonFilter<"monthlySnapshotRevision">
+    createdAt?: DateTimeFilter<"monthlySnapshotRevision"> | Date | string
+  }
+
+  export type monthlySnapshotRevisionOrderByWithRelationInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    evidence?: SortOrder
+    replacement?: SortOrder
+    createdAt?: SortOrder
+    _relevance?: monthlySnapshotRevisionOrderByRelevanceInput
+  }
+
+  export type monthlySnapshotRevisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    AND?: monthlySnapshotRevisionWhereInput | monthlySnapshotRevisionWhereInput[]
+    OR?: monthlySnapshotRevisionWhereInput[]
+    NOT?: monthlySnapshotRevisionWhereInput | monthlySnapshotRevisionWhereInput[]
+    periodLabel?: StringFilter<"monthlySnapshotRevision"> | string
+    actor?: StringFilter<"monthlySnapshotRevision"> | string
+    reason?: StringFilter<"monthlySnapshotRevision"> | string
+    evidence?: StringFilter<"monthlySnapshotRevision"> | string
+    replacement?: JsonFilter<"monthlySnapshotRevision">
+    createdAt?: DateTimeFilter<"monthlySnapshotRevision"> | Date | string
+  }, "id">
+
+  export type monthlySnapshotRevisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    evidence?: SortOrder
+    replacement?: SortOrder
+    createdAt?: SortOrder
+    _count?: monthlySnapshotRevisionCountOrderByAggregateInput
+    _avg?: monthlySnapshotRevisionAvgOrderByAggregateInput
+    _max?: monthlySnapshotRevisionMaxOrderByAggregateInput
+    _min?: monthlySnapshotRevisionMinOrderByAggregateInput
+    _sum?: monthlySnapshotRevisionSumOrderByAggregateInput
+  }
+
+  export type monthlySnapshotRevisionScalarWhereWithAggregatesInput = {
+    AND?: monthlySnapshotRevisionScalarWhereWithAggregatesInput | monthlySnapshotRevisionScalarWhereWithAggregatesInput[]
+    OR?: monthlySnapshotRevisionScalarWhereWithAggregatesInput[]
+    NOT?: monthlySnapshotRevisionScalarWhereWithAggregatesInput | monthlySnapshotRevisionScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"monthlySnapshotRevision"> | bigint | number
+    periodLabel?: StringWithAggregatesFilter<"monthlySnapshotRevision"> | string
+    actor?: StringWithAggregatesFilter<"monthlySnapshotRevision"> | string
+    reason?: StringWithAggregatesFilter<"monthlySnapshotRevision"> | string
+    evidence?: StringWithAggregatesFilter<"monthlySnapshotRevision"> | string
+    replacement?: JsonWithAggregatesFilter<"monthlySnapshotRevision">
+    createdAt?: DateTimeWithAggregatesFilter<"monthlySnapshotRevision"> | Date | string
+  }
+
   export type cuentascompartidasCreateInput = {
     correo: string
     contrasena: string
@@ -19188,7 +23615,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -19209,7 +23635,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -19226,7 +23651,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -19247,7 +23671,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -19266,7 +23689,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -19283,7 +23705,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -19302,7 +23723,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -19319,7 +23739,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -19339,7 +23758,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -19354,7 +23772,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19374,7 +23791,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19392,7 +23808,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -19407,7 +23822,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -19425,7 +23839,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -20334,6 +24747,293 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type financialCoverageCreateInput = {
+    id: number
+    startedAt?: Date | string
+    firstCompleteMonth: string
+  }
+
+  export type financialCoverageUncheckedCreateInput = {
+    id: number
+    startedAt?: Date | string
+    firstCompleteMonth: string
+  }
+
+  export type financialCoverageUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    firstCompleteMonth?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type financialCoverageUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    firstCompleteMonth?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type financialCoverageCreateManyInput = {
+    id: number
+    startedAt?: Date | string
+    firstCompleteMonth: string
+  }
+
+  export type financialCoverageUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    firstCompleteMonth?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type financialCoverageUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    firstCompleteMonth?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type financialSaleCreateInput = {
+    id?: bigint | number
+    tipo: string
+    sourceId: string
+    fecha: Date | string
+    vence?: Date | string | null
+    contacto: string
+    plataformaId?: number | null
+    plataforma: string
+    ingreso: Decimal | DecimalJsLike | number | string
+    costo: Decimal | DecimalJsLike | number | string
+    unidades?: number
+    provenance?: string
+    saleKey?: string | null
+    createdAt?: Date | string
+  }
+
+  export type financialSaleUncheckedCreateInput = {
+    id?: bigint | number
+    tipo: string
+    sourceId: string
+    fecha: Date | string
+    vence?: Date | string | null
+    contacto: string
+    plataformaId?: number | null
+    plataforma: string
+    ingreso: Decimal | DecimalJsLike | number | string
+    costo: Decimal | DecimalJsLike | number | string
+    unidades?: number
+    provenance?: string
+    saleKey?: string | null
+    createdAt?: Date | string
+  }
+
+  export type financialSaleUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    tipo?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    fecha?: DateTimeFieldUpdateOperationsInput | Date | string
+    vence?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contacto?: StringFieldUpdateOperationsInput | string
+    plataformaId?: NullableIntFieldUpdateOperationsInput | number | null
+    plataforma?: StringFieldUpdateOperationsInput | string
+    ingreso?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unidades?: IntFieldUpdateOperationsInput | number
+    provenance?: StringFieldUpdateOperationsInput | string
+    saleKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type financialSaleUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    tipo?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    fecha?: DateTimeFieldUpdateOperationsInput | Date | string
+    vence?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contacto?: StringFieldUpdateOperationsInput | string
+    plataformaId?: NullableIntFieldUpdateOperationsInput | number | null
+    plataforma?: StringFieldUpdateOperationsInput | string
+    ingreso?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unidades?: IntFieldUpdateOperationsInput | number
+    provenance?: StringFieldUpdateOperationsInput | string
+    saleKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type financialSaleCreateManyInput = {
+    id?: bigint | number
+    tipo: string
+    sourceId: string
+    fecha: Date | string
+    vence?: Date | string | null
+    contacto: string
+    plataformaId?: number | null
+    plataforma: string
+    ingreso: Decimal | DecimalJsLike | number | string
+    costo: Decimal | DecimalJsLike | number | string
+    unidades?: number
+    provenance?: string
+    saleKey?: string | null
+    createdAt?: Date | string
+  }
+
+  export type financialSaleUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    tipo?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    fecha?: DateTimeFieldUpdateOperationsInput | Date | string
+    vence?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contacto?: StringFieldUpdateOperationsInput | string
+    plataformaId?: NullableIntFieldUpdateOperationsInput | number | null
+    plataforma?: StringFieldUpdateOperationsInput | string
+    ingreso?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unidades?: IntFieldUpdateOperationsInput | number
+    provenance?: StringFieldUpdateOperationsInput | string
+    saleKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type financialSaleUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    tipo?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    fecha?: DateTimeFieldUpdateOperationsInput | Date | string
+    vence?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contacto?: StringFieldUpdateOperationsInput | string
+    plataformaId?: NullableIntFieldUpdateOperationsInput | number | null
+    plataforma?: StringFieldUpdateOperationsInput | string
+    ingreso?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    costo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unidades?: IntFieldUpdateOperationsInput | number
+    provenance?: StringFieldUpdateOperationsInput | string
+    saleKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlyCloseLogCreateInput = {
+    id?: bigint | number
+    periodLabel: string
+    status: string
+    result: string
+    createdAt?: Date | string
+  }
+
+  export type monthlyCloseLogUncheckedCreateInput = {
+    id?: bigint | number
+    periodLabel: string
+    status: string
+    result: string
+    createdAt?: Date | string
+  }
+
+  export type monthlyCloseLogUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlyCloseLogUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlyCloseLogCreateManyInput = {
+    id?: bigint | number
+    periodLabel: string
+    status: string
+    result: string
+    createdAt?: Date | string
+  }
+
+  export type monthlyCloseLogUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlyCloseLogUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    result?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlySnapshotRevisionCreateInput = {
+    id?: bigint | number
+    periodLabel: string
+    actor: string
+    reason: string
+    evidence: string
+    replacement: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type monthlySnapshotRevisionUncheckedCreateInput = {
+    id?: bigint | number
+    periodLabel: string
+    actor: string
+    reason: string
+    evidence: string
+    replacement: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type monthlySnapshotRevisionUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    evidence?: StringFieldUpdateOperationsInput | string
+    replacement?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlySnapshotRevisionUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    evidence?: StringFieldUpdateOperationsInput | string
+    replacement?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlySnapshotRevisionCreateManyInput = {
+    id?: bigint | number
+    periodLabel: string
+    actor: string
+    reason: string
+    evidence: string
+    replacement: JsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type monthlySnapshotRevisionUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    evidence?: StringFieldUpdateOperationsInput | string
+    replacement?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type monthlySnapshotRevisionUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    actor?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    evidence?: StringFieldUpdateOperationsInput | string
+    replacement?: JsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[]
@@ -20600,7 +25300,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado_completa?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     contrasena?: SortOrder
@@ -20628,7 +25327,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado_completa?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     contrasena?: SortOrder
@@ -20647,7 +25345,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado_completa?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     contrasena?: SortOrder
@@ -20747,7 +25444,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     total_ganado?: SortOrder
@@ -20774,7 +25470,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     total_ganado?: SortOrder
@@ -20792,7 +25487,6 @@ export namespace Prisma {
     fecha_vencimiento?: SortOrder
     meses_pagados?: SortOrder
     total_pagado?: SortOrder
-    estado?: SortOrder
     comentario?: SortOrder
     updatedAt?: SortOrder
     total_ganado?: SortOrder
@@ -21608,6 +26302,191 @@ export namespace Prisma {
   export type adminSecurityEventSumOrderByAggregateInput = {
     id?: SortOrder
     adminId?: SortOrder
+  }
+
+  export type financialCoverageOrderByRelevanceInput = {
+    fields: financialCoverageOrderByRelevanceFieldEnum | financialCoverageOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type financialCoverageCountOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    firstCompleteMonth?: SortOrder
+  }
+
+  export type financialCoverageAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type financialCoverageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    firstCompleteMonth?: SortOrder
+  }
+
+  export type financialCoverageMinOrderByAggregateInput = {
+    id?: SortOrder
+    startedAt?: SortOrder
+    firstCompleteMonth?: SortOrder
+  }
+
+  export type financialCoverageSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type financialSaleOrderByRelevanceInput = {
+    fields: financialSaleOrderByRelevanceFieldEnum | financialSaleOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type financialSaleCountOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    sourceId?: SortOrder
+    fecha?: SortOrder
+    vence?: SortOrder
+    contacto?: SortOrder
+    plataformaId?: SortOrder
+    plataforma?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+    provenance?: SortOrder
+    saleKey?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type financialSaleAvgOrderByAggregateInput = {
+    id?: SortOrder
+    plataformaId?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+  }
+
+  export type financialSaleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    sourceId?: SortOrder
+    fecha?: SortOrder
+    vence?: SortOrder
+    contacto?: SortOrder
+    plataformaId?: SortOrder
+    plataforma?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+    provenance?: SortOrder
+    saleKey?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type financialSaleMinOrderByAggregateInput = {
+    id?: SortOrder
+    tipo?: SortOrder
+    sourceId?: SortOrder
+    fecha?: SortOrder
+    vence?: SortOrder
+    contacto?: SortOrder
+    plataformaId?: SortOrder
+    plataforma?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+    provenance?: SortOrder
+    saleKey?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type financialSaleSumOrderByAggregateInput = {
+    id?: SortOrder
+    plataformaId?: SortOrder
+    ingreso?: SortOrder
+    costo?: SortOrder
+    unidades?: SortOrder
+  }
+
+  export type monthlyCloseLogOrderByRelevanceInput = {
+    fields: monthlyCloseLogOrderByRelevanceFieldEnum | monthlyCloseLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type monthlyCloseLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlyCloseLogAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type monthlyCloseLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlyCloseLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    status?: SortOrder
+    result?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlyCloseLogSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type monthlySnapshotRevisionOrderByRelevanceInput = {
+    fields: monthlySnapshotRevisionOrderByRelevanceFieldEnum | monthlySnapshotRevisionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type monthlySnapshotRevisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    evidence?: SortOrder
+    replacement?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlySnapshotRevisionAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type monthlySnapshotRevisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    evidence?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlySnapshotRevisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    periodLabel?: SortOrder
+    actor?: SortOrder
+    reason?: SortOrder
+    evidence?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type monthlySnapshotRevisionSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type plataformasCreateNestedOneWithoutCuentascompartidasInput = {
@@ -22629,7 +27508,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -22647,7 +27525,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -22730,7 +27607,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFilter<"pantallas"> | Date | string
     meses_pagados?: IntNullableFilter<"pantallas"> | number | null
     total_pagado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFilter<"pantallas"> | string
     comentario?: StringNullableFilter<"pantallas"> | string | null
     updatedAt?: DateTimeFilter<"pantallas"> | Date | string
     total_ganado?: DecimalNullableFilter<"pantallas"> | Decimal | DecimalJsLike | number | string | null
@@ -22968,7 +27844,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -22987,7 +27862,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -23084,7 +27958,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeNullableFilter<"cuentascompletas"> | Date | string | null
     meses_pagados?: IntNullableFilter<"cuentascompletas"> | number | null
     total_pagado_completa?: DecimalNullableFilter<"cuentascompletas"> | Decimal | DecimalJsLike | number | string | null
-    estado?: StringNullableFilter<"cuentascompletas"> | string | null
     comentario?: StringNullableFilter<"cuentascompletas"> | string | null
     updatedAt?: DateTimeFilter<"cuentascompletas"> | Date | string
     contrasena?: StringFilter<"cuentascompletas"> | string
@@ -23127,7 +28000,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -23146,7 +28018,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -23173,7 +28044,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -23191,7 +28061,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -23822,7 +28691,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -23837,7 +28705,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -23855,7 +28722,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -23872,7 +28738,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -23896,7 +28761,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -23944,7 +28808,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -23963,7 +28826,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -23981,7 +28843,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -24016,7 +28877,6 @@ export namespace Prisma {
     fecha_vencimiento?: Date | string | null
     meses_pagados?: number | null
     total_pagado_completa?: Decimal | DecimalJsLike | number | string | null
-    estado?: string | null
     comentario?: string | null
     updatedAt?: Date | string
     contrasena: string
@@ -24035,7 +28895,6 @@ export namespace Prisma {
     fecha_vencimiento: Date | string
     meses_pagados?: number | null
     total_pagado?: Decimal | DecimalJsLike | number | string | null
-    estado: string
     comentario?: string | null
     updatedAt?: Date | string
     total_ganado?: Decimal | DecimalJsLike | number | string | null
@@ -24050,7 +28909,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -24069,7 +28927,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -24087,7 +28944,6 @@ export namespace Prisma {
     fecha_vencimiento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado_completa?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: NullableStringFieldUpdateOperationsInput | string | null
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contrasena?: StringFieldUpdateOperationsInput | string
@@ -24104,7 +28960,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24122,7 +28977,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
@@ -24139,7 +28993,6 @@ export namespace Prisma {
     fecha_vencimiento?: DateTimeFieldUpdateOperationsInput | Date | string
     meses_pagados?: NullableIntFieldUpdateOperationsInput | number | null
     total_pagado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
-    estado?: StringFieldUpdateOperationsInput | string
     comentario?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     total_ganado?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null

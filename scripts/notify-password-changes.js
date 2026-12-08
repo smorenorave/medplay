@@ -1999,10 +1999,6 @@ async function fetchByCorreosAndPlataformas(
         IN (${inCorreos})
         AND cc.plataforma_id
         IN (${inPlats})
-        AND (
-          p.estado IS NULL
-          OR p.estado <> 'CANCELADA'
-        )
         AND DATE(p.fecha_vencimiento)
           > CURDATE()
       `,
@@ -2036,10 +2032,6 @@ async function fetchByCorreosAndPlataformas(
         IN (${inCorreos})
         AND c.plataforma_id
         IN (${inPlats})
-        AND (
-          c.estado IS NULL
-          OR c.estado <> 'CANCELADA'
-        )
         AND DATE(c.fecha_vencimiento)
           > CURDATE()
       `,

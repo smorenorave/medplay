@@ -1,8 +1,11 @@
 "use client";
+import { isPasswordManagedExpiry } from "@/lib/passwordManagedExpiry";
 import { applyPasswordExpiryDeletion } from "@/lib/passwordExpiryClient";
 import RecordDeletionDialog from "@/components/RecordDeletionDialog";
 import type { DeletionSelection } from "@/lib/recordDeletionClient";
 import ColombiaDateInput from "@/components/ui/ColombiaDateInput";
+import { useBusinessDate } from "@/hooks/useBusinessDate";
+import { isExpiredAssignment, expirationYMD } from "@/lib/expiredAccountSafety";
 import { expirationBucket } from "@/lib/expirationsClient";
 import { notifyPantallasChanged } from "@/lib/pantallasMutationBus";
 import { notifyCuentasChanged } from "@/lib/cuentasMutationBus";
@@ -43,7 +46,7 @@ type Base = {
   total_pagado: number | null;
   total_pagado_proveedor: number | null;
   total_ganado: number | null;
-  estado: string | null;
+
   comentario: string | null;
 };
 
@@ -57,7 +60,7 @@ type EditState = Partial<Registro> & {
   __original_contrasena?: string | null;
 };
 
-type ViewFilter = "todos" | "hoy" | "manana" | "anteriores" | "proximos";
+type ViewFilter = "vencidas" | "todos" | "hoy" | "manana" | "anteriores" | "proximos";
 type TipoFilter = "all" | "cuenta" | "pantalla";
 
 /* ====================== Constantes (ajusta si necesitas) ====================== */
@@ -171,7 +174,7 @@ function fetchExpirations(): Promise<Registro[]> { return readCurrentAccountData
   const response = await fetch("/api/cuentasvencidas", { cache: "no-store" });
   const result = await response.json();
   if (!response.ok) throw new Error(result.error || "No se pudieron cargar los vencimientos.");
-  return result.items;
+  return result.items.map((row: Registro) => ({ ...row, fecha_vencimiento: expirationYMD(row) ?? "" }));
 }); }
 
 /* ====================== Página ====================== */
@@ -186,11 +189,12 @@ export default function CuentasPantallasVencidasPage() {
   const [q, setQ] = useState("");
   const dq = useDeferredValue(q); // búsqueda diferida
   const [platFilter, setPlatFilter] = useState<number | "all">("all");
-  const [view, setView] = useState<ViewFilter>("hoy"); // default más útil
+  const [view, setView] = useState<ViewFilter>("vencidas"); // Todas las fechas hasta hoy
   const [tipoFilter, setTipoFilter] = useState<TipoFilter>("all"); // (5) filtro por pantalla / completas
 
   const [selected, setSelected] = useState<Set<string>>(new Set()); // key = tipo:id
 
+  const businessDate = useBusinessDate();
   const rows = allRows;
 
   // Editar
@@ -229,7 +233,7 @@ export default function CuentasPantallasVencidasPage() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [businessDate]);
 
   // Always accept current server fields: a management change keeps the same IDs.
   const forceRefresh = async () => {
@@ -242,8 +246,10 @@ export default function CuentasPantallasVencidasPage() {
       setDaily(DAILY_KEY, data);
       setSource("server");
       setRows(data);
+      return true;
     } catch (e: any) {
       if (seq === refreshSeq.current) setErr(e?.message ?? "No se pudo refrescar.");
+      return false;
     } finally {
       if (seq === refreshSeq.current) setLoading(false);
     }
@@ -331,24 +337,24 @@ export default function CuentasPantallasVencidasPage() {
     );
   }, [rows, dq, platFilter, tipoFilter, searchIndex]);
   const filtered = useMemo(() => matchingRows.filter(r => {
-    const bucket = expirationBucket(r.fecha_vencimiento, today());
-    return bucket !== null && (view === "todos" || bucket === view);
-  }), [matchingRows, view]);
+    const bucket = expirationBucket(r.fecha_vencimiento, businessDate);
+    return bucket !== null && (view === "todos" || (view === "vencidas" ? isExpiredAssignment(r, businessDate) : bucket === view));
+  }), [matchingRows, view, businessDate]);
 
   /* ====== Inventario: check + helpers ====== */
   const [deletionItems, setDeletionItems] = useState<DeletionSelection[]>([]);
   const selectionFor = (r: Registro): DeletionSelection => ({ tipo: r.tipo === "cuenta" ? "completa" : "pantalla", id: String(r.id), label: r.correo || String(r.id) });
   const onAskDelete = (r: Registro) => { setDeletionItems([selectionFor(r)]); };
   const askBulkDelete = () => { setDeletionItems(rows.filter(r => selected.has(`${r.tipo}:${r.id}`)).map(selectionFor)); };
-  useAccountDataRefresh(forceRefresh);
+  useAccountDataRefresh(change => {
+    if (change.deletedRecords?.length) setRows(previous => previous.filter(row =>
+      !change.deletedRecords!.some(deleted => deleted.tipo === (row.tipo === "cuenta" ? "completa" : "pantalla") && deleted.id === String(row.id))));
+    return forceRefresh();
+  });
   useEffect(() => {
-    let day = today();
-    const timer = window.setInterval(() => {
-      if (day !== today()) { day = today(); void forceRefresh(); }
-    }, 30_000);
     const onFocus = () => { void forceRefresh(); };
     window.addEventListener("focus", onFocus);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", onFocus); };
+    return () => { window.removeEventListener("focus", onFocus); };
   }, []);
 
   /* ====== Editar ====== */
@@ -375,11 +381,13 @@ export default function CuentasPantallasVencidasPage() {
   }, []);
 
   const computedVencimiento = useMemo(() => {
+    const original = rows.find(row => row.tipo === edit?.tipo && row.id === edit?.id);
+    if (original && original.fecha_compra === edit?.fecha_compra && original.meses_pagados === edit?.meses_pagados) return edit?.fecha_vencimiento || "";
     if (!edit?.fecha_compra || edit.meses_pagados == null)
       return edit?.fecha_vencimiento || "";
     if (!isYYYYMMDD(edit.fecha_compra)) return edit.fecha_vencimiento || "";
     return ymdAddMonths(edit.fecha_compra, Number(edit.meses_pagados || 0));
-  }, [edit?.fecha_compra, edit?.meses_pagados, edit?.fecha_vencimiento]);
+  }, [edit?.fecha_compra, edit?.meses_pagados, edit?.fecha_vencimiento, edit?.id, edit?.tipo, rows]);
 
   const saveEdit = async () => {
     if (!edit) return;
@@ -389,7 +397,7 @@ export default function CuentasPantallasVencidasPage() {
         contacto: edit.contacto ?? "",
         nombre: (edit.nombre ?? "") || null,
         correo: (edit.correo ?? "") || null,
-        estado: (edit.estado ?? "") || null,
+
         comentario: (edit.comentario ?? "") || null,
         contrasena: (edit.contrasena ?? "") || null,
         fecha_compra: isYYYYMMDD(edit.fecha_compra ?? "")
@@ -430,7 +438,7 @@ export default function CuentasPantallasVencidasPage() {
             contacto: flat?.row?.contacto ?? edit.contacto ?? r.contacto,
             nombre: flat?.row?.nombre ?? edit.nombre ?? r.nombre,
             correo: flat?.row?.correo ?? edit.correo ?? r.correo,
-            estado: flat?.row?.estado ?? edit.estado ?? r.estado,
+
             comentario:
               flat?.row?.comentario ?? edit.comentario ?? r.comentario,
             contrasena:
@@ -500,11 +508,11 @@ export default function CuentasPantallasVencidasPage() {
   const { anteriores: kpiAnteriores, hoy: kpiHoy, manana: kpiManana, proximos: kpiProximos } = useMemo(() => {
     const counts = { anteriores: 0, hoy: 0, manana: 0, proximos: 0 };
     for (const r of matchingRows) {
-      const bucket = expirationBucket(r.fecha_vencimiento, today());
+      const bucket = expirationBucket(r.fecha_vencimiento, businessDate);
       if (bucket) counts[bucket]++;
     }
     return counts;
-  }, [matchingRows]);
+  }, [matchingRows, businessDate]);
 
   const visibleIds = useMemo(
     () => new Set(filtered.map((r) => `${r.tipo}:${r.id}`)),
@@ -524,7 +532,7 @@ export default function CuentasPantallasVencidasPage() {
 
   return (
     <div className="mx-auto max-w-[1200px] space-y-5 p-3 sm:p-6">
-      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelected(new Set()); await forceRefresh(); }} />}
+      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelected(new Set()); if (await forceRefresh() === false) throw new Error("Actualización pendiente"); }} />}
 
       {/* Header */}
       <header className="flex flex-wrap items-center gap-3 justify-between">
@@ -586,6 +594,7 @@ export default function CuentasPantallasVencidasPage() {
           className="w-full rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-neutral-100 outline-none focus:ring-2 focus:ring-sky-500 sm:w-56 [&>option]:bg-neutral-900 [&>option]:text-neutral-100"
         >
           <option value="todos">Todos</option>
+          <option value="vencidas">Vencidas (hasta hoy)</option>
           <option value="hoy">Vencen hoy</option>
           <option value="manana">Vencen mañana</option>
           <option value="proximos">Próximos vencimientos</option>
@@ -595,7 +604,7 @@ export default function CuentasPantallasVencidasPage() {
 
       {/* KPIs */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <KPI title="Anteriores (vencidas)" value={kpiAnteriores} />
+        <KPI title="Vencidas (hasta hoy)" value={kpiAnteriores + kpiHoy} />
         <KPI title="Vencen hoy" value={kpiHoy} />
         <KPI title="Vencen mañana" value={kpiManana} />
         <KPI title="Próximos vencimientos" value={kpiProximos} />
@@ -618,7 +627,7 @@ export default function CuentasPantallasVencidasPage() {
         <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm font-semibold text-neutral-200">
             Vista:{" "}
-            {view === "todos"
+            {view === "vencidas" ? "Vencidas (hasta hoy)" : view === "todos"
               ? "Todos"
               : view === "hoy"
                 ? "Vencen hoy"
@@ -639,12 +648,13 @@ export default function CuentasPantallasVencidasPage() {
         </div>
 
         <div className="grid gap-3 md:hidden">
-          {filtered.map((r) => <article key={`mobile-${r.tipo}-${r.id}`} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+          {filtered.map((r) => <article key={`mobile-${r.tipo}-${r.id}`} className={`rounded-2xl border p-4 ${isPasswordManagedExpiry(r) ? "border-amber-500/50 bg-amber-500/10" : "border-white/10 bg-white/[0.04]"}`}>
             <div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="flex flex-wrap gap-2"><span className="rounded-lg bg-sky-500/10 px-2 py-1 text-xs font-semibold text-sky-200">{platformName(r.plataforma_id)}</span><span className="rounded-lg bg-white/5 px-2 py-1 text-xs font-semibold text-neutral-300">{r.tipo === "pantalla" ? "Pantalla" : "Cuenta completa"}</span></div><h3 className="mt-3 truncate font-semibold text-white">{r.nombre || r.contacto || "Cliente sin nombre"}</h3><p className="mt-1 truncate text-sm text-neutral-400">{r.correo || "Sin correo"}</p></div><input type="checkbox" className="size-5 shrink-0 accent-sky-500" checked={selected.has(`${r.tipo}:${r.id}`)} onChange={() => setSelected((previous) => { const next = new Set(previous); const key = `${r.tipo}:${r.id}`; next.has(key) ? next.delete(key) : next.add(key); return next; })} aria-label={`Seleccionar ${r.tipo} ${r.id}`} /></div>
+            {isPasswordManagedExpiry(r) && <PasswordChangedBadge />}
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-xs text-neutral-500">Vencimiento</dt><dd className="mt-0.5 font-medium text-rose-200">{formatDateCO(r.fecha_vencimiento) || "—"}</dd></div><div><dt className="text-xs text-neutral-500">Contacto</dt><dd className="mt-0.5 truncate font-medium text-neutral-200">{r.contacto || "—"}</dd></div></dl>
             {r.comentario && <p className="mt-4 line-clamp-2 rounded-xl bg-white/[0.035] p-3 text-xs leading-5 text-neutral-400">{r.comentario}</p>}
             <button type="button" onClick={() => openEdit(r)} className="mt-4 min-h-11 w-full rounded-xl bg-sky-500 px-3 py-2 text-sm font-semibold text-white transition active:scale-[0.98]">Ver y editar</button>
-            <button type="button" onClick={() => void onAskDelete(r)} className="mt-2 min-h-11 w-full rounded-xl border border-neutral-700 px-3 py-2 text-sm text-neutral-200">Gestionar cuenta</button>
+            <button type="button" onClick={() => void onAskDelete(r)} className="mt-2 min-h-11 w-full rounded-xl border border-neutral-700 px-3 py-2 text-sm text-neutral-200">Eliminar registro</button>
           </article>)}
           {!filtered.length && <div className="rounded-2xl border border-dashed border-white/10 p-8 text-center text-sm text-neutral-400">No se encontraron resultados.</div>}
         </div>
@@ -681,7 +691,7 @@ export default function CuentasPantallasVencidasPage() {
               {filtered.map((r) => (
                 <tr
                   key={`${r.tipo}:${r.id}`}
-                  className="border-t border-neutral-800 hover:bg-neutral-900/30 cursor-pointer"
+                  className={`border-t cursor-pointer ${isPasswordManagedExpiry(r) ? "border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20" : "border-neutral-800 hover:bg-neutral-900/30"}`}
                   onDoubleClick={() => openEdit(r)} // 👉 doble click fila para editar
                 >
                   <Td className="align-middle">
@@ -762,6 +772,7 @@ export default function CuentasPantallasVencidasPage() {
                     >
                       {r.correo || "—"}
                     </span>
+                    {isPasswordManagedExpiry(r) && <PasswordChangedBadge />}
                   </Td>
 
                   {/* Clave visible (edición por doble click de fila) */}
@@ -1066,5 +1077,13 @@ function Field({
       <span className="text-sm text-neutral-300">{label}</span>
       {children}
     </label>
+  );
+}
+
+function PasswordChangedBadge() {
+  return (
+    <span className="mt-2 block w-fit rounded-md border border-amber-500/40 bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-200">
+      Clave cambiada · Pendiente de eliminar
+    </span>
   );
 }

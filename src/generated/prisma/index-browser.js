@@ -140,7 +140,6 @@ exports.Prisma.CuentascompletasScalarFieldEnum = {
   fecha_vencimiento: 'fecha_vencimiento',
   meses_pagados: 'meses_pagados',
   total_pagado_completa: 'total_pagado_completa',
-  estado: 'estado',
   comentario: 'comentario',
   updatedAt: 'updatedAt',
   contrasena: 'contrasena',
@@ -160,7 +159,6 @@ exports.Prisma.PantallasScalarFieldEnum = {
   fecha_vencimiento: 'fecha_vencimiento',
   meses_pagados: 'meses_pagados',
   total_pagado: 'total_pagado',
-  estado: 'estado',
   comentario: 'comentario',
   updatedAt: 'updatedAt',
   total_ganado: 'total_ganado',
@@ -294,6 +292,47 @@ exports.Prisma.AdminSecurityEventScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.FinancialCoverageScalarFieldEnum = {
+  id: 'id',
+  startedAt: 'startedAt',
+  firstCompleteMonth: 'firstCompleteMonth'
+};
+
+exports.Prisma.FinancialSaleScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  sourceId: 'sourceId',
+  fecha: 'fecha',
+  vence: 'vence',
+  contacto: 'contacto',
+  plataformaId: 'plataformaId',
+  plataforma: 'plataforma',
+  ingreso: 'ingreso',
+  costo: 'costo',
+  unidades: 'unidades',
+  provenance: 'provenance',
+  saleKey: 'saleKey',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MonthlyCloseLogScalarFieldEnum = {
+  id: 'id',
+  periodLabel: 'periodLabel',
+  status: 'status',
+  result: 'result',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.MonthlySnapshotRevisionScalarFieldEnum = {
+  id: 'id',
+  periodLabel: 'periodLabel',
+  actor: 'actor',
+  reason: 'reason',
+  evidence: 'evidence',
+  replacement: 'replacement',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -322,7 +361,6 @@ exports.Prisma.cuentascompartidasOrderByRelevanceFieldEnum = {
 exports.Prisma.cuentascompletasOrderByRelevanceFieldEnum = {
   contacto: 'contacto',
   proveedor: 'proveedor',
-  estado: 'estado',
   comentario: 'comentario',
   contrasena: 'contrasena',
   correo: 'correo'
@@ -332,7 +370,6 @@ exports.Prisma.pantallasOrderByRelevanceFieldEnum = {
   contacto: 'contacto',
   nro_pantalla: 'nro_pantalla',
   pin: 'pin',
-  estado: 'estado',
   comentario: 'comentario'
 };
 
@@ -410,6 +447,32 @@ exports.Prisma.adminSecurityEventOrderByRelevanceFieldEnum = {
   eventType: 'eventType',
   ip: 'ip'
 };
+
+exports.Prisma.financialCoverageOrderByRelevanceFieldEnum = {
+  firstCompleteMonth: 'firstCompleteMonth'
+};
+
+exports.Prisma.financialSaleOrderByRelevanceFieldEnum = {
+  tipo: 'tipo',
+  sourceId: 'sourceId',
+  contacto: 'contacto',
+  plataforma: 'plataforma',
+  provenance: 'provenance',
+  saleKey: 'saleKey'
+};
+
+exports.Prisma.monthlyCloseLogOrderByRelevanceFieldEnum = {
+  periodLabel: 'periodLabel',
+  status: 'status',
+  result: 'result'
+};
+
+exports.Prisma.monthlySnapshotRevisionOrderByRelevanceFieldEnum = {
+  periodLabel: 'periodLabel',
+  actor: 'actor',
+  reason: 'reason',
+  evidence: 'evidence'
+};
 exports.LogStatus = exports.$Enums.LogStatus = {
   OK: 'OK',
   FALLBACK: 'FALLBACK',
@@ -431,7 +494,11 @@ exports.Prisma.ModelName = {
   accountDataRevision: 'accountDataRevision',
   deletedAccountHistory: 'deletedAccountHistory',
   adminPasswordResetToken: 'adminPasswordResetToken',
-  adminSecurityEvent: 'adminSecurityEvent'
+  adminSecurityEvent: 'adminSecurityEvent',
+  financialCoverage: 'financialCoverage',
+  financialSale: 'financialSale',
+  monthlyCloseLog: 'monthlyCloseLog',
+  monthlySnapshotRevision: 'monthlySnapshotRevision'
 };
 
 /**

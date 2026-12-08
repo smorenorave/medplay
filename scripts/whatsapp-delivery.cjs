@@ -55,9 +55,16 @@ async function deliverUsername({ page, recipient, scope, directory, openChat = o
       : { status: 'ERROR', motivo: 'envio_no_confirmado_revisar_manualmente' };
     save(result); return result;
   } catch (error) {
-    const result = { status: started ? 'ERROR' : (error.omitReason ? 'OMITIDO' : 'ERROR'),
-      motivo: started ? 'envio_incierto_revisar_manualmente' : (error.omitReason || 'error_abriendo_usuario') };
-    save(result); return result;
+    const uncertain = started && error.sendAttempted !== false;
+    const result = { status: uncertain ? 'ERROR' : (error.omitReason ? 'OMITIDO' : 'ERROR'),
+      motivo: uncertain ? 'envio_incierto_revisar_manualmente' : (error.omitReason || (started ? 'error_antes_de_enviar' : 'error_abriendo_usuario')),
+      detalle: String(error.message || error),
+      reintentable: !uncertain && !error.omitReason };
+    save(result);
+    // Release only this attempt's claim after a proven pre-send failure.
+    // Older ambiguous claims and platform restrictions remain protected.
+    if (result.reintentable) fs.unlinkSync(claim);
+    return result;
   }
 }
 

@@ -26,7 +26,7 @@ async function main() {
     const { SignJWT } = await import('jose');
     const token = await new SignJWT({ role: 'admin' }).setProtectedHeader({ alg: 'HS256' }).setSubject('1').setExpirationTime('1h').sign(new TextEncoder().encode(secret));
     await context.addCookies([{ name: 'authToken', value: token, url: base }, { name: 'lastActivity', value: String(Date.now()), url: base }]);
-    const common = { tipo: 'pantalla', cuenta_id: 7, plataforma_id: 1, correo: 'managed@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-29', estado: 'ACTIVA', total_pagado: 14900, passwordManagedAt: '2026-10-30T00:00:00.000Z' };
+    const common = { tipo: 'pantalla', cuenta_id: 7, plataforma_id: 1, correo: 'managed@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-29', total_pagado: 14900, passwordManagedAt: '2026-10-30T00:00:00.000Z' };
     let rows = ['2026-10-29', '2026-11-02', '2026-11-03', '2026-12-01'].map((date, i) => ({ ...common, id: String(i + 1), nro_pantalla: String(i + 1), fecha_vencimiento: date }));
     const complete = { ...common, id: '9007199254740993', correo: 'complete@example.com', tipo: 'cuenta', fecha_vencimiento: '2026-10-28' };
     let revision = 0, deletes = 0;
@@ -59,8 +59,8 @@ async function main() {
     const open = async () => { await page.goto(base); await nav('Vencimientos').click(); await page.getByRole('heading', { name: 'Vencimientos de cuentas y pantallas' }).waitFor(); };
     const card = title => page.getByText(title, { exact: true }).locator('..').locator('.text-2xl');
     await open();
-    await page.getByText('1 fila(s) visibles', { exact: true }).waitFor();
-    assert.equal(await card('Anteriores (vencidas)').innerText(), '2');
+    await page.getByText('3 fila(s) visibles', { exact: true }).waitFor();
+    assert.equal(await card('Vencidas (hasta hoy)').innerText(), '3');
     assert.equal(await card('Vencen hoy').innerText(), '1');
     assert.equal(await card('Vencen mañana').innerText(), '1');
     const selects = page.getByRole('combobox');
@@ -70,7 +70,7 @@ async function main() {
     await page.getByText('2 fila(s) visibles', { exact: true }).waitFor();
     await selects.nth(1).selectOption('pantalla');
     await page.getByText('1 fila(s) visibles', { exact: true }).waitFor();
-    assert.equal(await card('Anteriores (vencidas)').innerText(), '1');
+    assert.equal(await card('Vencidas (hasta hoy)').innerText(), '2');
     const expired = page.getByRole('row').filter({ hasText: '29/10/2026' });
     await expired.getByRole('button', { name: 'Eliminar', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancelar', exact: true }).click();
@@ -80,14 +80,14 @@ async function main() {
     await page.getByRole('dialog').waitFor({ state: 'hidden' });
     await page.getByText('0 fila(s) visibles', { exact: true }).waitFor();
     assert.equal(deletes, 1);
-    assert.equal(await card('Anteriores (vencidas)').innerText(), '0');
+    assert.equal(await card('Vencidas (hasta hoy)').innerText(), '1');
     await nav('Pantallas').click();
     await page.getByRole('heading', { name: 'Gestión de pantallas' }).waitFor();
     await page.getByRole('row').filter({ hasText: '03/11/2026' }).waitFor();
     assert.equal(await page.getByRole('row').filter({ hasText: '29/10/2026' }).count(), 0);
     assert.equal(await page.getByRole('row').filter({ hasText: 'managed@example.com' }).filter({ has: page.getByRole('button', { name: 'Eliminar', exact: true }) }).count(), 3);
     await open();
-    await page.getByText('1 fila(s) visibles', { exact: true }).waitFor();
+    await page.getByText('2 fila(s) visibles', { exact: true }).waitFor();
     await page.getByRole('combobox').nth(2).selectOption('anteriores');
     await page.getByText('1 fila(s) visibles', { exact: true }).waitFor();
     assert.equal(await page.getByRole('row').filter({ hasText: '29/10/2026' }).count(), 0);

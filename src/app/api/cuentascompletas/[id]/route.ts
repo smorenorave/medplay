@@ -100,7 +100,6 @@ function normalizeUpdateBody(raw: any) {
     total_pagado_proveedor_completa: numOrNull(provAlias),
     total_ganado: numOrNull(ganadoAlias), // el servidor puede ignorarlo si recomputa
 
-    estado: raw?.estado ?? null,
     comentario: raw?.comentario ?? null,
   };
 }
@@ -125,7 +124,6 @@ const CCUpdatePartial = z.object({
   // Nota: el servidor recomputa total_ganado si cambian totales; si no cambian, no modifica.
   total_ganado: z.coerce.number().nullable().optional(),
 
-  estado: z.string().nullable().optional(),
   comentario: z.string().nullable().optional(),
 });
 
@@ -136,7 +134,7 @@ function shapeRow(r: any) {
 
   return {
     ...r,
-    id: typeof r.id === 'bigint' ? Number(r.id) : r.id,
+    id: String(r.id),
     plataforma_id: typeof r.plataforma_id === 'bigint' ? Number(r.plataforma_id) : r.plataforma_id,
     meses_pagados: r.meses_pagados == null ? null : Number(r.meses_pagados),
     total_pagado_completa: r.total_pagado_completa == null ? null : Number(r.total_pagado_completa),
@@ -262,7 +260,6 @@ async function handlePATCH(req: Request, ctx: RouteCtx) {
       ...(c.total_pagado_proveedor_completa !== undefined ? { total_pagado_proveedor_completa: c.total_pagado_proveedor_completa } : {}),
       ...(computedTotalGanado !== undefined ? { total_ganado: computedTotalGanado } : {}),
 
-      ...(c.estado !== undefined ? { estado: c.estado } : {}),
       ...(c.comentario !== undefined ? { comentario: c.comentario } : {}),
       ...(c.plataforma_id !== undefined ? { plataforma_id: c.plataforma_id } : {}),
     };

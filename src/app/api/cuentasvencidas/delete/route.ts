@@ -63,7 +63,7 @@ export async function GET(request: Request) {
     const shared = (await tx.cuentascompartidas.findMany({ where: { id: { in: sharedIds.map(row => row.id) } } })).filter(row => row.contrasena === account.contrasena && row.plataforma_id === account.plataforma_id);
     const screens = await tx.pantallas.findMany({ where: { cuenta_id: { in: shared.map(row => row.id) } } });
     const complete = (await tx.cuentascompletas.findMany({ where: { id: { in: completeIds.map(row => row.id) } } })).filter(row => row.contrasena === account.contrasena && row.plataforma_id === account.plataforma_id);
-    const selectedActive = hasActiveAssignment(screen ?? (account as { fecha_vencimiento?: Date | string | null; estado?: string | null }));
+    const selectedActive = hasActiveAssignment(screen ?? (account as { fecha_vencimiento?: Date | string | null }));
     const active = [...screens, ...complete].some(hasActiveAssignment);
     const isLast = target.tipo === "pantalla" ? screens.length === 1 && complete.length === 0 : complete.length === 1 && screens.length === 0;
     return { selectedId: target.id, selectedType: target.tipo, expired: !selectedActive, selectedActive, isLast, remaining: screens.length + complete.length, active, warning: selectedActive ? "El registro seleccionado tiene una fecha de vencimiento futura o no verificable. No se realizó ningún cambio." : null, correo: account.correo, clave: account.contrasena, plataformaId: account.plataforma_id };

@@ -1,4 +1,5 @@
-import { todayYMDBogota, utcDateFromYMD } from "@/lib/bogotaDate";
+import { expiryQueryWhere } from "@/lib/expiredAccountSafety";
+import { addDaysYMD, todayYMDBogota } from "@/lib/bogotaDate";
 import { withRouteTiming } from "@/lib/routeTiming";
 import { consumeInventory, InventoryUnavailableError } from "@/lib/consumeInventory";
 // src/app/api/cuentascompletas/route.ts
@@ -77,20 +78,9 @@ async function handleGET(req: Request) {
 
     const vencidasFlag = searchParams.get("vencidas") === "1";
     if (vencidasFlag) {
-      // el front ya tiene today()/tomorrow() en local (mejor mandarlas)
-      const hoyParam = searchParams.get("hoy");
-      const mananaParam = searchParams.get("manana");
-
-      const hoy =
-        parseYMDToUTCDate(hoyParam) ??
-        utcDateFromYMD(todayYMDBogota());
-
-      const manana =
-        parseYMDToUTCDate(mananaParam) ??
-        new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() + 1));
-
-      // “vencidas + hoy + mañana”
-      where.fecha_vencimiento = { lte: manana };
+      const today = todayYMDBogota();
+      const through = searchParams.get("incluir_manana") === "1" ? addDaysYMD(today, 1) : today;
+      Object.assign(where, expiryQueryWhere(through));
     }
 
     if (plataformaRaw && !Number.isNaN(Number(plataformaRaw))) {
@@ -127,7 +117,7 @@ async function handleGET(req: Request) {
         total_pagado_completa: true,
         total_pagado_proveedor_completa: true,
         total_ganado: true,
-        estado: true,
+
         comentario: true,
         usuarios: { select: { nombre: true } },
       },
@@ -135,9 +125,8 @@ async function handleGET(req: Request) {
 
     // cursor opcional (paginación hacia atrás en id desc)
     if (cursor) {
-      const idNum = Number(cursor);
-      if (!Number.isNaN(idNum)) {
-        args.cursor = { id: idNum };
+      if (/^[1-9]\d{0,19}$/.test(cursor) && BigInt(cursor) <= 18446744073709551615n) {
+        args.cursor = { id: BigInt(cursor) };
         args.skip = 1;
       }
     }
@@ -145,7 +134,7 @@ async function handleGET(req: Request) {
     const rows = await prisma.cuentascompletas.findMany(args);
 
     const items = rows.slice(0, limit).map((r: any) => ({
-      id: Number(r.id),
+      id: String(r.id),
       contacto: r.contacto,
       nombre: r.usuarios?.nombre ?? null,
       plataforma_id: Number(r.plataforma_id),
@@ -160,7 +149,7 @@ async function handleGET(req: Request) {
       total_pagado_proveedor_completa:
         r.total_pagado_proveedor_completa == null ? null : Number(r.total_pagado_proveedor_completa),
       total_ganado: r.total_ganado == null ? null : Number(r.total_ganado),
-      estado: r.estado ?? null,
+
       comentario: r.comentario ?? null,
     }));
 
@@ -225,8 +214,6 @@ async function handlePOST(req: Request) {
         ? null
         : Number((flat as any).total_pagado_proveedor_completa);
 
-    const estado =
-      ((flat as any)?.estado ?? null) == null ? null : String((flat as any).estado).trim() || null;
 
     const comentario =
       ((flat as any)?.comentario ?? null) == null
@@ -286,7 +273,7 @@ async function handlePOST(req: Request) {
           total_pagado_completa,
           total_pagado_proveedor_completa,
           total_ganado,
-          estado,
+
           comentario,
         },
         select: {
@@ -302,7 +289,7 @@ async function handlePOST(req: Request) {
           total_pagado_completa: true,
           total_pagado_proveedor_completa: true,
           total_ganado: true,
-          estado: true,
+
           comentario: true,
         },
       });
@@ -313,7 +300,7 @@ async function handlePOST(req: Request) {
     // Normalizamos para front (fechas en YMD)
     const out = {
       ...created,
-      id: Number(created.id),
+      id: String(created.id),
       plataforma_id: Number(created.plataforma_id),
       fecha_compra: toYMDUTC(created.fecha_compra as any),
       fecha_vencimiento: toYMDUTC(created.fecha_vencimiento as any),

@@ -9,7 +9,7 @@ const bus = require('../lib/accountDataChanges.ts');
 
 function fixture() {
   const account = { id: 7, correo: 'test@example.com', contrasena: 'key', plataforma_id: 1, plataformas: { nombre: 'Prueba' } };
-  const common = { usuarios: { nombre: 'Prueba' }, contacto: 'test', estado: 'ACTIVA', fecha_compra: new Date('2026-09-29'), passwordManagedAt: new Date('2026-10-30'), total_ganado: '1000' };
+  const common = { usuarios: { nombre: 'Prueba' }, contacto: 'test', fecha_compra: new Date('2026-09-29'), passwordManagedAt: new Date('2026-10-30'), total_ganado: '1000' };
   let state = {
     screens: ['2026-10-29', '2026-11-02', '2026-11-03', '2026-12-01'].map((date, i) => ({ ...common, id: i + 1, cuenta_id: 7, nro_pantalla: String(i + 1), fecha_vencimiento: new Date(date), total_pagado: '14900', total_pagado_proveedor: '13900' })),
     accounts: [{ ...common, id: 9007199254740993n, correo: 'complete@example.com', plataforma_id: 1, fecha_vencimiento: new Date('2026-10-28'), total_pagado_completa: '14900', total_pagado_proveedor_completa: '13900' }],

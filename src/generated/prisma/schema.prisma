@@ -31,7 +31,6 @@ model cuentascompletas {
   fecha_vencimiento               DateTime?   @db.Date
   meses_pagados                   Int?
   total_pagado_completa           Decimal?    @db.Decimal(10, 2)
-  estado                          String?     @db.VarChar(20)
   comentario                      String?     @db.Text
   updatedAt                       DateTime    @default(now()) @updatedAt
   contrasena                      String      @map("contrasena") @db.VarChar(100)
@@ -45,7 +44,7 @@ model cuentascompletas {
   @@index([plataforma_id], map: "idx_plataforma_id")
   @@index([proveedor], map: "idx_proveedor")
   @@index([updatedAt], map: "cuentascompletas_updatedAt_idx")
-  @@index([estado, fecha_vencimiento], map: "cuentascompletas_estado_vencimiento_idx")
+  @@index([fecha_vencimiento], map: "cuentascompletas_vencimiento_idx")
   @@index([plataforma_id, fecha_vencimiento], map: "cuentascompletas_plataforma_vencimiento_idx")
 }
 
@@ -60,7 +59,6 @@ model pantallas {
   fecha_vencimiento      DateTime           @db.Date
   meses_pagados          Int?               @default(0)
   total_pagado           Decimal?           @default(0.00) @db.Decimal(10, 2)
-  estado                 String             @db.VarChar(20)
   comentario             String?            @db.Text
   updatedAt              DateTime           @default(now()) @updatedAt
   total_ganado           Decimal?           @db.Decimal(18, 2)
@@ -71,7 +69,7 @@ model pantallas {
   @@index([contacto], map: "fk_pantalla_contacto")
   @@index([cuenta_id], map: "fk_pantalla_cuenta")
   @@index([updatedAt], map: "pantallas_updatedAt_idx")
-  @@index([estado, fecha_vencimiento], map: "pantallas_estado_vencimiento_idx")
+  @@index([fecha_vencimiento], map: "pantallas_vencimiento_idx")
 }
 
 model plataformas {
@@ -244,4 +242,54 @@ enum LogStatus {
   OK
   FALLBACK
   ERROR
+}
+
+// Permanent financial tables have no foreign keys to operational accounts.
+// SQL migration also installs append-only guards and transactional capture triggers.
+model financialCoverage {
+  id                 Int      @id
+  startedAt          DateTime @default(now()) @db.DateTime(3)
+  firstCompleteMonth String   @db.Char(7)
+}
+
+model financialSale {
+  id           BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  tipo         String    @db.Char(1)
+  sourceId     String    @db.VarChar(64)
+  fecha        DateTime  @db.Date
+  vence        DateTime? @db.Date
+  contacto     String    @db.VarChar(191)
+  plataformaId Int?
+  plataforma   String    @db.VarChar(100)
+  ingreso      Decimal   @db.Decimal(18, 2)
+  costo        Decimal   @db.Decimal(18, 2)
+  unidades     Int       @default(1)
+  provenance   String    @default("trigger") @db.VarChar(32)
+  saleKey      String?   @unique(map: "saleKey") @db.VarChar(128)
+  createdAt    DateTime  @default(now()) @db.DateTime(3)
+
+  @@index([fecha], map: "financialSale_fecha")
+  @@index([contacto, vence], map: "financialSale_contacto")
+}
+
+model monthlyCloseLog {
+  id          BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  periodLabel String   @db.Char(7)
+  status      String   @db.VarChar(24)
+  result      String   @db.Text
+  createdAt   DateTime @default(now()) @db.DateTime(3)
+
+  @@index([periodLabel, createdAt], map: "monthlyCloseLog_period")
+}
+
+model monthlySnapshotRevision {
+  id          BigInt   @id @default(autoincrement()) @db.UnsignedBigInt
+  periodLabel String   @db.Char(7)
+  actor       String   @db.VarChar(100)
+  reason      String   @db.Text
+  evidence    String   @db.Text
+  replacement Json
+  createdAt   DateTime @default(now()) @db.DateTime(3)
+
+  @@index([periodLabel, id], map: "monthlySnapshotRevision_period")
 }

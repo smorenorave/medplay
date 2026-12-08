@@ -27,8 +27,8 @@ async function main() {
   const end = source.indexOf('  const overview =', start);
   // Compile outside timings so TypeScript parsing does not pollute measurements.
   const filterJs = ts.transpileModule(source.slice(start,end) + '\nreturn filtered;', { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-  const runFilter = new Function('useMemo','rows','q','platFilter','quickFilter','normSearch','todayYMDBogota','addDaysYMD', filterJs);
-  const filterCall = () => runFilter(fn => fn(),rows,'','all','all',s => String(s ?? '').toLowerCase(),dates.todayYMDBogota,dates.addDaysYMD);
+  const runFilter = new Function('useMemo','rows','q','platFilter','quickFilter','normSearch','todayYMDBogota','addDaysYMD','businessDate','isExpiredAssignment', filterJs);
+  const filterCall = () => runFilter(fn => fn(),rows,'','all','all',s => String(s ?? '').toLowerCase(),dates.todayYMDBogota,dates.addDaysYMD,dates.todayYMDBogota(),require('../lib/expiredAccountSafety.ts').isExpiredAssignment);
   const badgeStart = source.indexOf('  const platformsByEmail = useMemo(');
   const functionStart = source.indexOf('  function getPerPlatformForEmail(');
   const badgeEnd = source.indexOf('  // Agrupar por correo', functionStart);

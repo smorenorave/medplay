@@ -4,7 +4,8 @@ const EVENT = "account-data-deleted";
 const KEY = "__account_data_revision";
 const MESSAGE = "__account_data_deleted";
 const invalidators = new Set<() => void>();
-export type AccountDeletion = { revision: string; correos: string[] };
+export type DeletedRecord = { tipo: "pantalla" | "completa"; id: string };
+export type AccountDeletion = { revision: string; correos: string[]; deletedRecords?: DeletedRecord[] };
 let generation = 0;
 export const accountDataEpoch = () => generation;
 /** A response started before a committed deletion must not repopulate a cache. */
@@ -27,7 +28,7 @@ export function notifyAccountUpdate(broadcast = true) {
 }
 export function accountRevision() { try { return localStorage.getItem(KEY) ?? "0"; } catch { return "0"; } }
 
-export function applyAccountDeletion(change: { revision: string; correos: string[] }, broadcast = true) {
+export function applyAccountDeletion(change: AccountDeletion, broadcast = true) {
   if (typeof window === "undefined" || !/^\d+$/.test(change.revision)) return;
   const emails = new Set(change.correos.map(email => email.trim().toLowerCase()));
   generation++;

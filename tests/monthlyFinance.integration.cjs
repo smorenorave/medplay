@@ -53,7 +53,7 @@ test('permanent monthly finance: real persistence, closing, recovery, concurrenc
     const after = new Date(Date.UTC(year, month + 1, 1)).toISOString().slice(0, 7);
     await c.query("INSERT INTO usuarios (contacto,nombre) VALUES ('test-contact','Test'); INSERT INTO plataformas (nombre) VALUES ('Test platform'); INSERT INTO cuentascompartidas (correo,contrasena,plataforma_id) VALUES ('test@example.test','test',1)");
     await t.test('sales capture is atomic, revenue differs from profit, and live totals refresh', async () => {
-      await c.query(`INSERT INTO pantallas (cuenta_id,contacto,nro_pantalla,fecha_compra,fecha_vencimiento,estado,total_pagado,total_pagado_proveedor,total_ganado) VALUES (1,'test-contact','1','${coverage}-05','${next}-05','ACTIVA',20000,7000,13000)`);
+      await c.query(`INSERT INTO pantallas (cuenta_id,contacto,nro_pantalla,fecha_compra,fecha_vencimiento,total_pagado,total_pagado_proveedor,total_ganado) VALUES (1,'test-contact','1','${coverage}-05','${next}-05',20000,7000,13000)`);
       dates.todayYMDBogota = () => `${coverage}-20`;
       const live = finance.serializeMonthlySnapshot(await finance.ensureMonthlySnapshot(year, month));
       assert.equal(live.source, 'live'); assert.equal(live.total_general, 20000); assert.equal(live.ganancia_neta, 13000);

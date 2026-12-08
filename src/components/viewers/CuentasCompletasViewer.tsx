@@ -1,8 +1,10 @@
 "use client";
+import { fetchAllExpiryPages } from "@/lib/fetchAllExpiryPages";
+import { isExpiredAssignment } from "@/lib/expiredAccountSafety";
+import { useBusinessDate } from "@/hooks/useBusinessDate";
 import { applyPasswordExpiryDeletion } from "@/lib/passwordExpiryClient";
 import RecordDeletionDialog from "@/components/RecordDeletionDialog";
 import type { DeletionSelection } from "@/lib/recordDeletionClient";
-import { assignmentStatusLabel } from "@/lib/expiredAccountSafety";
 import ColombiaDateInput from "@/components/ui/ColombiaDateInput";
 import { todayYMDBogota, addDaysYMD, addMonthsYMD, utcDateFromYMD, formatDateCO } from "@/lib/bogotaDate";
 import { usePageWindow } from "@/hooks/usePageWindow";
@@ -24,7 +26,7 @@ import CopyDataUpdateButton from "@/components/CopyDataUpdateButton";
  * Tipos
  * ======================================================= */
 type Cuenta = {
-  id: number;
+  id: string;
   plataforma_id: number | null;
   contacto: string;
   nombre: string | null;
@@ -37,10 +39,10 @@ type Cuenta = {
   total_pagado_completa: number | null;
   total_pagado_proveedor_completa: number | null;
   total_ganado: number | null;
-  estado: string | null;
+
   comentario: string | null;
 };
-type EditState = Partial<Cuenta> & { id: number; inventorySelection?: { id: number | null; email: string; pid: number | null } };
+type EditState = Partial<Cuenta> & { id: string; inventorySelection?: { id: number | null; email: string; pid: number | null } };
 
 /* =========================================================
  * Config
@@ -66,7 +68,7 @@ const todayYMDLocal = todayYMDBogota;
 
 function normalizeRow(r: any): Cuenta {
   return {
-    id: Number(r.id),
+    id: String(r.id),
     plataforma_id: n(r.plataforma_id),
     contacto: String(r.contacto ?? ""),
     nombre: r.nombre ?? null,
@@ -82,7 +84,7 @@ function normalizeRow(r: any): Cuenta {
         ? null
         : Number(r.total_pagado_proveedor_completa),
     total_ganado: r.total_ganado == null ? null : Number(r.total_ganado),
-    estado: r.estado ?? null,
+
     comentario: r.comentario ?? null,
   };
 }
@@ -93,11 +95,11 @@ registerAccountCache(() => { memoryCache = null; });
 function readCache(): CacheShape | null {
   return memoryCache;
 }
-function writeCache(rows: Cuenta[], remoteStamp?: number) {
+function writeCache(rows: Cuenta[], remoteStamp?: string) {
   memoryCache = { rows, ts: Date.now() };
   if (!hasWindow()) return;
   try {
-    if (typeof remoteStamp === "number") {
+    if (typeof remoteStamp === "string") {
       localStorage.setItem(LS_REMOTE_STAMP, String(remoteStamp));
     }
   } catch {}
@@ -116,7 +118,7 @@ function mergeIntoCache(p: any): Cuenta[] {
   writeCache(next);
   return next;
 }
-function removeFromCache(id: number) {
+function removeFromCache(id: string) {
   const current = readCache();
   const list = current?.rows ?? [];
   const next = list.filter((x) => x.id !== id);
@@ -135,34 +137,18 @@ function broadcastInvalidate() {
 /* =========================================================
  * Fetchers
  * ======================================================= */
-async function fetchStamp(): Promise<number> {
+async function fetchStamp(): Promise<string> {
   try {
     const r = await fetch("/api/cuentascompletas/stamp", { cache: "no-store" });
-    const j = (await r.json()) as { stamp?: number };
-    return Number(j?.stamp || 0);
+    const j = (await r.json()) as { stamp?: string };
+    return String(j?.stamp ?? "");
   } catch {
-    return 0;
+    return "";
   }
 }
 function fetchAllCuentas(): Promise<Cuenta[]> { return readCurrentAccountData(fetchAllCuentasFromServer); }
 async function fetchAllCuentasFromServer(): Promise<Cuenta[]> {
-  const out: Cuenta[] = [];
-  let cursor: number | null = null;
-  let guard = 0;
-  while (guard++ < 50) {
-    const url =
-      "/api/cuentascompletas?limit=500" +
-      (cursor ? `&cursor=${encodeURIComponent(String(cursor))}` : "");
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("No se pudieron cargar las cuentas completas");
-    const j: any = await res.json();
-    const items: any[] = Array.isArray(j?.items) ? j.items : [];
-    out.push(...items.map(normalizeRow));
-    const nx = j?.nextCursor ?? null;
-    cursor = nx == null ? null : Number(nx);
-    if (!cursor) break;
-  }
-  return out;
+  return (await fetchAllExpiryPages("/api/cuentascompletas?limit=500")).map(normalizeRow);
 }
 
 /* =========================================================
@@ -227,6 +213,7 @@ const calcularTotalGanado = (tp?: number | null, tpp?: number | null) => {
 };
 
 export default function CuentasCompletasViewer() {
+  const businessDate = useBusinessDate();
   const { plataformas } = usePlataformas();
 
   const [rows, setRows] = useState<Cuenta[]>([]);
@@ -335,13 +322,14 @@ export default function CuentasCompletasViewer() {
   const [saving, setSaving] = useState(false);
 
   // selección múltiple
-  const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   // eliminación individual
 
 // eliminación masiva
 
 const mounted = useRef(false);
+const refreshSeq = useRef(0);
 
   useEffect(() => {
     if (!edit) return;
@@ -356,6 +344,7 @@ const mounted = useRef(false);
   /* ===== Boot ===== */
   useEffect(() => {
     mounted.current = true;
+    const seq = ++refreshSeq.current;
     (async () => {
       setErr(null);
       const cached = readCache();
@@ -365,10 +354,10 @@ const mounted = useRef(false);
       const skipStamp = cacheAge < STAMP_TTL_MS;
 
       const remoteStamp = skipStamp
-        ? Number(localStorage.getItem(LS_REMOTE_STAMP) || 0)
+        ? (localStorage.getItem(LS_REMOTE_STAMP) || "")
         : await fetchStamp();
 
-      const localStamp = Number(localStorage.getItem(LS_REMOTE_STAMP) || 0);
+      const localStamp = (localStorage.getItem(LS_REMOTE_STAMP) || "");
       const needServer =
         !cached?.rows?.length ||
         cacheAge > STALE_AFTER_MS ||
@@ -379,39 +368,22 @@ const mounted = useRef(false);
       try {
         setLoading(true);
         const all = await fetchAllCuentas();
-        if (!mounted.current) return;
+        if (!mounted.current || seq !== refreshSeq.current) return;
         setRows(all);
         writeCache(all, remoteStamp);
       } catch (e: any) {
         if (mounted.current)
           setErr(e?.message ?? "Error cargando cuentas completas");
       } finally {
-        if (mounted.current) setLoading(false);
+        if (mounted.current && seq === refreshSeq.current) setLoading(false);
       }
     })();
 
     let bc: BroadcastChannel | null = null;
     try {
       bc = new BroadcastChannel(BC_NAME);
-      bc.onmessage = async (ev) => {
-        if (ev?.data?.type === "invalidate-cuentas") {
-          try {
-            setLoading(true);
-            const stamp = await fetchStamp();
-            const local = Number(localStorage.getItem(LS_REMOTE_STAMP) || 0);
-            if (stamp !== local) {
-              const all = await fetchAllCuentas();
-              if (!mounted.current) return;
-              setRows(all);
-              writeCache(all, stamp);
-            }
-          } catch (e: any) {
-            if (mounted.current)
-              setErr(e?.message ?? "Error actualizando datos");
-          } finally {
-            if (mounted.current) setLoading(false);
-          }
-        }
+      bc.onmessage = (ev) => {
+        if (ev?.data?.type === "invalidate-cuentas") void forceRefresh();
       };
     } catch {}
 
@@ -425,7 +397,7 @@ const mounted = useRef(false);
       }
       try {
         const stamp = await fetchStamp();
-        const local = Number(localStorage.getItem(LS_REMOTE_STAMP) || 0);
+        const local = (localStorage.getItem(LS_REMOTE_STAMP) || "");
         if (stamp !== local) await forceRefresh();
       } catch {}
     };
@@ -442,17 +414,20 @@ const mounted = useRef(false);
   }, []);
 
   async function forceRefresh() {
+    const seq = ++refreshSeq.current;
     try {
       setLoading(true);
       setErr(null);
       const [stamp, all] = await Promise.all([fetchStamp(), fetchAllCuentas()]);
-      if (!mounted.current) return;
+      if (!mounted.current || seq !== refreshSeq.current) return;
       setRows(all);
       writeCache(all, stamp);
+      return true;
     } catch (e: any) {
-      if (mounted.current) setErr(e?.message ?? "No se pudo refrescar");
+      if (mounted.current && seq === refreshSeq.current) setErr(e?.message ?? "No se pudo refrescar");
+      return false;
     } finally {
-      if (mounted.current) setLoading(false);
+      if (mounted.current && seq === refreshSeq.current) setLoading(false);
     }
   }
 
@@ -467,11 +442,10 @@ const mounted = useRef(false);
     return rows.filter((r) => {
       if (pid !== null && r.plataforma_id !== pid) return false;
       const expires = r.fecha_vencimiento ? utcDateFromYMD(r.fecha_vencimiento) : null;
-      const status = assignmentStatusLabel(r);
       if (quickFilter === "notes" && !r.comentario?.trim()) return false;
-      if (quickFilter === "expired" && (!expires || expires >= today)) return false;
-      if (quickFilter === "expiring" && (!expires || expires < today || expires > warning)) return false;
-      if (quickFilter === "active" && (status !== "ACTIVA" && status !== "VENCE HOY")) return false;
+      if (quickFilter === "expired" && !isExpiredAssignment(r, businessDate)) return false;
+      if (quickFilter === "expiring" && (!expires || expires <= today || expires > warning)) return false;
+      if (quickFilter === "active" && (!expires || expires <= today)) return false;
       if (!term) return true;
 
       const hay =
@@ -483,7 +457,7 @@ const mounted = useRef(false);
 
       return hay;
     });
-  }, [rows, q, platFilter, quickFilter]);
+  }, [rows, q, platFilter, quickFilter, businessDate]);
 
   const resultPage = usePageWindow(filtered, JSON.stringify([q, platFilter, quickFilter]));
 
@@ -493,15 +467,15 @@ const mounted = useRef(false);
     return rows.reduce(
       (acc, row) => {
         const expires = row.fecha_vencimiento ? utcDateFromYMD(row.fecha_vencimiento) : null;
-        if (expires && expires < today) acc.expired += 1;
-        else if (expires && expires <= warning) acc.expiring += 1;
-        else if (expires && Number.isFinite(expires.getTime())) acc.active += 1;
+        if (isExpiredAssignment(row, businessDate)) acc.expired += 1;
+        else if (expires && expires > today && expires <= warning) acc.expiring += 1;
+        else if (expires && expires > today && Number.isFinite(expires.getTime())) acc.active += 1;
         if (row.comentario?.trim()) acc.notes += 1;
         return acc;
       },
       { active: 0, expiring: 0, expired: 0, notes: 0 },
     );
-  }, [rows]);
+  }, [rows, businessDate]);
 
   /* =========================================================
    * Editar / Guardar
@@ -515,7 +489,7 @@ const mounted = useRef(false);
       proveedor: row.proveedor ?? "",
       fecha_compra: row.fecha_compra ?? "",
       fecha_vencimiento: row.fecha_vencimiento ?? "",
-      estado: row.estado ?? "",
+
       comentario: row.comentario ?? "",
     };
     if (
@@ -586,6 +560,8 @@ const mounted = useRef(false);
   // recalcula vencimiento cuando cambia compra/meses
   useEffect(() => {
     if (!edit) return;
+    const original = rows.find(row => row.id === edit.id);
+    if (original && original.fecha_compra === edit.fecha_compra && original.meses_pagados === edit.meses_pagados) return;
     const fc = edit.fecha_compra ?? "";
     const m = edit.meses_pagados ?? null;
     if (fc && m != null && m >= 1) {
@@ -608,7 +584,7 @@ const mounted = useRef(false);
 
       // fecha_vencimiento derivada si hay compra+meses
       let finalVence = edit.fecha_vencimiento ?? null;
-      if (edit.fecha_compra && edit.meses_pagados && edit.meses_pagados >= 1) {
+      if ((edit.fecha_compra !== row.fecha_compra || edit.meses_pagados !== row.meses_pagados) && edit.fecha_compra && edit.meses_pagados && edit.meses_pagados >= 1) {
         finalVence = addMonthsYYYYMMDD(edit.fecha_compra, edit.meses_pagados);
       }
 
@@ -642,7 +618,7 @@ const mounted = useRef(false);
         total_pagado_completa: edit.total_pagado_completa,
         total_pagado_proveedor_completa: edit.total_pagado_proveedor_completa,
         total_ganado: total_ganado_calc,
-        estado: (edit.estado ?? "") || null,
+
         comentario: (edit.comentario ?? null) as string | null,
         correo: (edit.correo ?? null) as string | null,
       };
@@ -697,8 +673,8 @@ const mounted = useRef(false);
   /* =========================================================
    * Selección
    * ======================================================= */
-  const isRowSelected = (id: number) => selectedIds.has(id);
-  const toggleRow = (id: number, checked: boolean) => {
+  const isRowSelected = (id: string) => selectedIds.has(id);
+  const toggleRow = (id: string, checked: boolean) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
       if (checked) next.add(id);
@@ -726,15 +702,19 @@ const mounted = useRef(false);
    * Eliminación (individual y masiva) con inventario opcional
    * ======================================================= */
   const [deletionItems, setDeletionItems] = useState<DeletionSelection[]>([]);
-  const openDelete = (id: number, label?: string) => setDeletionItems([{ tipo: "completa", id: String(id), label: label || rows.find(r => r.id === id)?.correo || String(id) }]);
+  const openDelete = (id: string, label?: string) => setDeletionItems([{ tipo: "completa", id: String(id), label: label || rows.find(r => r.id === id)?.correo || String(id) }]);
   const openBulkSelected = () => setDeletionItems(rows.filter(r => selectedIds.has(r.id)).map(r => ({ tipo: "completa", id: String(r.id), label: r.correo || String(r.id) })));
-  useAccountDataRefresh(forceRefresh);
+  useAccountDataRefresh(change => {
+    if (change.deletedRecords?.length) setRows(previous => previous.filter(row =>
+      !change.deletedRecords!.some(deleted => deleted.tipo === "completa" && deleted.id === String(row.id))));
+    return forceRefresh();
+  });
 
   const selectedCount = selectedIds.size;
 
   return (
     <div className="p-4">
-      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelectedIds(new Set()); await forceRefresh(); }} />}
+      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelectedIds(new Set()); if (await forceRefresh() === false) throw new Error("Actualización pendiente"); }} />}
 
       <div className="mb-5 flex flex-col gap-1">
         <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Centro de operaciones</span>
@@ -744,7 +724,7 @@ const mounted = useRef(false);
 
       <div className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
         {([
-          ["active", "Activas", overview.active, "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"],
+          ["active", "Vencen después de hoy", overview.active, "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"],
           ["expiring", "Vencen en 7 días", overview.expiring, "border-amber-500/30 bg-amber-500/10 text-amber-100"],
           ["expired", "Vencidas", overview.expired, "border-rose-500/30 bg-rose-500/10 text-rose-100"],
           ["notes", "Con anotaciones", overview.notes, "border-sky-500/30 bg-sky-500/10 text-sky-100"],

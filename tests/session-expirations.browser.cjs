@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
  let valid = true;
  let mutations = [];
  const date = new Date().toLocaleDateString('en-CA');
- const rows = [1,2].map(id => ({ id, plataforma_id: 1, contacto: '300000000'+id, nombre: 'Prueba '+id, correo: `test${id}@example.com`, contrasena: 'anterior', fecha_vencimiento: date, fecha_compra: null, meses_pagados: null, estado: 'Activo' }));
+ const rows = [1,2].map(id => ({ id, plataforma_id: 1, contacto: '300000000'+id, nombre: 'Prueba '+id, correo: `test${id}@example.com`, contrasena: 'anterior', fecha_vencimiento: date, fecha_compra: null, meses_pagados: null }));
  await context.route('**/api/**', async route => {
   const request = route.request();
   const path = new URL(request.url()).pathname;

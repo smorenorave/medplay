@@ -16,19 +16,24 @@ function restrictionReason(text) {
 
 function omitted(reason) { return Object.assign(new Error(reason), { omitReason: reason }); }
 
+async function verifyUsername(page, username) {
+  const header = page.locator('#main header');
+  if (headerMatchesUsername(await header.innerText({ timeout: 3000 }).catch(() => ''), username)) return true;
+  // A saved contact may show only a display name. Check its contact-info panel,
+  // never the chat transcript or just the requested URL, for the exact username.
+  const info = header.locator('[data-testid="conversation-info-header-chat-title"], [role="button"]').first();
+  if (!await info.isVisible().catch(() => false)) return false;
+  await info.click({ timeout: 3000 });
+  try {
+    const panel = page.locator('[data-testid="drawer-right"]').last();
+    await panel.waitFor({ state: 'visible', timeout: 5000 });
+    return headerMatchesUsername(await panel.innerText(), username);
+  } catch { return false; }
+  finally { await page.keyboard.press('Escape'); }
+}
+
 async function sendUsernameMessage(page, expectedText) {
-  const editor = page.locator('#main footer [contenteditable="true"][role="textbox"]').last();
-  await editor.waitFor({ state: 'visible', timeout: 20000 });
-  const normalize = text => text.replace(/\s+/g, ' ').trim();
-  if (normalize(await editor.innerText()) !== normalize(expectedText)) throw omitted('mensaje_no_coincide');
-  await editor.press('Enter');
-  const deadline = Date.now() + 10000;
-  while (Date.now() < deadline) {
-    const remaining = await editor.innerText().catch(() => null);
-    if (remaining !== null && !remaining.trim()) return { sent: true, confirmed: true };
-    await new Promise(resolve => setTimeout(resolve, 250));
-  }
-  return { sent: true, confirmed: false };
+  return require('./whatsapp-send.cjs').sendChatMessage(page, expectedText);
 }
 
 async function openUsernameChat(page, username, message) {
@@ -45,8 +50,7 @@ async function openUsernameChat(page, username, message) {
       if (reason) throw omitted(reason);
       const editor = page.locator('#main footer [contenteditable="true"][role="textbox"]').last();
       if (await editor.isVisible().catch(() => false)) {
-        const header = await page.locator('#main header').innerText({ timeout: 3000 }).catch(() => '');
-        if (!headerMatchesUsername(header, username)) {
+        if (!await verifyUsername(page, username)) {
           console.warn(`No se pudo verificar @${username} en la cabecera del chat; no se enviará.`);
           return false;
         }
@@ -88,4 +92,4 @@ async function openUsernameChat(page, username, message) {
   return false;
 }
 
-module.exports = { headerMatchesUsername, openUsernameChat, sendUsernameMessage, restrictionReason };
+module.exports = { headerMatchesUsername, verifyUsername, openUsernameChat, sendUsernameMessage, restrictionReason };

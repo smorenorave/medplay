@@ -144,6 +144,7 @@ function appendSendLog(entry) {
 // fecha de hoy, no por todo el historial.
 function loadSentPhones() {
   const sent = new Set();
+  const confirmed = new Set();
   const hoy = todayStr();
   // El archivo activo puede faltar o quedar vacío después de archivar un lote.
   // Ambos historiales forman el control diario; el modo local no cambia.
@@ -161,11 +162,19 @@ function loadSentPhones() {
     for (const line of raw.split('\n')) {
       if (!line.trim()) continue;
       const entry = JSON.parse(line); // Historial corrupto: detener, no arriesgar duplicados.
+      if (entry?.phone && LOCAL_MODE && entry.reintentable === true) {
+        const parsed = parseWhatsAppContact(entry.phone);
+        const key = parsed?.type === 'username' ? parsed.value.toLowerCase() : (parsed?.value || entry.phone);
+        if (!confirmed.has(key)) sent.delete(key);
+        continue;
+      }
       if (entry && entry.phone && (LOCAL_MODE
         ? (USERNAME_MODE ? ['ENVIADO', 'EN_PROCESO', 'ERROR'] : ['ENVIADO', 'EN_PROCESO', 'ERROR', 'OMITIDO']).includes(entry.status)
-        : entry.status === 'ENVIADO' && entry.date === hoy)) {
+        : (entry.status === 'ENVIADO' || ['envio_incierto_revisar_manualmente', 'envio_no_confirmado_revisar_manualmente'].includes(entry.motivo)) && entry.date === hoy)) {
         const parsed = parseWhatsAppContact(entry.phone);
-        sent.add(parsed?.type === 'username' ? parsed.value.toLowerCase() : (parsed?.value || entry.phone));
+        const key = parsed?.type === 'username' ? parsed.value.toLowerCase() : (parsed?.value || entry.phone);
+        sent.add(key);
+        if (entry.status === 'ENVIADO') confirmed.add(key);
       }
     }
   }
@@ -595,79 +604,9 @@ async function ensureChatReady(page, phone, textEncoded) {
  * ENVIO
  * ========================= */
 
-// Verificación best-effort de que el mensaje realmente se envió:
-// WhatsApp Web vacía el compositor casi de inmediato al aceptar el
-// envío. Si sigue con texto después de un rato, algo no se aceptó.
-// No es infalible, pero evita confiar ciegamente en que "Enter" haya
-// funcionado (que era la causa de que envíos ambiguos por un crash se
-// dieran por buenos o por malos sin ninguna evidencia real).
-async function confirmMessageSent(page, timeoutMs = 5000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeoutMs) {
-    if (page.isClosed()) return false;
-    const text = await page.locator(EDITOR_SELECTOR).last().innerText().catch(() => null);
-    if (text === '' || text === null) return true;
-    await sleep(200);
-  }
-  return false;
-}
-
-// Devuelve { sent, confirmed }:
-//  - sent=false      -> ni siquiera se pudo pulsar Enter (compositor no encontrado, etc.)
-//  - sent=true, confirmed=false -> se pulsó Enter pero no hay evidencia de que se haya aceptado
-//  - sent=true, confirmed=true  -> hay evidencia razonable de que el mensaje se envió
+// Shared by local/database modes and phone/username recipients.
 async function sendMessage(page, expectedText) {
-  if (LOCAL_MODE) {
-    const editor = page.locator('#main footer [contenteditable="true"][role="textbox"]').last();
-    await editor.waitFor({ state: 'visible', timeout: 20_000 });
-    const normalize = value => value.replace(/\s+/g, ' ').trim();
-    if (normalize(await editor.innerText()) !== normalize(expectedText)) {
-      throw new Error('El editor no contiene el mensaje esperado; se omite el contacto.');
-    }
-    await editor.press('Enter');
-    const deadline = Date.now() + 10_000;
-    while (Date.now() < deadline) {
-      const remaining = await editor.innerText().catch(() => null);
-      if (remaining !== null && !remaining.trim()) return { sent: true, confirmed: true };
-      await sleep(250);
-    }
-    return { sent: true, confirmed: false };
-  }
-  const editor = await findEditorWithRetry(page);
-
-  if (editor) {
-    await focusEditorAtEnd(page, editor);
-  }
-
-  try {
-    await page.keyboard.press('Enter');
-  } catch (e) {
-    const msg = e?.message || "";
-
-    // Si el navegador murió de verdad, dejar que sendAll() lo maneje
-    // como una caída de sesión (reintento con navegador nuevo).
-    if (
-      msg.includes("Target crashed") ||
-      msg.includes("Target page") ||
-      msg.includes("browser has been closed") ||
-      msg.includes("Target closed")
-    ) {
-      throw e;
-    }
-
-    console.warn("⚠️ No se pudo pulsar Enter:", msg);
-    return { sent: false, confirmed: false };
-  }
-
-  const confirmed = await confirmMessageSent(page).catch(() => false);
-
-  if (confirmed !== true) {
-    console.warn('⚠️ Se pulsó Enter pero el envío no quedó confirmado (el compositor no se vació).');
-    return { sent: true, confirmed: false };
-  }
-
-  console.log('↩️ Enviado y confirmado.');
-  return { sent: true, confirmed: true };
+  return require('./whatsapp-send.cjs').sendChatMessage(page, expectedText);
 }
 
 /* =========================
@@ -697,26 +636,24 @@ async function fetchExpiringRows(conn) {
   const [pRows] = await conn.query(`
     SELECT 'Pantalla' AS servicio, p.contacto, u.nombre, p.nro_pantalla,
            DATE(p.fecha_vencimiento) AS fecha_vencimiento,
-           p.total_pagado, p.estado,
+           p.total_pagado,
            cc.correo AS correo, cc.plataforma_id, pl.nombre AS plataforma_nombre
     FROM pantallas p
     LEFT JOIN usuarios u ON u.contacto = p.contacto
     LEFT JOIN cuentascompartidas cc ON cc.id = p.cuenta_id
     LEFT JOIN plataformas pl ON pl.id = cc.plataforma_id
     WHERE p.fecha_vencimiento <= DATE_ADD(CURDATE(), INTERVAL 1 DAY)
-      AND (p.estado IS NULL OR p.estado <> 'CANCELADA')
   `);
 
   const [cRows] = await conn.query(`
     SELECT 'Cuenta completa' AS servicio, c.contacto, u.nombre, NULL AS nro_pantalla,
            DATE(c.fecha_vencimiento) AS fecha_vencimiento,
-           c.total_pagado_completa, c.estado,
+           c.total_pagado_completa,
            c.correo, c.plataforma_id, pl.nombre AS plataforma_nombre
     FROM cuentascompletas c
     LEFT JOIN usuarios u ON u.contacto = c.contacto
     LEFT JOIN plataformas pl ON pl.id = c.plataforma_id
     WHERE c.fecha_vencimiento <= DATE_ADD(CURDATE(), INTERVAL 1 DAY)
-      AND (c.estado IS NULL OR c.estado <> 'CANCELADA')
   `);
 
   return [...pRows, ...cRows];
@@ -1013,6 +950,7 @@ async function sendAll(recipients, sentPhones) {
       else if (result.status === 'OMITIDO') omitidos++;
       else errores++;
       console.log(`Usuario: ${result.status}${result.motivo ? ` (${result.motivo})` : ''}`);
+      if (result.detalle) console.warn(`Detalle del fallo: ${result.detalle}`);
       if (result.motivo === 'limite_plataforma') {
         detenidoEnIndex = i + 1;
         console.warn('WhatsApp indicó un límite temporal. Se detiene el lote sin intentar eludirlo.');
@@ -1067,7 +1005,7 @@ async function sendAll(recipients, sentPhones) {
 
         } catch (e) {
           const msg = e?.message || String(e);
-          if (LOCAL_MODE && localSendStarted) {
+          if (e.sendAttempted === true || (LOCAL_MODE && localSendStarted && e.sendAttempted !== false)) {
             resultado = 'ERROR';
             motivo = 'envio_incierto_revisar_manualmente';
             errores++;

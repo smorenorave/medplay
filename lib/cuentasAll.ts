@@ -9,11 +9,11 @@ import { registerAccountCache, readCurrentAccountData } from "./accountDataChang
  *
  * Se asume API:
  *   GET /api/cuentascompletas?limit=...&cursor=...
- *   -> { items: any[], nextCursor: number | null }  |  any[]
+ *   -> { items: any[], nextCursor: string | null }  |  any[]
  */
 
 export type CuentaCompleta = {
-  id: number;
+  id: string;
   plataforma_id: number;
   correo: string;
   contrasena?: string | null;
@@ -41,7 +41,7 @@ function fromCacheValid(): { data: any[]; from: 'mem' } | null {
   return null;
 }
 
-async function parseGet(res: Response): Promise<{ items: any[]; nextCursor: number | null }> {
+async function parseGet(res: Response): Promise<{ items: any[]; nextCursor: string | null }> {
   const j = await res.json().catch(() => null);
   if (!j) return { items: [], nextCursor: null };
   if (Array.isArray(j)) return { items: j, nextCursor: null };
@@ -52,7 +52,7 @@ async function parseGet(res: Response): Promise<{ items: any[]; nextCursor: numb
 
 async function fetchAllFromNetwork(): Promise<any[]> {
   const LIMIT = 2000; // ajusta si tu backend lo permite
-  let cursor: number | null = null;
+  let cursor: string | null = null;
   let acc: any[] = [];
 
   // intenta con paginación por cursor si existe
@@ -95,11 +95,11 @@ export async function loadAllCuentasCompletas(preferCacheFirst: boolean): Promis
 
 /** Inserta/actualiza una fila por id en la caché (memoria + LS) */
 export function mergeCuentaCompletaIntoCache(row: CuentaCompleta) {
-  const id = Number(row?.id);
-  if (!Number.isFinite(id)) return;
+  const id = String(row?.id);
+  if (!/^[1-9]\d*$/.test(id)) return;
 
   // memoria
-  const idx = MEM.findIndex((r) => Number(r?.id) === id);
+  const idx = MEM.findIndex((r) => String(r?.id) === id);
   if (idx >= 0) MEM[idx] = { ...MEM[idx], ...row };
   else MEM.push(row);
   MEM_TS = now();
@@ -107,13 +107,13 @@ export function mergeCuentaCompletaIntoCache(row: CuentaCompleta) {
 }
 
 /** Elimina una fila por id de la caché (memoria + LS) */
-export function removeCuentaCompletaFromCache(id: number) {
-  const n = Number(id);
-  if (!Number.isFinite(n)) return;
+export function removeCuentaCompletaFromCache(id: string | number) {
+  const n = String(id);
+  if (!/^[1-9]\d*$/.test(n)) return;
 
   // memoria
   if (MEM.length) {
-    MEM = MEM.filter((r) => Number(r?.id) !== n);
+    MEM = MEM.filter((r) => String(r?.id) !== n);
     MEM_TS = now();
   }
 

@@ -32,7 +32,7 @@ export async function deleteExpiredBulk(db: PrismaClient, input: {
       const screen = target.tipo === "pantalla" ? await tx.pantallas.findUnique({
         where: { id: Number(target.id) },
         select: {
-          id: true, cuenta_id: true, estado: true, fecha_vencimiento: true,
+          id: true, cuenta_id: true, fecha_vencimiento: true,
           cuentascompartidas: { select: {
             correo: true, plataforma_id: true,
             plataformas: { select: { id: true, nombre: true } },
@@ -42,7 +42,7 @@ export async function deleteExpiredBulk(db: PrismaClient, input: {
       const complete = target.tipo === "completa" ? await tx.cuentascompletas.findUnique({
         where: { id: BigInt(target.id) },
         select: {
-          id: true, estado: true, fecha_vencimiento: true, correo: true, plataforma_id: true,
+          id: true, fecha_vencimiento: true, correo: true, plataforma_id: true,
           plataformas: { select: { id: true, nombre: true } },
         },
       }) : null;

@@ -24,7 +24,7 @@ async function main() {
     await context.addInitScript(() => localStorage.setItem('timer_open', '0'));
     const platform = { id: 1, nombre: 'MAX', cantidad_pantallas: 5, total_pagado: 20, total_pagado_proveedor: 5, total_pagado_completa: 50, total_pagado_proveedor_completa: 10 };
     const stock = { id: 7, plataforma_id: 1, correo: 'stock-ui@example.com', clave: 'inventory-key' };
-    const old = { id: 20, cuenta_id: 10, correo: 'old-ui@example.com', contrasena: 'old-key', plataforma_id: 1, contacto: '3001234567', nombre: 'Cliente', fecha_compra: '2026-10-09', fecha_vencimiento: '2026-11-09', meses_pagados: 1, nro_pantalla: '1', estado: 'ACTIVA', total_pagado: 20, total_pagado_proveedor: 5, total_pagado_completa: 50, total_pagado_proveedor_completa: 10 };
+    const old = { id: 20, cuenta_id: 10, correo: 'old-ui@example.com', contrasena: 'old-key', plataforma_id: 1, contacto: '3001234567', nombre: 'Cliente', fecha_compra: '2026-10-09', fecha_vencimiento: '2026-11-09', meses_pagados: 1, nro_pantalla: '1', total_pagado: 20, total_pagado_proveedor: 5, total_pagado_completa: 50, total_pagado_proveedor_completa: 10 };
     let available = true;
     const writes = [];
     await context.route('**/api/**', async route => {

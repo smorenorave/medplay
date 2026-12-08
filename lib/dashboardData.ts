@@ -1,3 +1,4 @@
+import { expiryQueryWhere } from "./expiredAccountSafety";
 import { prisma } from "./db";
 import { addDaysYMD, monthStartYMDBogota, todayYMDBogota, utcDateFromYMD } from "./bogotaDate";
 
@@ -25,8 +26,8 @@ export async function loadDashboardData() {
       prisma.pantallas.count({ where: { fecha_vencimiento: { gte: tomorrow } } }),
       prisma.pantallas.count({ where: { fecha_vencimiento: { gte: tomorrow, lte: inSevenDays } } }),
       prisma.cuentascompletas.count({ where: { fecha_vencimiento: { gte: tomorrow, lte: inSevenDays } } }),
-      prisma.pantallas.count({ where: { fecha_vencimiento: { lte: today } } }),
-      prisma.cuentascompletas.count({ where: { fecha_vencimiento: { lte: today } } }),
+      prisma.pantallas.count({ where: expiryQueryWhere(todayYmd) }),
+      prisma.cuentascompletas.count({ where: expiryQueryWhere(todayYmd) }),
       prisma.inventario.groupBy({ by: ["plataforma_id"], _count: { _all: true } }),
       prisma.plataformas.findMany({ select: { id: true, nombre: true } }),
     ]);

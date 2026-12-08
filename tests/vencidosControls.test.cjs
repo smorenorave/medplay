@@ -87,3 +87,18 @@ test('invalid opt-out configuration stops database recipient filtering', t => {
   fs.writeFileSync(path.join(f.dir, 'no-contactar.json'), JSON.stringify({ phone: '573001234567' }));
   assert.throws(() => filterRecipients(f, [{ phone: '573001234567', text: 'Hola' }]), /Lista inválida/);
 });
+
+test('database uncertain sends remain blocked for same-day reruns', t => {
+  const f = fixture(t);
+  f.write('envios_log.jsonl', [{ ...sent('573001234567'), status: 'ERROR', motivo: 'envio_no_confirmado_revisar_manualmente' }]);
+  assert.equal(f.load().has('573001234567'), true);
+});
+
+test('local proven pre-send failure permits retry without clearing a confirmed send', t => {
+  const f = fixture(t, { LOCAL_MODE: true });
+  const retry = { phone: 'some.user', status: 'ERROR', reintentable: true };
+  f.write('envios_log.jsonl', [{ phone: 'some.user', status: 'EN_PROCESO' }, retry]);
+  assert.equal(f.load().has('some.user'), false);
+  f.write('envios_log.jsonl', [sent('some.user'), retry]);
+  assert.equal(f.load().has('some.user'), true);
+});

@@ -25,8 +25,8 @@ async function main() {
 
     await context.addInitScript(() => localStorage.clear());
     const platform = { id: 1, nombre: 'Test', cantidad_pantallas: 6 };
-    const baseRow = { cuenta_id: 71, plataforma_id: 1, correo: 'same@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-13', fecha_vencimiento: '2026-10-13', estado: 'ACTIVA', meses_pagados: 1, total_pagado: 6900 };
-    let rows = [], tipo = 'completa', calls = [], revision = 0, failId = null;
+    const baseRow = { cuenta_id: 71, plataforma_id: 1, correo: 'same@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-13', fecha_vencimiento: '2026-10-13', meses_pagados: 1, total_pagado: 6900 };
+    let rows = [], tipo = 'completa', calls = [], revision = 0, failId = null, failReads = 0;
     let activePreviews = 0, maxPreviews = 0;
     await context.route('**/api/**', async route => {
       const req = route.request(), pathname = new URL(req.url()).pathname;
@@ -46,7 +46,7 @@ async function main() {
           activePreviews--;
         }
         else if (body.target.id === failId) { status = 409; data = { error: 'Conflicto simulado; registro conservado' }; }
-        else { assert.ok(row); assert.equal(body.target.tipo, rowType); rows = rows.filter(r => r !== row); data = { archived: body.decision.action === 'inventory', revision: String(++revision), correos: [] }; }
+        else { assert.ok(row); assert.equal(body.target.tipo, rowType); rows = rows.filter(r => r !== row); data = { deleted: true, archived: body.decision.action === 'inventory', revision: String(++revision), correos: [] }; }
       } else if (pathname === '/api/account-deletions') throw Error('Unexpected global deletion');
       else if (pathname === '/api/session/me') data = { authenticated: true, expiresAt: Date.now() + 3600000 };
       else if (pathname === '/api/plataformas') data = [platform];
@@ -55,8 +55,10 @@ async function main() {
       else if (pathname.endsWith('/stamp')) data = { stamp: revision };
       else if (pathname === '/api/cuentascompletas') data = { items: rows.filter(r => (r.tipo || tipo) === 'completa'), nextCursor: null };
       else if (pathname === '/api/pantallas') data = { items: rows.filter(r => (r.tipo || tipo) === 'pantalla'), nextCursor: null };
+      else if (pathname === '/api/cuentasvencidas') data = { items: rows.map(r => ({ ...r, tipo: (r.tipo || tipo) === 'completa' ? 'cuenta' : 'pantalla', total_pagado: r.total_pagado_completa ?? r.total_pagado })) };
       else if (pathname === '/api/password-managed-records') data = { items: [] };
       else if (pathname === '/api/cuentascompartidas' || pathname === '/api/inventario' || pathname === '/api/usuarios') data = [];
+      if (failReads > 0 && ['/api/pantallas', '/api/cuentascompletas', '/api/cuentasvencidas'].includes(pathname) && req.method() === 'GET') { failReads--; status = 503; data = { error: 'Fallo temporal de lectura' }; }
       await route.fulfill({ status, json: data });
     });
     const page = await context.newPage(); page.setDefaultTimeout(20000);
@@ -94,6 +96,17 @@ async function main() {
       await page.getByRole('status').getByText('Eliminados: 5.', { exact: false }).waitFor();
       assert.equal(rows.length, 0);
       assert.deepEqual(calls.filter(c=>c.method==='DELETE').map(c=>c.body.decision.action), ['record', 'record', 'record', 'record', 'purge']);
+      await open(2); await trash().click(); failReads = 2;
+      await page.getByRole('dialog').getByRole('button', { name: 'Eliminar registro', exact: true }).click();
+      await page.getByRole('dialog').getByText(/actualización del listado está pendiente/).waitFor();
+      assert.equal(rows.length, 1);
+      assert.equal(await page.locator('tbody tr').filter({ hasText: baseRow.correo }).count(), 1, 'confirmed ID removed despite failed reload');
+      await page.clock.fastForward(6000);
+      await page.getByRole('dialog').getByRole('button', { name: 'Cerrar', exact: true }).click();
+      await page.reload();
+      await page.getByRole('navigation').getByRole('button', { name: view, exact: true }).click();
+      await page.locator('tbody tr').filter({ hasText: baseRow.correo }).first().waitFor();
+      assert.equal(await page.locator('tbody tr').filter({ hasText: baseRow.correo }).count(), 1);
       assert.equal(dialogs, 0);
       console.log('PASS', view, tipo, 'cancelar, intermedio, último/inventario, último/definitivo, lote, cero popups');
     }

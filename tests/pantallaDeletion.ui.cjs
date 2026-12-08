@@ -17,7 +17,7 @@ async function main() {
     const token = await new SignJWT({ role: 'admin' }).setProtectedHeader({ alg: 'HS256' }).setSubject('1').setExpirationTime('1h').sign(new TextEncoder().encode(secret));
     await context.addCookies([{ name: 'authToken', value: token, url: base }, { name: 'lastActivity', value: String(Date.now()), url: base }]);
     const platform = { id: 1, nombre: 'Test', cantidad_pantallas: 6 };
-    const row = { cuenta_id: 71, plataforma_id: 1, plataforma: 'Test', correo: 'test@example.com', contrasena: 'test-key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-10-01', fecha_vencimiento: '2099-12-31', estado: 'activa', total_pagado: 6900 };
+    const row = { cuenta_id: 71, plataforma_id: 1, plataforma: 'Test', correo: 'test@example.com', contrasena: 'test-key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-10-01', fecha_vencimiento: '2099-12-31', total_pagado: 6900 };
     let rows = Array.from({ length: 6 }, (_, i) => ({ ...row, id: i + 1, nro_pantalla: String(i + 1) }));
     let deletes = [], globalCalls = 0, revision = 0;
     await context.route('**/api/**', async route => {

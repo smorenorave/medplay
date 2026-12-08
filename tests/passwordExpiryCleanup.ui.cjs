@@ -25,21 +25,21 @@ async function main() {
 
     await context.addInitScript(() => localStorage.clear());
     const platform = { id: 1, nombre: 'Test', cantidad_pantallas: 6 };
-    const baseRow = { cuenta_id: 71, plataforma_id: 1, correo: 'same@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-12', fecha_vencimiento: '2026-10-13', estado: 'ACTIVA', meses_pagados: 1, total_pagado: 6900 };
+    const baseRow = { cuenta_id: 71, plataforma_id: 1, correo: 'same@example.com', contrasena: 'key', contacto: '3001234567', nombre: 'Prueba', fecha_compra: '2026-09-12', fecha_vencimiento: '2026-10-13', meses_pagados: 1, total_pagado: 6900 };
     let rows = [], tipo = 'completa', calls = [], revision = 0;
     await context.route('**/api/**', async route => {
       const req = route.request(), pathname = new URL(req.url()).pathname;
       let data = { ok: true }, status = 200, headers = {};
       if (req.method() === 'PATCH') {
         calls.push(req.postDataJSON());
-        for (const row of rows) if (row.correo === baseRow.correo && row.plataforma_id === 1) { row.passwordManagedAt = '2026-10-13T15:00:00Z'; row.contrasena = req.postDataJSON().contrasena; }
-        headers['X-Password-Records-Managed'] = JSON.stringify({ revision: String(++revision), managed: 3, correos: [] }); data = {};
+        for (const row of rows) if (row.correo === baseRow.correo && row.plataforma_id === 1) { if (String(row.id) === pathname.split('/').at(-1)) row.passwordManagedAt = '2026-10-13T15:00:00Z'; row.contrasena = req.postDataJSON().contrasena; }
+        headers['X-Password-Records-Managed'] = JSON.stringify({ revision: String(++revision), managed: 1, correos: [] }); data = {};
       }
       else if (pathname === '/api/password-managed-records') data = { items: rows.filter(r => r.passwordManagedAt).map(r => ({...r, tipo: tipo === 'completa' ? 'cuenta' : 'pantalla', plataforma: 'Test'})) };
       else if (pathname === '/api/record-deletions') {
         const body = req.postDataJSON();
         if (req.method() === 'POST') data = { cuentaId: tipo === 'completa' ? body.target.id : '71', count: 3, last: false };
-        else { assert.equal(body.decision.action, 'assignment'); rows = rows.filter(r => String(r.id) !== body.target.id); data = { revision: String(++revision), correos: [], archived: false }; }
+        else { assert.equal(body.decision.action, 'record'); rows = rows.filter(r => String(r.id) !== body.target.id); data = { deleted: true, revision: String(++revision), correos: [], archived: false }; }
       }
       else if (pathname === '/api/account-deletions') throw Error('Unexpected global deletion');
       else if (pathname === '/api/session/me') data = { authenticated: true, expiresAt: Date.now() + 3600000 };
@@ -47,6 +47,7 @@ async function main() {
       else if (pathname === '/api/dashboard') data = { salesToday: 0, activeScreens: 0, expiringSoon: 0, pendingAttention: 0, businessDate: '2026-10-13', topServices: [], lowStock: [], stockRotation: [] };
       else if (pathname === '/api/account-data-revision') data = { revision: String(revision), correos: [] };
       else if (pathname.endsWith('/stamp')) data = { stamp: revision };
+      else if (pathname === '/api/cuentasvencidas') data = { items: rows.map(r => ({ ...r, tipo: tipo === 'completa' ? 'cuenta' : 'pantalla' })) };
       else if (pathname === '/api/cuentascompletas') data = { items: tipo === 'completa' ? rows : [], nextCursor: null };
       else if (pathname === '/api/pantallas') data = { items: tipo === 'pantalla' ? rows : [], nextCursor: null };
       else if (pathname === '/api/cuentascompartidas' || pathname === '/api/inventario' || pathname === '/api/usuarios') data = [];
@@ -75,21 +76,29 @@ async function main() {
       await modal.locator('[data-test-password]').fill('new-password');
       await modal.getByRole('button',{name:'Guardar cambios'}).click();
       await modal.waitFor({state:'hidden'});
-      const managed = page.getByRole('region', { name: 'Correos con cambio de clave' });
-      await managed.getByRole('heading', { name: 'Correos con cambio de clave (3)' }).waitFor();
-      assert.equal(rows.length,5); assert.equal(calls.length,1);
-      assert.equal(await managed.getByRole('button',{name:'Eliminar',exact:true}).count(),3);
-      assert.equal(await page.locator('tbody').getByRole('button',{name:/Editar/i}).count(),2);
-      assert.ok((await managed.innerText()).includes('Conservar comentario'));
+      await page.locator('tbody tr').filter({ hasText: 'new-password' }).first().waitFor();
+      const highlighted = page.locator('tbody tr').filter({ hasText: 'Clave cambiada · Pendiente de eliminar' });
+      assert.equal(await highlighted.count(), 1);
+      assert.ok((await highlighted.first().getAttribute('class')).includes('bg-amber-500/10'));
+      assert.notEqual(await highlighted.first().evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+      await page.setViewportSize({ width: 390, height: 844 });
+      const cards = page.locator('article').filter({ hasText: 'Clave cambiada · Pendiente de eliminar' });
+      assert.equal(await cards.count(), 1);
+      assert.ok((await cards.first().getAttribute('class')).includes('bg-amber-500/10'));
+      await page.setViewportSize({ width: 1500, height: 1000 });
+      assert.equal(rows.length, 5); assert.equal(calls.length, 1);
+      assert.equal(rows.filter(row => row.passwordManagedAt).length, 1);
+      assert.equal(await page.locator('tbody tr').count(), 5);
+      assert.ok((await page.locator('tbody').innerText()).includes('Conservar comentario'));
       await page.reload(); await page.getByRole('navigation').getByRole('button',{name:view,exact:true}).click();
-      await managed.getByRole('heading', { name: 'Correos con cambio de clave (3)' }).waitFor();
-      assert.equal(await page.locator('tbody').getByRole('button',{name:/Editar/i}).count(),2);
-      await managed.getByRole('button',{name:'Eliminar',exact:true}).first().click();
+      await page.locator('tbody tr').filter({ hasText: 'new-password' }).first().waitFor();
+      assert.equal(await page.locator('tbody tr').count(), 4);
+      await page.locator('tbody tr').filter({ hasText: 'new-password' }).first().getByRole('button', {name: /Eliminar/i}).click();
       await page.getByRole('dialog').getByRole('button',{name:'Eliminar registro',exact:true}).click();
       await page.getByRole('dialog').waitFor({state:'hidden'});
-      await managed.getByRole('heading', { name: 'Correos con cambio de clave (2)' }).waitFor();
       assert.equal(rows.length,4); assert.equal(dialogs,0);
-      console.log('PASS',view,tipo,'A/B/C: 3 registros completos gestionados, otras cuentas intactas; E: recarga; D: eliminación individual');
+      assert.equal(await page.locator('tbody tr').count(), 3);
+      console.log('PASS',view,tipo,'A/B/C: solo el registro editado resaltado, otras cuentas intactas; E: recarga; D: eliminación individual');
     }
     assert.deepEqual(errors, []);
   } finally {

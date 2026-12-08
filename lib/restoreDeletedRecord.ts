@@ -15,12 +15,12 @@ const money = z.union([z.number().finite(), z.string().regex(/^-?\d+(\.\d+)?$/)]
 const sharedSchema = z.object({ id: intId, correo: z.string().min(1).max(100), contrasena: z.string().max(100), proveedor: z.string().max(50).nullable().optional(), plataforma_id: intId.nullable(), cuenta_caida: z.boolean().optional() });
 const screenSchema = z.object({
   id: intId, cuenta_id: intId, contacto: z.string().min(1).max(191), nro_pantalla: z.string().min(1).max(50), pin: z.string().max(50).nullable().optional(),
-  fecha_compra: date, fecha_vencimiento: date, estado: z.string().max(20), comentario: z.string().nullable().optional(), meses_pagados: z.number().int().nullable().optional(),
+  fecha_compra: date, fecha_vencimiento: date, comentario: z.string().nullable().optional(), meses_pagados: z.number().int().nullable().optional(),
   total_pagado: money, total_pagado_proveedor: money, total_ganado: money,
 });
 const completeSchema = z.object({
   id: bigId, correo: z.string().min(1).max(100), contrasena: z.string().max(100), plataforma_id: intId, contacto: z.string().min(1).max(191), proveedor: z.string().max(64).nullable().optional(),
-  fecha_compra: date.nullable(), fecha_vencimiento: date.nullable(), estado: z.string().max(20).nullable().optional(), comentario: z.string().nullable().optional(), meses_pagados: z.number().int().nullable().optional(),
+  fecha_compra: date.nullable(), fecha_vencimiento: date.nullable(), comentario: z.string().nullable().optional(), meses_pagados: z.number().int().nullable().optional(),
   total_pagado_completa: money, total_pagado_proveedor_completa: money, total_ganado: money,
 });
 const object = (value: unknown): Record<string, unknown> => value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};

@@ -9,6 +9,20 @@ const { deliverUsername, exclusionReason } = require('../scripts/whatsapp-delive
 const { headerMatchesUsername, restrictionReason, sendUsernameMessage, openUsernameChat } = require('../scripts/whatsapp-username.cjs');
 const { buildWhatsAppChatUrls, parseWhatsAppContact } = require('../scripts/whatsapp-contact');
 
+test('saved display name uses exact username from contact info and closes panel', async () => {
+  const { verifyUsername } = require('../scripts/whatsapp-username.cjs');
+  let closed = 0, opened = 0, identity = '@Some.User';
+  const button = { first() { return this; }, isVisible: async () => true, click: async () => { opened++; } };
+  const header = { innerText: async () => 'Nombre guardado', locator: () => button };
+  const panel = { last() { return this; }, waitFor: async () => {}, innerText: async () => identity };
+  const page = { locator: selector => selector.includes('header') ? header : panel,
+    keyboard: { press: async () => { closed++; } } };
+  assert.equal(await verifyUsername(page, 'some.user'), true);
+  identity = '@some.user.other';
+  assert.equal(await verifyUsername(page, 'some.user'), false);
+  assert.equal(opened, 2); assert.equal(closed, 2);
+});
+
 function fixture(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'medplay-wa-test-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
@@ -17,7 +31,7 @@ function fixture(t) {
     openChat: async () => true, send: async () => ({ confirmed: true }), log: event => events.push(event), events };
 }
 
-test('business queries, formatting and telephone send functions remain byte-identical to pre-integration', () => {
+test('business queries, formatting and unchanged helpers remain preserved', () => {
   const source = fs.readFileSync(path.join(__dirname, '../scripts/enviar_vencidos.js'), 'utf8');
   const ast = ts.createSourceFile('script.js', source, ts.ScriptTarget.Latest, true);
   const expected = require('./vencidos-preserved-functions.json');
@@ -26,6 +40,27 @@ test('business queries, formatting and telephone send functions remain byte-iden
     assert.ok(node, name);
     assert.equal(crypto.createHash('sha256').update(node.getText(ast).replace(/\r\n/g, '\n')).digest('hex'), hash, name);
   }
+});
+
+test('expiry queries support the schema without estado and combine both services', async () => {
+  const source = fs.readFileSync(path.join(__dirname, '../scripts/enviar_vencidos.js'), 'utf8');
+  const ast = ts.createSourceFile('script.js', source, ts.ScriptTarget.Latest, true);
+  const node = ast.statements.find(n => ts.isFunctionDeclaration(n) && n.name?.text === 'fetchExpiringRows');
+  const fetchRows = require('node:vm').runInNewContext(`(${node.getText(ast)})`);
+  const pantalla = { servicio: 'Pantalla', contacto: '573001234567' };
+  const completa = { servicio: 'Cuenta completa', contacto: '573009876543' };
+  const queries = [];
+  const result = await fetchRows({ query: async sql => {
+    assert.doesNotMatch(sql, /\bestado\b/i, 'estado was removed by the assignment status migration');
+    const alias = queries.length === 0 ? 'p' : 'c';
+    assert.match(sql, new RegExp(`WHERE ${alias}\\.fecha_vencimiento <= DATE_ADD\\(CURDATE\\(\\), INTERVAL 1 DAY\\)`));
+    queries.push(sql);
+    return [queries.length === 1 ? [pantalla] : [completa]];
+  } });
+  assert.equal(queries.length, 2);
+  assert.match(queries[0], /FROM pantallas p/);
+  assert.match(queries[1], /FROM cuentascompletas c/);
+  assert.deepEqual(Array.from(result), [pantalla, completa]);
 });
 
 test('phone URLs unchanged and username URL preserves message encoding', () => {
@@ -69,6 +104,15 @@ test('uncertain send and errors never automatically retried', async t => {
   assert.equal((await deliverUsername(f)).status, 'OMITIDO'); assert.equal(calls, 1);
 });
 
+test('proven pre-send failure preserves error and releases claim for a later attempt', async t => {
+  const f = fixture(t);
+  const result = await deliverUsername({ ...f, send: async () => { throw Object.assign(new Error('mensaje_no_coincide'), { sendAttempted: false }); } });
+  assert.equal(result.motivo, 'error_antes_de_enviar');
+  assert.equal(result.detalle, 'mensaje_no_coincide');
+  assert.equal(result.reintentable, true);
+  assert.equal((await deliverUsername(f)).status, 'ENVIADO');
+});
+
 test('restrictions and opt-out lists retain precise reasons', async t => {
   const f = fixture(t);
   for (const [message, reason] of [['Enter username key', 'requiere_clave_usuario'], ['You blocked this contact', 'contacto_restringido'], ['Usuario no existe', 'usuario_no_disponible'], ['Try again later', 'limite_plataforma']]) {
@@ -87,16 +131,6 @@ test('exact username identity, no partial matches', () => {
   assert.ok(headerMatchesUsername('@G3.German\nInfo', 'G3.German'));
   assert.ok(!headerMatchesUsername('@G3xGerman', 'G3.German'));
   assert.ok(!headerMatchesUsername('@G3.German2', 'G3.German'));
-});
-
-test('username sender refuses different draft, sends matching draft and observes cleared editor', async () => {
-  let text = 'Incorrecto', presses = 0;
-  const editor = { last() { return this; }, async waitFor() {}, async innerText() { return text; }, async press() { presses++; text = ''; } };
-  const page = { locator() { return editor; } };
-  await assert.rejects(sendUsernameMessage(page, 'Hola'), /mensaje_no_coincide/);
-  assert.equal(presses, 0); text = 'Hola';
-  assert.equal((await sendUsernameMessage(page, 'Hola')).confirmed, true);
-  assert.equal(presses, 1);
 });
 
 test('official username redirect keeps recipient and message; identity verified before filling', async () => {

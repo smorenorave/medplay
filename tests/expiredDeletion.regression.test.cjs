@@ -43,8 +43,8 @@ for (const kind of ['completa', 'pantalla']) test(`bulk ${kind} works without un
   const f = fixture(kind);
   const platform = { id: true, nombre: true };
   const allowed = kind === 'completa'
-    ? { id: true, estado: true, fecha_vencimiento: true, correo: true, plataforma_id: true, plataformas: platform }
-    : { id: true, estado: true, fecha_vencimiento: true, cuenta_id: true, cuentascompartidas: { correo: true, plataforma_id: true, plataformas: platform } };
+    ? { id: true, fecha_vencimiento: true, correo: true, plataforma_id: true, plataformas: platform }
+    : { id: true, fecha_vencimiento: true, cuenta_id: true, cuentascompartidas: { correo: true, plataforma_id: true, plataformas: platform } };
   const table = kind === 'completa' ? 'cuentascompletas' : 'pantallas';
   const db = { $transaction: work => f.db.$transaction(tx => {
     const original = tx[table].findUnique;

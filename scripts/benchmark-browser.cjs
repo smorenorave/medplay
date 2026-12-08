@@ -16,7 +16,7 @@ async function main() {
     for(const name of ['Cuentas completas','Pantallas']) {
       const context=await browser.newContext({viewport:{width:1500,height:1000},timezoneId:'America/Bogota'});
       const requests=[];
-      const rows=Array.from({length:2000},(_,i)=>({id:i+1,cuenta_id:i+1,plataforma_id:1,correo:`user${String(i).padStart(4,'0')}@example.test`,contrasena:'synthetic',contacto:`300${String(i).padStart(7,'0')}`,nombre:`Cliente ${i}`,fecha_compra:'2026-10-09',fecha_vencimiento:'2027-01-09',estado:'ACTIVA',nro_pantalla:'1',meses_pagados:3}));
+      const rows=Array.from({length:2000},(_,i)=>({id:i+1,cuenta_id:i+1,plataforma_id:1,correo:`user${String(i).padStart(4,'0')}@example.test`,contrasena:'synthetic',contacto:`300${String(i).padStart(7,'0')}`,nombre:`Cliente ${i}`,fecha_compra:'2026-10-09',fecha_vencimiento:'2027-01-09',nro_pantalla:'1',meses_pagados:3}));
       await context.addInitScript(()=>localStorage.setItem('timer_open','0'));
       await context.route('**/api/**',async route=>{
         const url=new URL(route.request().url()); requests.push(url.pathname);
@@ -41,7 +41,7 @@ async function main() {
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       const openMs=performance.now()-started;
       const dom=await page.evaluate(()=>({elements:document.querySelectorAll('*').length,tableRows:document.querySelectorAll('tbody tr').length,mobileCards:document.querySelectorAll('article').length}));
-      const search=page.getByPlaceholder(name==='Pantallas'?'Buscar nombre, contacto, correo, estado, comentario…':'Buscar contacto, correo, plataforma o anotación…');
+      const search=page.getByPlaceholder(name==='Pantallas'?'Buscar nombre, contacto, correo, comentario…':'Buscar contacto, correo, plataforma o anotación…');
       const searchStart=performance.now(); await search.fill('user1999');
       await page.waitForFunction(()=>{const rows=document.querySelectorAll('tbody tr');return rows.length>0&&rows.length<=2&&Array.from(rows).some(row=>row.textContent.includes('user1999'));});
       const searchMs=performance.now()-searchStart;

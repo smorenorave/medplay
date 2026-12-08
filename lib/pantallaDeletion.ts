@@ -1,3 +1,4 @@
+import { recordDeletionAudit } from "./recordDeletionAudit";
 import type { PrismaClient } from "../src/generated/prisma";
 import { randomUUID } from "node:crypto";
 
@@ -52,6 +53,11 @@ export async function pantallaDeletion(db: PrismaClient, id: number, adminId: nu
           if (removed.count !== 1) throw new PantallaDeletionError("La cuenta conserva dependencias; no se guardó ningún cambio.");
         }
         const revision = await tx.accountDataRevision.upsert({ where: { id: 1 }, create: { id: 1, revision: 1n }, update: { revision: { increment: 1n } } });
+        if (decision.action === "purge") await recordDeletionAudit(tx, {
+          correo: account.correo, clave: account.contrasena, plataformaId: account.plataforma_id,
+          adminId, revision: revision.revision, identificadorOriginal: `pantalla:${id}`,
+          registros: { cuentascompartidas: [account], pantallas: [row] },
+        });
         return { cuentaId: account.id, last, count: count - 1, deleted: true, archived: decision.action === "inventory", revision: String(revision.revision), correos: [] as string[] };
       }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 30000 });
     } catch (error) {

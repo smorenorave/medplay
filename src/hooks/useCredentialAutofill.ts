@@ -6,7 +6,7 @@ const normalizeEmail = (value?: string | null) =>
   String(value ?? "").trim().toLowerCase();
 
 type Params = {
-  recordId?: number | null;
+  recordId?: string | number | null;
   plataformaId?: number | null;
   correo?: string | null;
   onResolved: (contrasena: string) => void;

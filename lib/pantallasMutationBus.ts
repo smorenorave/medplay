@@ -17,7 +17,7 @@ export type Pantalla = {
   total_pagado?: number | string | null;
   total_pagado_proveedor?: number | string | null;
   total_ganado?: number | string | null;
-  estado?: string | null;
+
   proveedor?: string | null;
   comentario?: string | null;
   cuenta_caida?: boolean; // ✅ nuevo — antes se perdía al mergear
@@ -59,7 +59,7 @@ const normalizeRow = (r: any): Pantalla => {
         ? null
         : Number(r.total_pagado_proveedor),
     total_ganado: r.total_ganado == null ? null : Number(r.total_ganado),
-    estado: r.estado ?? null,
+
     proveedor: r.proveedor ?? null,
     comentario: r.comentario ?? null,
   };

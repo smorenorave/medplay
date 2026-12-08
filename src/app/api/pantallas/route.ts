@@ -1,4 +1,5 @@
-import { todayYMDBogota, utcDateFromYMD } from "@/lib/bogotaDate";
+import { expiryQueryWhere } from "@/lib/expiredAccountSafety";
+import { addDaysYMD, todayYMDBogota } from "@/lib/bogotaDate";
 import { withRouteTiming } from "@/lib/routeTiming";
 import { consumeInventory, InventoryUnavailableError } from "@/lib/consumeInventory";
 // src/app/api/pantallas/route.ts
@@ -133,18 +134,9 @@ async function handleGET(req: Request) {
     const where: any = {};
     const vencidasFlag = searchParams.get('vencidas') === '1';
     if (vencidasFlag) {
-      const hoyParam = searchParams.get('hoy');
-      const mananaParam = searchParams.get('manana');
-
-      const hoy =
-        parseDateLooseToUTC(hoyParam) ??
-        utcDateFromYMD(todayYMDBogota());
-
-      const manana =
-        parseDateLooseToUTC(mananaParam) ??
-        new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate() + 1));
-
-      where.fecha_vencimiento = { lte: manana };
+      const today = todayYMDBogota();
+      const through = searchParams.get("incluir_manana") === "1" ? addDaysYMD(today, 1) : today;
+      Object.assign(where, expiryQueryWhere(through));
     }
 
     if (cuentaIdRaw && !Number.isNaN(Number(cuentaIdRaw))) {
@@ -213,7 +205,7 @@ async function handleGET(req: Request) {
       total_pagado: r.total_pagado == null ? null : Number(r.total_pagado),
       total_pagado_proveedor: r.total_pagado_proveedor == null ? null : Number(r.total_pagado_proveedor),
       total_ganado: r.total_ganado == null ? null : Number(r.total_ganado),
-      estado: r.estado ?? null,
+
       comentario: r.comentario ?? null,
 
       correo: r.cuentascompartidas?.correo ?? null,
@@ -260,7 +252,7 @@ async function handlePOST(req: Request) {
       fecha_vencimiento,
       meses_pagados,
       total_pagado,
-      estado,
+
       comentario,
       total_pagado_proveedor,
       pago_total_proveedor,
@@ -270,7 +262,7 @@ async function handlePOST(req: Request) {
       ganado,
     } = body ?? {};
 
-    if (!contacto || !fecha_compra || !fecha_vencimiento || !estado) {
+    if (!contacto || !fecha_compra || !fecha_vencimiento) {
       return NextResponse.json({ error: 'missing_fields', detail: 'Faltan campos obligatorios.' }, { status: 400 });
     }
 
@@ -426,7 +418,7 @@ const created = await withTxRetry(() =>
           total_pagado: totalPagadoVal as any,
           total_pagado_proveedor: totalPagadoProvVal as any,
           total_ganado: totalGanadoVal as any,
-          estado: String(estado).trim(),
+
           comentario: (comentario ?? null) == null ? null : String(comentario),
         },
         include: {
@@ -460,7 +452,7 @@ const created = await withTxRetry(() =>
       total_pagado: created.total_pagado == null ? null : Number(created.total_pagado),
       total_pagado_proveedor: created.total_pagado_proveedor == null ? null : Number(created.total_pagado_proveedor),
       total_ganado: created.total_ganado == null ? null : Number(created.total_ganado),
-      estado: created.estado ?? null,
+
       comentario: created.comentario ?? null,
 
       correo: created.cuentascompartidas?.correo ?? null,

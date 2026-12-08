@@ -492,7 +492,7 @@ export default function FormPantallas() {
     total_pagado: "",
     total_pagado_proveedor: "",
     total_ganado: "",
-    estado: "ACTIVA",
+
     comentario: "",
     selectedEmailSource: null,
     selectedInvId: null,
@@ -1286,7 +1286,7 @@ export default function FormPantallas() {
       const plataformaOk =
         Number.isInteger(o.plataforma_id) && o.plataforma_id > 0;
       const fechasOk = !!o.fecha_compra && !!o.fecha_vencimiento;
-      const estadoOk = (o.estado ?? "").trim() !== "";
+
       const mesesOk = Number.isInteger(o.meses_pagados) && o.meses_pagados >= 1;
 
       const correoOk =
@@ -1309,7 +1309,7 @@ export default function FormPantallas() {
         !(
           plataformaOk &&
           fechasOk &&
-          estadoOk &&
+
           mesesOk &&
           correoOk &&
           passOk &&
@@ -1367,7 +1367,6 @@ export default function FormPantallas() {
       total_ganado: totalGan == null ? null : Number(totalGan.toFixed(2)),
       ganado: totalGan == null ? null : Number(totalGan.toFixed(2)),
 
-      estado: (o.estado ?? "").trim(),
       comentario: (o.comentario ?? "").trim() || null,
     };
   };

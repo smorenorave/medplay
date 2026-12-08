@@ -1,0 +1,10 @@
+const {spawn}=require('child_process');
+const fs=require('fs');
+require('@next/env').loadEnvConfig('C:/Medplay/medplay',false);
+const db=new URL(process.env.DATABASE_URL);
+const destination='C:/Medplay/medplay/.logs/database-before-deploy-'+Date.now()+'.sql';
+const args=['--host='+db.hostname,'--port='+(db.port||3306),'--user='+decodeURIComponent(db.username),'--single-transaction','--no-tablespaces','--set-gtid-purged=OFF','--result-file='+destination,decodeURIComponent(db.pathname.slice(1))];
+const child=spawn('C:/Program Files/MySQL/MySQL Server 8.0/bin/mysqldump.exe',args,{env:{...process.env,MYSQL_PWD:decodeURIComponent(db.password)},windowsHide:true,stdio:['ignore','ignore','pipe']});
+let error='';child.stderr.on('data',b=>error+=b);
+child.on('error',()=>{console.error('No se pudo iniciar mysqldump');process.exitCode=1;});
+child.on('close',code=>{if(code!==0){console.error('Backup fallo: '+error);process.exitCode=1;}else{console.log('Backup OK: '+destination+' ('+fs.statSync(destination).size+' bytes)');}});

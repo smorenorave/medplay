@@ -1,3 +1,4 @@
+import { recordDeletionAudit } from "./recordDeletionAudit";
 import type { PrismaClient } from "../src/generated/prisma";
 import { randomUUID } from "node:crypto";
 import { pantallaDeletion, PantallaDeletionError } from "./pantallaDeletion";
@@ -40,6 +41,11 @@ export async function recordDeletion(db: PrismaClient, target: RecordTarget, adm
         } });
         await tx.cuentascompletas.delete({ where: { id } });
         const revision = await tx.accountDataRevision.upsert({ where: { id: 1 }, create: { id: 1, revision: 1n }, update: { revision: { increment: 1n } } });
+        if (decision.action === "purge") await recordDeletionAudit(tx, {
+          correo: row.correo, clave: row.contrasena, plataformaId: row.plataforma_id,
+          adminId, revision: revision.revision, identificadorOriginal: `completa:${id}`,
+          registros: { cuentascompletas: [row] },
+        });
         return { cuentaId: String(id), last, count: count - 1, deleted: true, archived: decision.action === "inventory", revision: String(revision.revision), correos: [] as string[] };
       }, { isolationLevel: "Serializable", maxWait: 10000, timeout: 30000 });
     } catch (error) {

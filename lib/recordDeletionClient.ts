@@ -19,7 +19,8 @@ export async function previewRecordDeletion(item: DeletionSelection): Promise<De
 export async function deleteRecordSelection(item: DeletionSelection, preview: DeletionPreview, action: "record" | "inventory" | "purge" | "assignment") {
   const response = await fetch("/api/record-deletions", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: { tipo: item.tipo, id: item.id }, decision: { cuentaId: preview.cuentaId, action } }) });
   const result = await readResponse(response);
-  applyAccountDeletion(result);
+  if (result.deleted !== true || !/^\d+$/.test(result.revision) || !Array.isArray(result.correos)) throw new Error("El servidor no confirmó la eliminación. Actualiza el listado antes de reintentar.");
+  applyAccountDeletion({ ...result, deletedRecords: [{ tipo: item.tipo, id: item.id }] });
   notifyInventoryConsumed();
   return result as { archived: boolean };
 }

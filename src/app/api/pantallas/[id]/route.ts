@@ -97,7 +97,6 @@ const PatchSchema = z.object({
     .optional(),
   total_ganado: z.union([z.number(), z.string(), z.null()]).optional(),
 
-  estado: z.string().optional(),
   comentario: z.string().nullable().optional(),
 
   // Normally reassigns the screen; applyCorreoCuenta updates its shared account.
@@ -250,7 +249,7 @@ async function handlePATCH(
       if (c.fecha_vencimiento !== undefined)
         data.fecha_vencimiento = toUTCDateOrNull(c.fecha_vencimiento);
       if (c.meses_pagados !== undefined) data.meses_pagados = c.meses_pagados;
-      if (c.estado !== undefined) data.estado = c.estado;
+
       if (c.comentario !== undefined) data.comentario = c.comentario;
 
       // Totales (cálculo de total_ganado si cambian TP/TPP)

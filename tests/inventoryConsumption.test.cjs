@@ -30,7 +30,7 @@ function fixture() {
     plataformas: [{ id: 1 }, { id: 2 }],
     cuentascompartidas: [{ id: 10, plataforma_id: 1, correo: 'old@example.com', contrasena: 'old-key' }],
     cuentascompletas: [{ id: 20, plataforma_id: 1, correo: 'old@example.com', contrasena: 'old-key', contacto: '3001234567', ...dates }],
-    pantallas: [{ id: 30, cuenta_id: 10, contacto: '3001234567', nro_pantalla: '1', estado: 'ACTIVA', ...dates }],
+    pantallas: [{ id: 30, cuenta_id: 10, contacto: '3001234567', nro_pantalla: '1', ...dates }],
   };
   let failure = '';
   let queue = Promise.resolve();
@@ -103,7 +103,7 @@ function fixture() {
   return { db, state: () => structuredClone(state), fail: value => { failure = value; } };
 }
 
-const payload = { inventario_id: 7, plataforma_id: 1, correo: 'stock@example.com', contrasena: 'stock-key', contacto: '3001234567', fecha_compra: '2026-10-09', fecha_vencimiento: '2026-11-09', estado: 'ACTIVA', nro_pantalla: '2', pin: '1234' };
+const payload = { inventario_id: 7, plataforma_id: 1, correo: 'stock@example.com', contrasena: 'stock-key', contacto: '3001234567', fecha_compra: '2026-10-09', fecha_vencimiento: '2026-11-09', nro_pantalla: '2', pin: '1234' };
 const flows = [
   { name: 'crear completa', route: complete.POST, table: 'cuentascompletas', failure: 'cuentascompletas.create' },
   { name: 'editar completa', route: completeEdit.PATCH, table: 'cuentascompletas', id: 20, failure: 'cuentascompletas.update' },

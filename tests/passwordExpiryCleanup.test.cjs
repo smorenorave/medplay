@@ -10,7 +10,7 @@ function fixture() {
   const account = { id: 10, correo: ' SAME@example.com ', contrasena: 'old', plataforma_id: 1, plataformas: { nombre: 'A' } };
   let state = {
     complete: [
-      { id: 1n, correo: 'same@example.com', contrasena: 'old', fecha_vencimiento: date(-1), plataforma_id: 2, plataformas: { nombre: 'B' }, estado: 'ACTIVA' },
+      { id: 1n, correo: 'same@example.com', contrasena: 'old', fecha_vencimiento: date(-1), plataforma_id: 2, plataformas: { nombre: 'B' } },
       { id: 2n, correo: 'other@example.com', contrasena: 'old', fecha_vencimiento: date(-1), plataforma_id: 2, plataformas: { nombre: 'B' } },
       { id: 3n, correo: 'same@example.com', contrasena: 'old', fecha_vencimiento: null, plataforma_id: 2, plataformas: { nombre: 'B' } },
     ],
@@ -26,7 +26,8 @@ function fixture() {
       findMany: async ({where}) => draft[key].filter(r=>where.id.in.includes(r.id)),
       updateMany: async ({where,data}) => {
         if (fail === key) throw Error('injected failure');
-        const rows = draft[key].filter(r=>where.id.in.includes(r.id));
+        const rows = draft[key].filter(r=>where.id.in.includes(r.id) &&
+          (!where.fecha_vencimiento || (r.fecha_vencimiento != null && r.fecha_vencimiento <= where.fecha_vencimiento.lte)));
         for(const row of rows) Object.assign(row,data);
         return {count:rows.length};
       },
@@ -59,40 +60,66 @@ function edit(f, options={}) {
  });
 }
 
-test('A: three assignments move together without deleting or losing their data',async()=>{
+test('only the edited screen is marked while shared credentials update together',async()=>{
  const f=fixture(); f.state.screens.pop(); const before=structuredClone(f.state);
  const result=await edit(f);
- assert.equal(result.deletion.managed,3); assert.equal(f.state.screens.length,3);
+ assert.equal(result.deletion.managed,1); assert.equal(f.state.screens.length,3);
  for(const [i,row] of f.state.screens.entries()) {
-   assert.ok(row.passwordManagedAt instanceof Date);
+   assert.equal(row.passwordManagedAt instanceof Date, i === 0);
+   assert.equal(row.cuentascompartidas.contrasena, "new");
    const original=before.screens[i];
    for(const field of ['id','contacto','fecha_vencimiento','cuenta_id']) assert.deepEqual(row[field],original[field]);
  }
  assert.deepEqual(f.state.complete,before.complete); assert.deepEqual(f.state.history,[]);
  assert.deepEqual(f.state.users,before.users); assert.deepEqual(f.state.inventory,before.inventory);
- assert.equal(JSON.parse(expiryHeaders(result.deletion)['X-Password-Records-Managed']).managed,3);
+ assert.equal(JSON.parse(expiryHeaders(result.deletion)['X-Password-Records-Managed']).managed,1);
 });
 test('B/C: same email in another platform and another email on same platform stay unchanged',async()=>{
  const f=fixture(); f.state.complete[1].plataforma_id=1;
  const original=structuredClone(f.state.complete); await edit(f);
  assert.deepEqual(f.state.complete,original);
 });
-test('complete and screen assignments in same platform are managed together regardless of expiry',async()=>{
+test('matching complete accounts receive credentials but not the selected screen marker',async()=>{
  const f=fixture(); f.state.complete[0].plataforma_id=1; f.state.complete[2].plataforma_id=1;
- const result=await edit(f);assert.equal(result.deletion.managed,6);
- assert.equal(f.state.complete.filter(r=>r.passwordManagedAt).length,2);
+ const result=await edit(f);assert.equal(result.deletion.managed,1);
+ assert.equal(f.state.complete.filter(r=>r.passwordManagedAt).length,0);
  assert.equal(f.state.screens.length,4);
 });
 test('E: subsequent reads and repeated changes retain same IDs without duplicate records',async()=>{
  const f=fixture();await edit(f);const ids=f.state.screens.map(r=>r.id);
  await edit(f,{password:'again'});
  assert.deepEqual(f.state.screens.map(r=>r.id),ids);
- assert.equal(f.state.screens.filter(r=>r.passwordManagedAt).length,4);
+ assert.equal(f.state.screens.filter(r=>r.passwordManagedAt).length,1);
 });
 for(const fail of ['screens','complete','revision']) test('rollback password and all management changes on '+fail,async()=>{
  const f=fixture(), before=structuredClone(f.state); f.fail(fail);await assert.rejects(edit(f));assert.deepEqual(f.state,before);
 });
 test('unchanged password does not mark records',async()=>{const f=fixture();const r=await edit(f,{password:'old'});assert.equal(r.deletion,null);assert.ok(f.state.screens.every(r=>!r.passwordManagedAt));});
+
+test('tomorrow and renewed assignments receive the password without a yellow marker', async () => {
+ for (const options of [{target:{tipo:'pantalla',id:'3'}}, {renew:true}]) {
+  const f=fixture(); const result=await edit(f,options);
+  assert.equal(result.deletion.managed,0);
+  assert.ok(f.state.screens.every(r=>!r.passwordManagedAt));
+  assert.ok(f.state.screens.every(r=>r.cuentascompartidas.contrasena==='new'));
+ }
+});
+
+test('assignments expiring today are marked', async () => {
+ const f=fixture(); const result=await edit(f,{target:{tipo:'pantalla',id:'4'}});
+ assert.equal(result.deletion.managed,1);
+ assert.ok(f.state.screens[3].passwordManagedAt);
+});
+
+test('yellow marker uses the Colombian change date even after UTC midnight', () => {
+ const { isPasswordManagedExpiry } = require('../lib/passwordManagedExpiry.ts');
+ const passwordManagedAt='2026-11-19T02:30:00Z';
+ for (const [fecha_vencimiento, expected] of [['2026-11-17',true],['2026-11-18',true],['2026-11-19',false],[null,false]]) {
+  assert.equal(isPasswordManagedExpiry({fecha_vencimiento,passwordManagedAt}),expected);
+ }
+ assert.equal(isPasswordManagedExpiry({fecha_vencimiento:'2026-11-18'}),false);
+ assert.equal(isPasswordManagedExpiry({fecha_vencimiento:'2026-11-18',passwordManagedAt:'invalid'}),false);
+});
 
 test('date-only renewal advances the shared revision without hiding or deleting assignments', async () => {
  const f=fixture(); const before=structuredClone(f.state);
@@ -110,3 +137,19 @@ test('revision failure rolls back a date-only renewal', async () => {
  assert.deepEqual(f.state,before);
 });
 test('unauthenticated password change does not mutate data',async()=>{const f=fixture(),before=structuredClone(f.state);await assert.rejects(edit(f,{admin:null}));assert.deepEqual(f.state,before);});
+
+test('editing a second screen preserves the first marker without marking siblings', async () => {
+ const f=fixture(); await edit(f); const first=f.state.screens[0].passwordManagedAt;
+ await edit(f,{target:{tipo:'pantalla',id:'2'},password:'second'});
+ assert.deepEqual(f.state.screens.filter(r=>r.passwordManagedAt).map(r=>r.id),[1,2]);
+ assert.deepEqual(f.state.screens[0].passwordManagedAt,first);
+});
+test('complete account edit marks only its ID even with matching accounts and screens', async () => {
+ const f=fixture(); f.state.complete[0].plataforma_id=1; f.state.complete[2].plataforma_id=1;
+ const result=await edit(f,{target:{tipo:'completa',id:'1'}});
+ assert.equal(result.deletion.managed,1);
+ assert.deepEqual(f.state.complete.filter(r=>r.passwordManagedAt).map(r=>r.id),[1n]);
+ assert.equal(f.state.screens.filter(r=>r.passwordManagedAt).length,0);
+ assert.equal(f.state.complete[2].contrasena,'new');
+ assert.ok(f.state.screens.every(r=>r.cuentascompartidas.contrasena==='new'));
+});

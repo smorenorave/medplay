@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 require('ts-node').register({ transpileOnly: true, compilerOptions: { module: 'CommonJS', moduleResolution: 'node' } });
 const { recordDeletion } = require('../lib/recordDeletion.ts');
 function fixture(count = 2) {
-  let state = { accounts: Array.from({ length: count }, (_, i) => ({ id: BigInt(i + 1), correo: 'Same@Example.com ', plataforma_id: 1, contrasena: 'key', proveedor: 'proveedor', plataformas: { nombre: 'Test' }, fecha_vencimiento: new Date('2099-01-01'), estado: 'ACTIVA' })), shared: [], inventory: [], history: [], users: ['keep'], revision: 0 };
+  let state = { accounts: Array.from({ length: count }, (_, i) => ({ id: BigInt(i + 1), correo: 'Same@Example.com ', plataforma_id: 1, contrasena: 'key', proveedor: 'proveedor', plataformas: { nombre: 'Test' }, fecha_vencimiento: new Date('2099-01-01') })), shared: [], inventory: [], history: [], users: ['keep'], revision: 0, audits: [] };
   let fail = '', queue = Promise.resolve();
   const db = { $transaction(work, options) {
     assert.equal(options.isolationLevel, 'Serializable');
@@ -25,6 +25,15 @@ function fixture(count = 2) {
           create: async ({ data }) => { if (fail === 'inventory') throw Error('inventory failed'); draft.inventory.push(data); },
         },
         deletedAccountHistory: { create: async ({ data }) => { if (fail === 'history') throw Error('history failed'); draft.history.push(data); } },
+        plataformas: { findUnique: async () => ({ id: 1, nombre: 'Test', auditarEliminaciones: true }) },
+        admin: { findUnique: async () => ({ usuario: 'Admin' }) },
+        emailDeletionAudit: {
+          findUnique: async ({ where }) => draft.audits.find(row => row.dedupeKey === where.dedupeKey),
+          upsert: async ({ create, update, where }) => {
+            const previous = draft.audits.find(row => row.dedupeKey === where.dedupeKey);
+            if (previous) Object.assign(previous, update); else draft.audits.push(create);
+          },
+        },
         accountDataRevision: { upsert: async () => ({ revision: BigInt(++draft.revision) }) },
       };
       const result = await work(tx); state = draft; return result;
@@ -128,6 +137,12 @@ test('client distinguishes expired session, permission, malformed response and s
   } finally { global.fetch = originalFetch; }
 });
 
+test('client rejects HTTP success without a confirmed physical deletion', async t => {
+  const { deleteRecordSelection } = require('../lib/recordDeletionClient.ts');
+  t.mock.method(global, 'fetch', async () => Response.json({ revision: '1', correos: [], archived: false }));
+  await assert.rejects(deleteRecordSelection({ tipo: 'completa', id: '1' }, { cuentaId: '1', last: true, count: 1 }, 'purge'), /no confirmó/);
+});
+
 test('managed list is authenticated, persistent, full-data and preserves bigint IDs', async () => {
   const req = new Request('http://localhost/api/password-managed-records');
   adminId = null; assert.equal((await managedRoute.GET(req)).status, 401); adminId = 1;
@@ -142,4 +157,12 @@ test('managed list is authenticated, persistent, full-data and preserves bigint 
     assert.equal(data.items[0].comentario, 'keep'); assert.equal(data.items[0].total_pagado, '12000');
   }
   rows = []; assert.deepEqual((await (await managedRoute.GET(req)).json()).items, []);
+});
+
+test('definitive last complete account publishes credentials in visible history', async () => {
+  const f = fixture(1); await remove(f, 'purge');
+  assert.equal(f.state.audits.length, 1);
+  assert.equal(f.state.audits[0].correo, 'same@example.com');
+  assert.equal(f.state.audits[0].clave, 'key');
+  assert.equal(f.state.audits[0].registros.eventos[0].cuentascompletas[0].id, '1');
 });

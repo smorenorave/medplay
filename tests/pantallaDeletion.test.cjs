@@ -9,7 +9,7 @@ const { pantallaDeletion } = require('../lib/pantallaDeletion.ts');
 // serial execution/rollback; actual MySQL locking needs a separate integration run.
 function fixture(n = 6) {
   const account = { id: 1, correo: 'test@example.com', contrasena: 'test-key', plataforma_id: 1, proveedor: 'test', plataformas: { nombre: 'Test' } };
-  let state = { accounts: [account], screens: Array.from({ length: n }, (_, i) => ({ id: i + 1, cuenta_id: 1, contacto: 'same-phone', nro_pantalla: String(i + 1), total_pagado: '6900', total_ganado: '6000' })), inventory: [], complete: [{ id: 99, correo: 'independent@example.com' }], users: ['same-phone'], history: [{ dedupeKey: 'prior', amount: 20 }], metrics: [{ amount: 30 }], revision: 0 };
+  let state = { accounts: [account], screens: Array.from({ length: n }, (_, i) => ({ id: i + 1, cuenta_id: 1, contacto: 'same-phone', nro_pantalla: String(i + 1), total_pagado: '6900', total_ganado: '6000' })), inventory: [], complete: [{ id: 99, correo: 'independent@example.com' }], users: ['same-phone'], history: [{ dedupeKey: 'prior', amount: 20 }], metrics: [{ amount: 30 }], revision: 0, audits: [], auditEnabled: true, failVisibleAudit: false };
   let queue = Promise.resolve(), failAudit = false, conflict = false;
   const db = { $transaction(work, options) {
     assert.equal(options.isolationLevel, 'Serializable');
@@ -33,6 +33,16 @@ function fixture(n = 6) {
           create: async ({ data }) => { draft.inventory.push({ id: 1, ...data }); },
         },
         deletedAccountHistory: { create: async ({ data }) => { if (failAudit) throw new Error('audit unavailable'); draft.history.push(data); } },
+        plataformas: { findUnique: async () => ({ id: 1, nombre: 'Test', auditarEliminaciones: draft.auditEnabled }) },
+        admin: { findUnique: async () => ({ usuario: 'Admin' }) },
+        emailDeletionAudit: {
+          findUnique: async ({ where }) => draft.audits.find(row => row.dedupeKey === where.dedupeKey),
+          upsert: async ({ create, update, where }) => {
+            if (draft.failVisibleAudit) throw new Error("visible audit unavailable");
+            const previous = draft.audits.find(row => row.dedupeKey === where.dedupeKey);
+            if (previous) Object.assign(previous, update); else draft.audits.push(create);
+          },
+        },
         accountDataRevision: { upsert: async () => ({ revision: BigInt(++draft.revision) }) },
       };
       const result = await work(tx); state = draft; return result;
@@ -152,4 +162,37 @@ test('shared module delegates screen preview and deletion to the preserved trans
   await recordDeletion(f.db, target, 1, { cuentaId: '1', action: 'record' });
   assert.deepEqual(f.state.screens.map(row => row.id), [2]);
   assert.equal(f.state.accounts.length, 1);
+});
+
+for (const action of ['purge', 'inventory']) test('visible history preserves last-screen credentials only for definitive deletion: ' + action, async () => {
+  const f = fixture(1);
+  await remove(f, 1, action);
+  assert.equal(f.state.audits.length, action === 'purge' ? 1 : 0);
+  if (action === 'purge') {
+    const audit = f.state.audits[0];
+    assert.equal(audit.correo, 'test@example.com'); assert.equal(audit.clave, 'test-key');
+    assert.equal(audit.registros.eventos[0].pantallas[0].id, 1);
+    assert.equal(audit.registros.eventos[0].cuentascompartidas[0].contrasena, 'test-key');
+  }
+});
+
+test('platform history opt-out is respected for definitive deletion', async () => {
+  const f = fixture(1); f.state.auditEnabled = false;
+  await remove(f, 1, 'purge'); assert.equal(f.state.audits.length, 0);
+  assert.equal(f.state.screens.length, 0);
+});
+test('visible audit failure rolls back last screen, parent and internal snapshot', async () => {
+  const f = fixture(1); f.state.failVisibleAudit = true;
+  const before = structuredClone(f.state);
+  await assert.rejects(remove(f, 1, 'purge'), /visible audit/);
+  assert.deepEqual(f.state, before);
+});
+test('repeated credentials append events without losing previous history', async () => {
+  const f = fixture(1); const account = structuredClone(f.state.accounts[0]);
+  const screen = structuredClone(f.state.screens[0]);
+  await remove(f, 1, 'purge');
+  f.state.accounts.push(account); f.state.screens.push({ ...screen, id: 2 });
+  await remove(f, 2, 'purge');
+  assert.equal(f.state.audits.length, 1);
+  assert.deepEqual(f.state.audits[0].registros.eventos.map(event => event.pantallas[0].id), [1, 2]);
 });

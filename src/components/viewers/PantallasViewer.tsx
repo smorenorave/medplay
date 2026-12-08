@@ -1,4 +1,7 @@
 "use client";
+import { fetchAllExpiryPages } from "@/lib/fetchAllExpiryPages";
+import { isExpiredAssignment } from "@/lib/expiredAccountSafety";
+import { useBusinessDate } from "@/hooks/useBusinessDate";
 import { applyPasswordExpiryDeletion } from "@/lib/passwordExpiryClient";
 import RecordDeletionDialog from "@/components/RecordDeletionDialog";
 import type { DeletionSelection } from "@/lib/recordDeletionClient";
@@ -53,7 +56,7 @@ type Pantalla = {
   total_pagado: number | null;
   total_pagado_proveedor: number | null;
   total_ganado: number | null;
-  estado: string | null;
+
   proveedor: string | null;
   comentario: string | null;
   cuenta_caida: boolean; // 👈 Nueva flag
@@ -112,7 +115,7 @@ function normalizeRow(r: any): Pantalla {
         ? null
         : Number(r.total_pagado_proveedor),
     total_ganado: r.total_ganado == null ? null : Number(r.total_ganado),
-    estado: r.estado ?? null,
+
     proveedor: r.proveedor ?? null,
     comentario: r.comentario ?? null,
   };
@@ -149,23 +152,7 @@ async function fetchStamp(): Promise<number> {
 
 function fetchAllPantallas(): Promise<Pantalla[]> { return readCurrentAccountData(fetchAllPantallasFromServer); }
 async function fetchAllPantallasFromServer(): Promise<Pantalla[]> {
-  const out: Pantalla[] = [];
-  let cursor: number | null = null;
-  let guard = 0;
-  while (guard++ < 50) {
-    const url =
-      "/api/pantallas?limit=500" +
-      (cursor ? `&cursor=${encodeURIComponent(String(cursor))}` : "");
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error("No se pudieron cargar las pantallas");
-    const j: any = await res.json();
-    const items: any[] = Array.isArray(j?.items) ? j.items : [];
-    out.push(...items.map(normalizeRow));
-    const nx = j?.nextCursor ?? null;
-    cursor = nx == null ? null : Number(nx);
-    if (!cursor) break;
-  }
-  return out;
+  return (await fetchAllExpiryPages("/api/pantallas?limit=500")).map(normalizeRow);
 }
 
 /* =========================================================
@@ -257,6 +244,7 @@ const calcGanado = (tp?: number | null, tpp?: number | null) => {
 };
 
 export default function PantallasViewer() {
+  const businessDate = useBusinessDate();
   const { plataformas } = usePlataformas();
 
   const [rows, setRows] = useState<Pantalla[]>([]);
@@ -477,6 +465,8 @@ const refreshSeq = useRef(0);
   //recalcular modal
   useEffect(() => {
     if (!edit) return;
+    const original = rows.find(row => row.id === edit.id);
+    if (original && original.fecha_compra === edit.fecha_compra && original.meses_pagados === edit.meses_pagados) return;
     const fc = edit.fecha_compra ?? "";
     const m = edit.meses_pagados ?? null;
     if (fc && m != null && m >= 1) {
@@ -585,8 +575,10 @@ const refreshSeq = useRef(0);
       if (!mounted.current || seq !== refreshSeq.current) return;
       setRows(all);
       writeCache(all, stamp);
+      return true;
     } catch (e: any) {
       if (mounted.current && seq === refreshSeq.current) setErr(e?.message ?? "No se pudo refrescar");
+      return false;
     } finally {
       if (mounted.current && seq === refreshSeq.current) setLoading(false);
     }
@@ -667,7 +659,7 @@ const refreshSeq = useRef(0);
       const due = r.fecha_vencimiento ?? "";
       if (quickFilter === "active" && !(due > today)) return false;
       if (quickFilter === "soon" && !(due > today && due <= soonYmd)) return false;
-      if (quickFilter === "expired" && !(due && due <= today)) return false;
+      if (quickFilter === "expired" && !isExpiredAssignment(r, businessDate)) return false;
       if (quickFilter === "notes" && !r.comentario?.trim()) return false;
       if (!term) return true;
 
@@ -681,7 +673,7 @@ const refreshSeq = useRef(0);
 
       return hay;
     });
-  }, [rows, q, platFilter, quickFilter]);
+  }, [rows, q, platFilter, quickFilter, businessDate]);
 
   const overview = useMemo(() => {
     const today = todayYMDBogota();
@@ -689,10 +681,10 @@ const refreshSeq = useRef(0);
     return {
       active: rows.filter((r) => (r.fecha_vencimiento ?? "") > today).length,
       soon: rows.filter((r) => (r.fecha_vencimiento ?? "") > today && (r.fecha_vencimiento ?? "") <= endYmd).length,
-      expired: rows.filter((r) => Boolean(r.fecha_vencimiento && r.fecha_vencimiento <= today)).length,
+      expired: rows.filter((r) => isExpiredAssignment(r, businessDate)).length,
       notes: rows.filter((r) => Boolean(r.comentario?.trim())).length,
     };
-  }, [rows]);
+  }, [rows, businessDate]);
 
   // 🔸 justo después de const filtered = useMemo(...)
 
@@ -818,7 +810,7 @@ const refreshSeq = useRef(0);
       pin: row.pin ?? "",
       fecha_compra: row.fecha_compra ?? "",
       fecha_vencimiento: row.fecha_vencimiento ?? "",
-      estado: row.estado ?? "",
+
       comentario: row.comentario ?? "",
       proveedor: row.proveedor ?? "",
       __applyCorreoToCuenta: false,
@@ -886,6 +878,8 @@ const refreshSeq = useRef(0);
   // recalcula vencimiento cuando cambia compra/meses
   useEffect(() => {
     if (!edit) return;
+    const original = rows.find(row => row.id === edit.id);
+    if (original && original.fecha_compra === edit.fecha_compra && original.meses_pagados === edit.meses_pagados) return;
     const fc = edit.fecha_compra ?? "";
     const m = edit.meses_pagados ?? null;
     if (fc && m != null && m >= 1) {
@@ -942,7 +936,7 @@ const refreshSeq = useRef(0);
 
       // ===== Derivados =====
       let finalVence = edit.fecha_vencimiento ?? null;
-      if (edit.fecha_compra && edit.meses_pagados && edit.meses_pagados >= 1) {
+      if ((edit.fecha_compra !== row.fecha_compra || edit.meses_pagados !== row.meses_pagados) && edit.fecha_compra && edit.meses_pagados && edit.meses_pagados >= 1) {
         finalVence = addMonthsYYYYMMDD(edit.fecha_compra, edit.meses_pagados);
       }
       const totalGanadoCalc = calcGanado(
@@ -964,7 +958,7 @@ const refreshSeq = useRef(0);
         total_pagado: edit.total_pagado,
         total_pagado_proveedor: edit.total_pagado_proveedor,
         total_ganado: totalGanadoCalc,
-        estado: edit.estado ?? "",
+
         comentario: (edit.comentario ?? null) as string | null,
       };
 
@@ -1057,7 +1051,7 @@ const refreshSeq = useRef(0);
             flat?.row?.total_ganado == null
               ? null
               : Number(flat.row.total_ganado as any),
-          estado: flat?.row?.estado ?? edit.estado ?? null,
+
           comentario: flat?.row?.comentario ?? edit.comentario ?? null,
           plataforma_id:
             newPid !== undefined && newPid !== null
@@ -1128,7 +1122,7 @@ const refreshSeq = useRef(0);
           flat?.row?.total_ganado == null
             ? null
             : Number(flat.row.total_ganado as any),
-        estado: flat?.row?.estado ?? edit.estado ?? null,
+
         comentario: flat?.row?.comentario ?? edit.comentario ?? null,
         plataforma_id:
           flat?.row?.plataforma_id != null
@@ -1187,13 +1181,17 @@ const refreshSeq = useRef(0);
   const [deletionItems, setDeletionItems] = useState<DeletionSelection[]>([]);
   const openDelete = (id: number, label?: string) => setDeletionItems([{ tipo: "pantalla", id: String(id), label: label || rows.find(r => r.id === id)?.correo || String(id) }]);
   const openBulkSelected = () => setDeletionItems(rows.filter(r => selectedIds.has(r.id)).map(r => ({ tipo: "pantalla", id: String(r.id), label: r.correo || String(r.id) })));
-  useAccountDataRefresh(forceRefresh);
+  useAccountDataRefresh(change => {
+    if (change.deletedRecords?.length) setRows(previous => previous.filter(row =>
+      !change.deletedRecords!.some(deleted => deleted.tipo === "pantalla" && deleted.id === String(row.id))));
+    return forceRefresh();
+  });
 
   const selectedCount = selectedIds.size;
 
   return (
     <div className="p-4">
-      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelectedIds(new Set()); await forceRefresh(); }} />}
+      {!!deletionItems.length && <RecordDeletionDialog items={deletionItems} onClose={() => setDeletionItems([])} onDeleted={async () => { setSelectedIds(new Set()); if (await forceRefresh() === false) throw new Error("Actualización pendiente"); }} />}
 
       <div className="mb-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Centro de operaciones</p>
@@ -1202,7 +1200,7 @@ const refreshSeq = useRef(0);
       </div>
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {([
-          ["active", "Activas", overview.active],
+          ["active", "Vencen después de hoy", overview.active],
           ["soon", "Vencen en 7 días", overview.soon],
           ["expired", "Vencidas", overview.expired],
           ["notes", "Con anotaciones", overview.notes],

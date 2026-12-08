@@ -78,7 +78,7 @@ type FormState = {
   meses_pagados: number;
   total_pagado_completa: string;
   total_pagado_proveedor_completa: string;
-  estado: string | "";
+
   comentario: string | "";
 };
 
@@ -153,16 +153,16 @@ function writeLS(key: string, val: any) {
 }
 
 /* ===================== STAMP (/api/cuentascompletas/stamp) ===================== */
-function getCurrentCuentasStamp(): number {
-  if (!hasWindow()) return 0;
+function getCurrentCuentasStamp(): string {
+  if (!hasWindow()) return "";
   const s = window.localStorage.getItem(STAMP_KEY_CC);
-  return s ? Number(s) || 0 : 0;
+  return s ?? "";
 }
-async function refreshCuentasStampOnce(): Promise<number> {
+async function refreshCuentasStampOnce(): Promise<string> {
   try {
     const r = await fetch("/api/cuentascompletas/stamp", { cache: "no-store" });
     const j = await r.json().catch(() => ({ stamp: 0 }));
-    const n = Number(j?.stamp) || 0;
+    const n = String(j?.stamp ?? "");
     try {
       window.localStorage.setItem(STAMP_KEY_CC, String(n));
     } catch {}
@@ -336,7 +336,7 @@ type InvEntry = { pass: string | null; id?: number };
 type InvCacheShape = {
   map: Record<string, InvEntry>;
   ts: number;
-  stamp: number;
+  stamp: string;
 };
 function invKey(pid: number) {
   return `${LS_INV_PREFIX}${pid}`;
@@ -421,7 +421,7 @@ export default function FormCuentaCompletas() {
       meses_pagados: 1,
       total_pagado_completa: "",
       total_pagado_proveedor_completa: "",
-      estado: "ACTIVA",
+
       comentario: "",
     };
   };
@@ -994,7 +994,7 @@ export default function FormCuentaCompletas() {
       total_pagado_completa: totalPagadoNum,
       total_pagado_proveedor_completa: totalProvNum,
       total_ganado,
-      estado: o.estado.trim() || null,
+
       comentario: o.comentario.trim() || null,
     };
   };
@@ -1091,7 +1091,7 @@ export default function FormCuentaCompletas() {
 
         try {
           const rowForCache = {
-            id: Number(saved?.id),
+            id: String(saved?.id),
             contacto: String(saved?.contacto ?? sent.contacto ?? ""),
             nombre: (saved?.nombre ?? sent.nombre ?? null) as string | null,
             plataforma_id: Number(saved?.plataforma_id ?? sent.plataforma_id),
@@ -1120,7 +1120,7 @@ export default function FormCuentaCompletas() {
             total_ganado: (saved?.total_ganado ?? sent.total_ganado ?? null) as
               | number
               | null,
-            estado: (saved?.estado ?? sent.estado ?? null) as string | null,
+
             comentario: (saved?.comentario ?? sent.comentario ?? null) as
               | string
               | null,
@@ -1131,7 +1131,7 @@ export default function FormCuentaCompletas() {
         try {
           notifyCuentasChanged({
             action: "insert",
-            id: Number(saved?.id),
+            id: String(saved?.id),
             plataforma_id: Number(saved?.plataforma_id ?? sent.plataforma_id),
           });
         } catch {}

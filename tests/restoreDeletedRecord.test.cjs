@@ -70,7 +70,7 @@ test('restores the selected screen, parent and client with original dates, price
   const restored = f.state.pantallas[0];
   assert.equal(restored.id, 9); assert.equal(restored.cuenta_id, 7); assert.equal(restored.pin, '1234');
   assert.equal(restored.fecha_compra.toISOString(), f.screen.fecha_compra); assert.equal(restored.fecha_vencimiento.toISOString(), f.screen.fecha_vencimiento);
-  assert.equal(restored.total_pagado, '20.00'); assert.equal(restored.total_ganado, '12.00'); assert.equal(restored.estado, 'VENCIDA');
+  assert.equal(restored.total_pagado, '20.00'); assert.equal(restored.total_ganado, '12.00'); assert.equal(restored.estado, undefined, 'legacy status is not restored');
   assert.equal(f.state.cuentascompartidas[0].contrasena, 'Exact KEY '); assert.equal(f.state.usuarios[0].nombre, 'Ana Original');
   assert.equal(f.state.cuentascompletas.length, 0); assert.equal(f.state.inventario.length, 0); assert.equal(f.state.metricasmensuales.length, 1);
   assert.deepEqual(f.state.emailDeletionAudit[0].registros.eventos[0], f.event);
