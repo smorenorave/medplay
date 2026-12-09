@@ -38,6 +38,11 @@ export default function DeletionAuditPage() {
   const [restoring, setRestoring] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [bulkTargets, setBulkTargets] = useState<{ auditId: string; evento: number; option: RestoreOption; correo: string }[] | null>(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkProgress, setBulkProgress] = useState("");
+  const locked = restoring || bulkBusy || bulkTargets !== null;
   useAccountDataRefresh(() => setRevision(value => value + 1));
 
   useEffect(() => {
@@ -50,7 +55,7 @@ export default function DeletionAuditPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setBusy(true); setError(null);
+    setBusy(true);
     const params = new URLSearchParams({ ...query, page: String(page) });
     fetch(`/api/admin/deletions?${params}`, { cache: "no-store", signal: controller.signal }).then(async response => {
       const data = await response.json();
@@ -87,6 +92,50 @@ export default function DeletionAuditPage() {
     finally { setRestoring(false); }
   };
   const options = restoreOptions(detail);
+  const prepareBulkRestore = async () => {
+    setBulkBusy(true); setError(null); setSuccess(null);
+    const targets: NonNullable<typeof bulkTargets> = [];
+    try {
+      for (const id of selected) {
+        const response = await fetch(`/api/admin/deletions?id=${id}`, { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? "No se pudieron consultar los registros seleccionados.");
+        const audit: Audit = data.item;
+        for (const option of restoreOptions(audit).filter(option => !option.restored)) {
+          targets.push({ auditId: audit.id, evento: audit.registros!.eventos.length - 1, option, correo: audit.correo });
+        }
+      }
+      if (targets.length) setBulkTargets(targets);
+      else setSuccess("Los correos seleccionados no tienen registros pendientes de restauración.");
+    } catch (error) { setError((error as Error).message); }
+    finally { setBulkBusy(false); }
+  };
+  const restoreBulk = async () => {
+    if (!bulkTargets || bulkBusy) return;
+    setBulkBusy(true); setError(null); setSuccess(null);
+    let restored = 0;
+    let alreadyRestored = 0;
+    const failures: string[] = [];
+    const failedAudits = new Set<string>();
+    for (const [index, target] of bulkTargets.entries()) {
+      setBulkProgress(`Restaurando ${index + 1} de ${bulkTargets.length}…`);
+      try {
+        const response = await fetch("/api/admin/deletions/restore", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ auditId: target.auditId, evento: target.evento, tipo: target.option.tipo, id: target.option.id }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? "No se pudo restaurar.");
+        applyAccountDeletion(data);
+        if (data.alreadyRestored) alreadyRestored++; else restored++;
+      } catch (error) {
+        failedAudits.add(target.auditId);
+        failures.push(`${target.correo} · ${target.option.label}: ${(error as Error).message}`);
+      }
+    }
+    setSuccess(`${restored} registros restaurados. ${alreadyRestored} ya estaban restaurados. ${failures.length} no se pudieron restaurar.`);
+    setError(failures.length ? failures.join("\n") : null);
+    setSelected([...failedAudits]);
+    setBulkTargets(null); setBulkBusy(false); setBulkProgress("");
+    setRevision(value => value + 1);
+  };
   const closeDetail = () => { if (!restoring) { setDetail(null); setRestoreTarget(null); } };
 
   return (
@@ -95,25 +144,38 @@ export default function DeletionAuditPage() {
       <Link href="/admin" className="text-sky-300">← Volver al Admin</Link>
       <h1 className="text-2xl font-bold">Historial de eliminaciones</h1>
       <p className="text-sm text-neutral-400">Un registro por correo y clave eliminados definitivamente. Las cuentas conservadas en Inventario no generan auditoría. Fechas en hora de Bogotá.</p>
-      <form className="grid gap-3 rounded-xl border border-neutral-800 p-4 sm:grid-cols-3" onSubmit={event => { event.preventDefault(); setPage(1); setQuery({ ...filters }); }}>
+      <form className="grid gap-3 rounded-xl border border-neutral-800 p-4 sm:grid-cols-3" onSubmit={event => { event.preventDefault(); if (locked) return; setSelected([]); setError(null); setPage(1); setQuery({ ...filters }); }}>
         <label className="grid gap-1 text-sm">Correo<input className={field} value={filters.correo} onChange={event => setFilters({ ...filters, correo: event.target.value })} placeholder="Buscar correo" /></label>
         <label className="grid gap-1 text-sm">Clave<input className={field} value={filters.clave} onChange={event => setFilters({ ...filters, clave: event.target.value })} placeholder="Buscar clave" /></label>
         <label className="grid gap-1 text-sm">Plataforma<select aria-label="Plataforma" className={field} value={filters.plataforma} onChange={event => setFilters({ ...filters, plataforma: event.target.value })}><option value="">Todas las plataformas</option>{platforms.map(platform => <option key={platform.id} value={platform.id}>{platform.nombre}</option>)}</select></label>
         <label className="grid gap-1 text-sm">Desde<ColombiaDateInput type="date" className={field} value={filters.desde} onChange={event => setFilters({ ...filters, desde: event.target.value })} /></label>
         <label className="grid gap-1 text-sm">Hasta<ColombiaDateInput type="date" className={field} value={filters.hasta} onChange={event => setFilters({ ...filters, hasta: event.target.value })} /></label>
         <label className="grid gap-1 text-sm">Orden<select aria-label="Orden" className={field} value={filters.order} onChange={event => setFilters({ ...filters, order: event.target.value })}><option value="desc">Más recientes primero</option><option value="asc">Más antiguas primero</option></select></label>
-        <div className="flex gap-2 sm:col-span-3"><button className={button} disabled={busy}>Buscar</button><button type="button" className={button} disabled={busy} onClick={() => setRevision(value => value + 1)}>Actualizar</button></div>
+        <div className="flex gap-2 sm:col-span-3"><button className={button} disabled={busy || locked}>Buscar</button><button type="button" className={button} disabled={busy || locked} onClick={() => setRevision(value => value + 1)}>Actualizar</button></div>
       </form>
-      {error && <p role="alert" className="rounded-lg bg-rose-950 p-3 text-rose-200">{error}</p>}
+      {error && <p role="alert" className="whitespace-pre-line rounded-lg bg-rose-950 p-3 text-rose-200">{error}</p>}
       {success && !detail && <p role="status" className="rounded-lg bg-emerald-950 p-3 text-emerald-200">{success}</p>}
       <p aria-live="polite" className="text-sm text-neutral-400">{busy ? "Cargando…" : `${result.total} ${result.total === 1 ? "correo eliminado" : "correos eliminados"}`}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-sm">{selected.length} correos seleccionados (puedes seleccionar en varias páginas).</span>
+        <button type="button" className={`${button} border-emerald-800 text-emerald-200`} disabled={!selected.length || busy || detailBusy || locked} onClick={() => void prepareBulkRestore()}>Restaurar seleccionados</button>
+        <button type="button" className={button} disabled={!selected.length || locked} onClick={() => setSelected([])}>Limpiar selección</button>
+      </div>
+      {bulkBusy && <p role="status">{bulkProgress || "Consultando registros recuperables…"}</p>}
+      {bulkTargets && <section role="region" aria-label="Confirmar restauración masiva" className="space-y-3 rounded-xl border border-emerald-800 p-4">
+        <h2 className="font-semibold">Confirmar restauración masiva</h2>
+        <p>Se restaurarán {bulkTargets.length} registros de {new Set(bulkTargets.map(target => target.auditId)).size} correos: {bulkTargets.filter(target => target.option.tipo === "pantalla").length} pantallas y {bulkTargets.filter(target => target.option.tipo === "completa").length} cuentas completas.</p>
+        <p className="text-sm text-neutral-400">Se recuperan los registros pendientes de la última eliminación con sus datos originales. Los que ya estaban vencidos aparecerán en Vencimientos. Si alguno falla, se continuará con los demás.</p>
+        <ul className="max-h-48 overflow-auto text-sm">{bulkTargets.map(target => <li key={`${target.auditId}:${target.option.tipo}:${target.option.id}`}>{target.correo} · {target.option.label} · {target.option.contacto}</li>)}</ul>
+        <div className="flex gap-2"><button type="button" className={button} disabled={bulkBusy} onClick={() => void restoreBulk()}>Confirmar restauración masiva</button><button type="button" className={button} disabled={bulkBusy} onClick={() => setBulkTargets(null)}>Cancelar</button></div>
+      </section>}
       <div className="overflow-x-auto rounded-xl border border-neutral-800">
-        <table className="w-full text-left text-sm"><thead className="bg-neutral-900"><tr>{["Correo", "Clave", "Plataforma", "Fecha de eliminación", "Eliminado por", "Motivo", "Detalles"].map(title => <th className="p-3" key={title}>{title}</th>)}</tr></thead><tbody>
-          {result.items.map(row => <tr key={row.id} className="border-t border-neutral-800"><td className="p-3">{row.correo}</td><td className="p-3 break-all">{row.clave || "—"}</td><td className="p-3">{row.plataformas.map(platform => platform.nombre).join(", ") || "Sin plataforma"}</td><td className="p-3 whitespace-nowrap">{when(row.fechaEliminacion)}</td><td className="p-3">{row.eliminadoPor}</td><td className="p-3">{row.motivo || "—"}</td><td className="p-3"><div className="flex flex-wrap gap-2"><button type="button" className={button} disabled={detailBusy || restoring} onClick={() => void showDetail(row.id)}>Ver detalles</button><button type="button" className={`${button} border-emerald-800 text-emerald-200`} disabled={detailBusy || restoring} onClick={() => { setSuccess(null); void showDetail(row.id); }}>Restaurar</button></div></td></tr>)}
-          {!busy && !result.items.length && <tr><td colSpan={7} className="p-5 text-center text-neutral-400">No hay eliminaciones para estos filtros.</td></tr>}
+        <table className="w-full text-left text-sm"><thead className="bg-neutral-900"><tr><th className="p-3"><input type="checkbox" aria-label="Seleccionar todos los correos de esta página" disabled={busy || locked || !result.items.length} checked={result.items.length > 0 && result.items.every(row => selected.includes(row.id))} ref={element => { if (element) element.indeterminate = result.items.some(row => selected.includes(row.id)) && !result.items.every(row => selected.includes(row.id)); }} onChange={event => setSelected(current => event.target.checked ? [...new Set([...current, ...result.items.map(row => row.id)])] : current.filter(id => !result.items.some(row => row.id === id)))} /></th>{["Correo", "Clave", "Plataforma", "Fecha de eliminación", "Eliminado por", "Motivo", "Detalles"].map(title => <th className="p-3" key={title}>{title}</th>)}</tr></thead><tbody>
+          {result.items.map(row => <tr key={row.id} className="border-t border-neutral-800"><td className="p-3"><input type="checkbox" aria-label={`Seleccionar ${row.correo}, auditoría ${row.id}`} disabled={busy || locked} checked={selected.includes(row.id)} onChange={event => setSelected(current => event.target.checked ? [...current, row.id] : current.filter(id => id !== row.id))} /></td><td className="p-3">{row.correo}</td><td className="p-3 break-all">{row.clave || "—"}</td><td className="p-3">{row.plataformas.map(platform => platform.nombre).join(", ") || "Sin plataforma"}</td><td className="p-3 whitespace-nowrap">{when(row.fechaEliminacion)}</td><td className="p-3">{row.eliminadoPor}</td><td className="p-3">{row.motivo || "—"}</td><td className="p-3"><div className="flex flex-wrap gap-2"><button type="button" className={button} disabled={detailBusy || locked} onClick={() => void showDetail(row.id)}>Ver detalles</button><button type="button" className={`${button} border-emerald-800 text-emerald-200`} disabled={detailBusy || locked} onClick={() => { setSuccess(null); void showDetail(row.id); }}>Restaurar</button></div></td></tr>)}
+          {!busy && !result.items.length && <tr><td colSpan={8} className="p-5 text-center text-neutral-400">No hay eliminaciones para estos filtros.</td></tr>}
         </tbody></table>
       </div>
-      <div className="flex items-center justify-between gap-3"><button className={button} disabled={page === 1 || busy} onClick={() => setPage(value => value - 1)}>Anterior</button><span>Página {page} de {result.pages}</span><button className={button} disabled={page >= result.pages || busy} onClick={() => setPage(value => value + 1)}>Siguiente</button></div>
+      <div className="flex items-center justify-between gap-3"><button className={button} disabled={page === 1 || busy || locked} onClick={() => setPage(value => value - 1)}>Anterior</button><span>Página {page} de {result.pages}</span><button className={button} disabled={page >= result.pages || busy || locked} onClick={() => setPage(value => value + 1)}>Siguiente</button></div>
       {detail && <div role="dialog" aria-modal="true" aria-labelledby="audit-title" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={closeDetail}><section className="max-h-[90vh] w-full max-w-4xl space-y-4 overflow-auto rounded-xl border border-neutral-700 bg-neutral-950 p-5" onClick={event => event.stopPropagation()}><div className="flex justify-between gap-4"><h2 id="audit-title" className="text-xl font-semibold">{detail.correo}</h2><button className={button} disabled={restoring} onClick={closeDetail}>Cerrar</button></div><p>Auditoría #{detail.id} · Primera eliminación: {when(detail.primeraEliminacion!)} · Última: {when(detail.fechaEliminacion)}</p><p>Identificadores originales: {detail.identificadorOriginal || "—"}</p><p>Clientes/contactos: {detail.contactos?.join(", ") || "—"}</p>
         <section className="space-y-3 rounded-xl border border-emerald-900 p-4" aria-label="Recuperar registros">
           <h3 className="font-semibold">Devolver a su lugar original</h3>
